@@ -415,6 +415,27 @@
     document.getElementById("syncBtn").addEventListener("click", () => loadLessons(true));
     renderCard();
     loadLessons(false);
+
+    AuthorAPI.startAutoSync(
+  (data, meta) => {
+    const status = document.getElementById("syncStatus");
+    if (Array.isArray(data.microLearning) && data.microLearning.length) {
+      const currentId = cards[index]?.ID;
+      cards = data.microLearning;
+      const keepIdx = currentId ? cards.findIndex(c => c.ID === currentId) : -1;
+      index = keepIdx !== -1 ? keepIdx : Math.min(index, cards.length - 1);
+      renderCard();
+      status.textContent = meta.source === "live"
+        ? `● Live (${cards.length} lessons)`
+        : `${cards.length} cached • syncing...`;
+    } else {
+      status.textContent = "Using defaults (add LIVE rows in MicroLearning)";
+    }
+  },
+  () => {
+    document.getElementById("syncStatus").textContent = "Offline fallback active";
+  }
+);
   </script>
 </body>
 </html>
