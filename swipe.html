@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Swipe Micro-Learning — Aviral Pathak</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;1,6..72,400&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: { obsidian: '#090d16', card: '#0f1623', lime: '#C5FF00', cyan: '#38bdf8', paper: '#f5f2eb', ink: '#1a1a1a' },
+          fontFamily: { sans: ['"Space Grotesk"', 'sans-serif'], serif: ['"Newsreader"', 'serif'] }
+        }
+      }
+    }
+  </script>
+  <style>
+    .swipe-card {
+      touch-action: pan-y;
+      user-select: none;
+      -webkit-user-select: none;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
+    }
+    .swipe-card.dragging { transition: none; cursor: grabbing; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+  </style>
+</head>
+<body class="bg-paper text-ink dark:bg-obsidian dark:text-slate-100 font-sans min-h-screen flex flex-col overflow-x-hidden">
+
+  <!-- Header -->
+  <header class="border-b border-black/10 dark:border-white/10 sticky top-0 z-40 backdrop-blur-md bg-paper/90 dark:bg-obsidian/90">
+    <div class="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between">
+      <a href="index.html" class="font-bold text-base sm:text-lg tracking-tight flex items-center gap-2">
+        <span class="w-2.5 h-2.5 rounded-full bg-lime inline-block"></span>
+        AVIRAL PATHAK
+      </a>
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium">
+        <a href="index.html" class="hover:text-cyan transition">Home</a>
+        <a href="books.html" class="hover:text-cyan transition">Books</a>
+        <a href="swipe.html" class="text-lime font-semibold">Swipe Learn</a>
+        <a href="quotes.html" class="hover:text-cyan transition">Quote Vault</a>
+        <a href="media.html" class="hover:text-cyan transition">Media</a>
+        <a href="connect.html" class="hover:text-cyan transition">Connect</a>
+      </nav>
+      <div class="flex items-center gap-2">
+        <button id="syncBtn" class="text-xs px-3 py-1.5 rounded-full border border-cyan/40 text-cyan hover:bg-cyan/10 transition">
+          ↻ Sync Sheet
+        </button>
+        <button id="themeToggle" class="text-xs px-3 py-1.5 rounded-full border border-black/20 dark:border-white/20 hover:border-lime transition">
+          Paper Mode
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-md mx-auto w-full px-5 py-6 flex flex-col justify-between pb-24 md:pb-10">
+
+    <!-- Status + Progress -->
+    <div class="space-y-3 mb-4">
+      <div class="flex items-center justify-between text-xs">
+        <span id="syncStatus" class="text-slate-500">Syncing Master Sheet...</span>
+        <span id="counter" class="font-bold text-lime bg-obsidian px-2.5 py-0.5 rounded-full dark:bg-lime/15 dark:text-lime">1 / 1</span>
+      </div>
+      <div class="w-full h-1.5 bg-black/10 dark:bg-white/10 rounded-full overflow-hidden">
+        <div id="progressBar" class="h-full bg-gradient-to-r from-cyan to-lime transition-all duration-300" style="width: 10%;"></div>
+      </div>
+    </div>
+
+    <!-- Card Stack Area -->
+    <div class="relative flex-1 min-h-[420px] flex items-center justify-center my-2">
+      <!-- Background depth card -->
+      <div class="absolute inset-x-3 top-3 bottom-3 rounded-3xl bg-black/5 dark:bg-card/60 border border-black/10 dark:border-white/5 scale-[0.95] pointer-events-none"></div>
+
+      <!-- Active Swipeable Card -->
+      <article id="activeCard" class="swipe-card relative w-full min-h-[410px] rounded-3xl bg-white dark:bg-card border border-black/15 dark:border-white/15 p-7 shadow-2xl flex flex-col justify-between cursor-grab">
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-5">
+            <span id="cardBook" class="text-[10px] font-bold uppercase tracking-widest text-cyan truncate">Practical Life Skills for Students</span>
+            <span id="cardTime" class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-black/5 dark:bg-obsidian border border-black/10 dark:border-white/10 shrink-0">2 min</span>
+          </div>
+
+          <h1 id="cardTitle" class="text-2xl sm:text-3xl font-bold leading-tight tracking-tight mb-4">
+            Loading micro-learning...
+          </h1>
+
+          <p id="cardLesson" class="font-serif text-lg sm:text-xl leading-relaxed text-slate-700 dark:text-slate-200">
+            Fetching your latest lessons from Google Sheets.
+          </p>
+        </div>
+
+        <!-- Author Promo Strip inside Card -->
+        <div class="pt-6 mt-6 border-t border-black/10 dark:border-white/10 flex items-center justify-between gap-3">
+          <div>
+            <p class="text-[10px] uppercase tracking-widest text-lime font-bold">Aviral Pathak</p>
+            <p class="text-[11px] text-slate-500">Author • Execution & Life Skills</p>
+          </div>
+          <span id="cardDate" class="text-[10px] text-slate-500 font-mono">2027</span>
+        </div>
+
+        <!-- Swipe Hint Badges -->
+        <div id="badgeNext" class="opacity-0 pointer-events-none absolute top-6 left-6 border-2 border-cyan text-cyan text-xs font-bold uppercase px-3 py-1 rounded-md -rotate-12">NEXT →</div>
+        <div id="badgeSave" class="opacity-0 pointer-events-none absolute top-6 right-6 border-2 border-lime text-lime text-xs font-bold uppercase px-3 py-1 rounded-md rotate-12">SAVED ★</div>
+      </article>
+    </div>
+
+    <!-- Action Controls -->
+    <div class="space-y-3 mt-5">
+      <div class="grid grid-cols-3 gap-3">
+        <button id="prevBtn" class="py-3 rounded-xl border border-black/20 dark:border-white/20 text-xs font-bold hover:border-cyan transition">
+          ← Prev
+        </button>
+        <button id="saveBtn" class="py-3 rounded-xl border border-lime/40 text-obsidian dark:text-lime bg-lime/15 text-xs font-bold hover:bg-lime/25 transition">
+          ☆ Save
+        </button>
+        <button id="nextBtn" class="py-3 rounded-xl bg-cyan text-obsidian text-xs font-bold hover:opacity-90 transition">
+          Next →
+        </button>
+      </div>
+
+      <!-- Instagram Story Share CTA -->
+      <button id="storyBtn" class="w-full py-3.5 rounded-xl bg-lime text-obsidian font-bold text-sm flex items-center justify-center gap-2 hover:opacity-90 transition shadow-lg">
+        <span>📸</span> Share to Instagram Story (with Author Promo)
+      </button>
+
+      <p class="text-center text-[11px] text-slate-500">
+        Swipe left for next • Swipe right to save & advance • Arrow keys supported
+      </p>
+    </div>
+  </main>
+
+  <!-- Hidden Canvas for 1080x1920 Instagram Story PNG -->
+  <canvas id="storyCanvas" width="1080" height="1920" class="hidden"></canvas>
+
+  <!-- Mobile Bottom Nav -->
+  <div class="md:hidden fixed bottom-0 inset-x-0 bg-paper/95 dark:bg-obsidian/95 border-t border-black/10 dark:border-white/10 backdrop-blur-md flex justify-around py-3 text-xs font-medium z-40">
+    <a href="index.html">Home</a>
+    <a href="books.html">Books</a>
+    <a href="swipe.html" class="text-lime font-bold">Swipe</a>
+    <a href="quotes.html">Quotes</a>
+    <a href="media.html">Media</a>
+  </div>
+
+  <script src="assets/author-api.js"></script>
+  <script>
+    initThemeToggle();
+
+    const FALLBACK_CARDS = [
+      { ID: "MICRO-PLS-01", Title: "SMART Over Vague", Lesson: "Turn 'study more' into a narrow, measurable target with a real deadline before opening your notes.", Book: "Practical Life Skills for Students", ReadTime: "2 min", Date: "2027-01-01" },
+      { ID: "MICRO-PLS-02", Title: "Single-Tab Sprints", Lesson: "Use 25-minute focused blocks and 5-minute resets instead of juggling half-finished tabs.", Book: "Practical Life Skills for Students", ReadTime: "2 min", Date: "2027-01-02" },
+      { ID: "MICRO-PLS-03", Title: "Needs Before Wants", Lesson: "Audit one impulse purchase this week against your essentials list before checking out.", Book: "Practical Life Skills for Students", ReadTime: "2 min", Date: "2027-01-05" }
+    ];
+
+    let cards = [...FALLBACK_CARDS];
+    let index = 0;
+    let savedIds = new Set(JSON.parse(localStorage.getItem("aviral_saved_micro") || "[]"));
+
+    const cardEl = document.getElementById("activeCard");
+    const badgeNext = document.getElementById("badgeNext");
+    const badgeSave = document.getElementById("badgeSave");
+
+    function renderCard() {
+      if (!cards.length) return;
+      const c = cards[index];
+      document.getElementById("cardBook").textContent = c.Book || "Practical Life Skills for Students";
+      document.getElementById("cardTime").textContent = c.ReadTime || "2 min";
+      document.getElementById("cardTitle").textContent = c.Title || "Micro-Lesson";
+      document.getElementById("cardLesson").textContent = c.Lesson || "";
+      document.getElementById("cardDate").textContent = c.Date ? String(c.Date).slice(0, 10) : "";
+      document.getElementById("counter").textContent = `${index + 1} / ${cards.length}`;
+      document.getElementById("progressBar").style.width = `${Math.round(((index + 1) / cards.length) * 100)}%`;
+
+      const isSaved = savedIds.has(c.ID);
+      const saveBtn = document.getElementById("saveBtn");
+      saveBtn.textContent = isSaved ? "★ Saved" : "☆ Save";
+      saveBtn.className = isSaved
+        ? "py-3 rounded-xl bg-lime/30 border border-lime text-obsidian dark:text-lime text-xs font-bold transition"
+        : "py-3 rounded-xl border border-lime/40 text-obsidian dark:text-lime bg-lime/15 text-xs font-bold hover:bg-lime/25 transition";
+    }
+
+    function toggleSaveCurrent() {
+      const id = cards[index]?.ID;
+      if (!id) return;
+      if (savedIds.has(id)) savedIds.delete(id);
+      else savedIds.add(id);
+      localStorage.setItem("aviral_saved_micro", JSON.stringify([...savedIds]));
+      renderCard();
+    }
+
+    function goNext() {
+      index = (index + 1) % cards.length;
+      cardEl.style.transform = "translateX(0) rotate(0deg)";
+      cardEl.style.opacity = "1";
+      renderCard();
+    }
+
+    function goPrev() {
+      index = (index - 1 + cards.length) % cards.length;
+      renderCard();
+    }
+
+    // Touch / Mouse Swipe Gestures
+    let startX = 0, currentX = 0, dragging = false;
+
+    function onStart(clientX) {
+      startX = clientX;
+      currentX = 0;
+      dragging = true;
+      cardEl.classList.add("dragging");
+    }
+
+    function onMove(clientX) {
+      if (!dragging) return;
+      currentX = clientX - startX;
+      const rot = currentX * 0.045;
+      cardEl.style.transform = `translateX(${currentX}px) rotate(${rot}deg)`;
+      badgeSave.style.opacity = currentX > 30 ? Math.min(currentX / 110, 1) : 0;
+      badgeNext.style.opacity = currentX < -30 ? Math.min(Math.abs(currentX) / 110, 1) : 0;
+    }
+
+    function onEnd() {
+      if (!dragging) return;
+      dragging = false;
+      cardEl.classList.remove("dragging");
+      badgeSave.style.opacity = 0;
+      badgeNext.style.opacity = 0;
+
+      if (currentX < -90) {
+        cardEl.style.transform = "translateX(-120%) rotate(-12deg)";
+        cardEl.style.opacity = "0";
+        setTimeout(goNext, 180);
+      } else if (currentX > 90) {
+        const id = cards[index]?.ID;
+        if (id) {
+          savedIds.add(id);
+          localStorage.setItem("aviral_saved_micro", JSON.stringify([...savedIds]));
+        }
+        cardEl.style.transform = "translateX(120%) rotate(12deg)";
+        cardEl.style.opacity = "0";
+        setTimeout(goNext, 180);
+      } else {
+        cardEl.style.transform = "translateX(0) rotate(0deg)";
+      }
+    }
+
+    cardEl.addEventListener("pointerdown", e => onStart(e.clientX));
+    window.addEventListener("pointermove", e => onMove(e.clientX));
+    window.addEventListener("pointerup", onEnd);
+
+    document.getElementById("nextBtn").addEventListener("click", goNext);
+    document.getElementById("prevBtn").addEventListener("click", goPrev);
+    document.getElementById("saveBtn").addEventListener("click", toggleSaveCurrent);
+
+    window.addEventListener("keydown", e => {
+      if (e.key === "ArrowRight") goNext();
+      if (e.key === "ArrowLeft") goPrev();
+    });
+
+    // Generate 1080x1920 Instagram Story PNG with Author Promotion
+    function wrapText(ctx, text, x, y, maxWidth, lineHeight) {
+      const words = String(text).split(" ");
+      let line = "";
+      let currY = y;
+      for (let i = 0; i < words.length; i++) {
+        const testLine = line + words[i] + " ";
+        if (ctx.measureText(testLine).width > maxWidth && i > 0) {
+          ctx.fillText(line.trim(), x, currY);
+          line = words[i] + " ";
+          currY += lineHeight;
+        } else {
+          line = testLine;
+        }
+      }
+      ctx.fillText(line.trim(), x, currY);
+      return currY;
+    }
+
+    async function shareInstagramStory() {
+      const c = cards[index];
+      const canvas = document.getElementById("storyCanvas");
+      const ctx = canvas.getContext("2d");
+
+      // Obsidian background + soft lime/cyan glow
+      ctx.fillStyle = "#090d16";
+      ctx.fillRect(0, 0, 1080, 1920);
+
+      const g1 = ctx.createRadialGradient(180, 260, 40, 180, 260, 520);
+      g1.addColorStop(0, "rgba(197,255,0,0.16)");
+      g1.addColorStop(1, "rgba(9,13,22,0)");
+      ctx.fillStyle = g1;
+      ctx.fillRect(0, 0, 1080, 1920);
+
+      const g2 = ctx.createRadialGradient(900, 1600, 40, 900, 1600, 520);
+      g2.addColorStop(0, "rgba(56,189,248,0.16)");
+      g2.addColorStop(1, "rgba(9,13,22,0)");
+      ctx.fillStyle = g2;
+      ctx.fillRect(0, 0, 1080, 1920);
+
+      // Top Brand Pill
+      ctx.fillStyle = "rgba(56,189,248,0.15)";
+      ctx.strokeStyle = "rgba(56,189,248,0.5)";
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.roundRect(80, 140, 520, 68, 34);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = "#38bdf8";
+      ctx.font = "bold 28px 'Space Grotesk', Arial, sans-serif";
+      ctx.fillText("MICRO-LEARNING • 2 MIN", 118, 184);
+
+      // Main Card Container
+      ctx.fillStyle = "#0f1623";
+      ctx.strokeStyle = "rgba(255,255,255,0.14)";
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.roundRect(80, 320, 920, 960, 48);
+      ctx.fill();
+      ctx.stroke();
+
+      // Book label
+      ctx.fillStyle = "#C5FF00";
+      ctx.font = "bold 30px 'Space Grotesk', Arial, sans-serif";
+      ctx.fillText((c.Book || "PRACTICAL LIFE SKILLS FOR STUDENTS").toUpperCase(), 145, 425);
+
+      // Title
+      ctx.fillStyle = "#FFFFFF";
+      ctx.font = "bold 68px 'Space Grotesk', Arial, sans-serif";
+      const afterTitleY = wrapText(ctx, c.Title || "Lesson", 145, 540, 790, 86);
+
+      // Accent divider
+      ctx.fillStyle = "#38bdf8";
+      ctx.fillRect(145, afterTitleY + 45, 130, 8);
+
+      // Lesson Body
+      ctx.fillStyle = "#E2E8F0";
+      ctx.font = "italic 46px Georgia, 'Newsreader', serif";
+      wrapText(ctx, c.Lesson || "", 145, afterTitleY + 140, 790, 68);
+
+      // Bottom Author Promotion Footer
+      ctx.fillStyle = "rgba(197,255,0,0.08)";
+      ctx.strokeStyle = "rgba(197,255,0,0.35)";
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.roundRect(80, 1410, 920, 290, 40);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = "#C5FF00";
+      ctx.font = "bold 28px 'Space Grotesk', Arial, sans-serif";
+      ctx.fillText("FROM THE AUTHOR OF", 140, 1490);
+
+      ctx.fillStyle = "#FFFFFF";
+      ctx.font = "bold 54px 'Space Grotesk', Arial, sans-serif";
+      ctx.fillText("AVIRAL PATHAK", 140, 1562);
+
+      ctx.fillStyle = "#CBD5E1";
+      ctx.font = "32px 'Space Grotesk', Arial, sans-serif";
+      ctx.fillText("Practical Life Skills for Students • Read more at", 140, 1622);
+
+      ctx.fillStyle = "#38bdf8";
+      ctx.font = "bold 32px 'Space Grotesk', Arial, sans-serif";
+      ctx.fillText("aviralweb.vercel.app", 140, 1666);
+
+      // Export PNG and share natively on mobile (Instagram Stories) or download on desktop
+      canvas.toBlob(async (blob) => {
+        if (!blob) return;
+        const fileName = `aviral-story-${(c.ID || "lesson").toLowerCase()}.png`;
+        const file = new File([blob], fileName, { type: "image/png" });
+
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          try {
+            await navigator.share({
+              files: [file],
+              title: c.Title,
+              text: `${c.Title} — Read more from Aviral Pathak`
+            });
+            return;
+          } catch (_) {}
+        }
+
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = fileName;
+        a.click();
+        URL.revokeObjectURL(url);
+      }, "image/png");
+    }
+
+    document.getElementById("storyBtn").addEventListener("click", shareInstagramStory);
+
+    // Sync from Master Sheet via AuthorAPI
+    async function loadLessons(force = false) {
+      const status = document.getElementById("syncStatus");
+      status.textContent = "Syncing Master Sheet...";
+      try {
+        const data = await AuthorAPI.fetchAll(force);
+        if (Array.isArray(data.microLearning) && data.microLearning.length) {
+          cards = data.microLearning;
+          index = 0;
+          status.textContent = `${cards.length} live lessons synced`;
+        } else {
+          status.textContent = "Using defaults (add LIVE rows in MicroLearning)";
+        }
+      } catch (_) {
+        status.textContent = "Offline fallback active";
+      }
+      renderCard();
+    }
+
+    document.getElementById("syncBtn").addEventListener("click", () => loadLessons(true));
+    renderCard();
+    loadLessons(false);
+  </script>
+</body>
+</html>
