@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aviral Pathak — Author & Speaker</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#090d16',
+            card: '#0f1623',
+            lime: '#C5FF00',
+            cyan: '#38bdf8',
+            paper: '#f5f2eb',
+            ink: '#1a1a1a'
+          },
+          fontFamily: {
+            sans: ['"Space Grotesk"', 'sans-serif'],
+            serif: ['"Newsreader"', 'serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .book-3d {
+      transform: perspective(1000px) rotateY(-12deg) rotateX(4deg);
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+      box-shadow: 18px 20px 40px rgba(0,0,0,0.6), -2px 0 0 #263147;
+    }
+    .book-3d:hover {
+      transform: perspective(1000px) rotateY(0deg) rotateX(0deg) translateY(-6px);
+      box-shadow: 0 25px 50px rgba(197,255,0,0.12);
+    }
+  </style>
+</head>
+<body class="bg-paper text-ink dark:bg-obsidian dark:text-slate-100 font-sans transition-colors duration-300 min-h-screen flex flex-col">
+
+  <!-- Navigation -->
+  <header class="border-b border-black/10 dark:border-white/10 sticky top-0 z-50 backdrop-blur-md bg-paper/90 dark:bg-obsidian/90">
+    <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+      <a href="index.html" class="font-bold text-lg tracking-tight flex items-center gap-2">
+        <span class="w-2.5 h-2.5 rounded-full bg-lime inline-block"></span>
+        AVIRAL PATHAK
+      </a>
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium">
+        <a href="index.html" class="text-lime dark:text-lime font-semibold">Home</a>
+        <a href="books.html" class="hover:text-cyan transition">Books</a>
+        <a href="quotes.html" class="hover:text-cyan transition">Quote Vault</a>
+        <a href="media.html" class="hover:text-cyan transition">Media</a>
+        <a href="connect.html" class="hover:text-cyan transition">Connect</a>
+      </nav>
+      <div class="flex items-center gap-3">
+        <button id="themeToggle" class="text-xs px-3 py-1.5 rounded-full border border-black/20 dark:border-white/20 hover:border-lime transition">
+          Paper Mode
+        </button>
+        <a href="connect.html" class="hidden sm:inline-block bg-lime text-obsidian font-bold text-xs px-4 py-2 rounded-md hover:opacity-90 transition">
+          Invite to Speak
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <main class="flex-1 max-w-6xl mx-auto px-6 py-16 md:py-24 grid md:grid-cols-12 gap-12 items-center">
+    <div class="md:col-span-7 space-y-6">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-cyan/30 bg-cyan/10 text-cyan text-xs font-semibold tracking-wide uppercase">
+        Author • Speaker • Podcaster
+      </div>
+      <h1 class="text-4xl sm:text-6xl font-bold leading-tight tracking-tight">
+        Books built for <span class="text-lime bg-obsidian px-2 py-0.5 rounded inline-block dark:bg-transparent dark:px-0">real-world execution</span>—not shelf decoration.
+      </h1>
+      <p class="text-lg text-slate-600 dark:text-slate-400 max-w-xl leading-relaxed font-serif italic">
+        "Most people don't need another motivational quote. They need sharper focus, practical life skills, and the nerve to speak clearly."
+      </p>
+      <p class="text-sm text-slate-600 dark:text-slate-400 max-w-xl">
+        Author of three non-fiction books published via Notion Press covering student life skills, attention mastery, and confident communication.
+      </p>
+      <div class="flex flex-wrap gap-4 pt-2">
+        <a href="books.html" class="bg-lime text-obsidian font-bold px-6 py-3 rounded-md hover:opacity-90 transition text-sm">
+          Explore the Bookshelf →
+        </a>
+        <a href="quotes.html" class="border border-black/20 dark:border-white/20 px-6 py-3 rounded-md hover:border-cyan hover:text-cyan transition text-sm font-medium">
+          Browse Quote Vault
+        </a>
+      </div>
+      <div class="pt-6 grid grid-cols-3 gap-6 border-t border-black/10 dark:border-white/10 max-w-md">
+        <div>
+          <p class="text-2xl font-bold text-ink dark:text-white">3</p>
+          <p class="text-xs text-slate-500">Published Books</p>
+        </div>
+        <div>
+          <p class="text-2xl font-bold text-ink dark:text-white">100+</p>
+          <p class="text-xs text-slate-500">Unwritten Rules</p>
+        </div>
+        <div>
+          <p class="text-2xl font-bold text-ink dark:text-white">2022–24</p>
+          <p class="text-xs text-slate-500">Notion Press</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3D Featured Book Mockup -->
+    <div class="md:col-span-5 flex justify-center">
+      <div class="book-3d w-72 h-96 rounded-r-xl rounded-l-sm bg-gradient-to-br from-[#121a2d] to-[#070a11] border border-white/15 p-8 flex flex-col justify-between text-white relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-32 h-32 bg-lime/10 rounded-full blur-2xl"></div>
+        <div>
+          <p class="text-[10px] tracking-[0.25em] text-lime uppercase font-bold mb-3">Featured Release • 2024</p>
+          <h2 class="text-3xl font-bold leading-tight">Practical Life Skills for Students</h2>
+        </div>
+        <div class="space-y-4">
+          <div class="h-0.5 w-12 bg-cyan"></div>
+          <p class="text-xs text-slate-300 font-serif italic">No fluff. Just the operating manual schools forgot to hand out.</p>
+          <div class="flex items-center justify-between pt-2">
+            <span class="text-xs font-bold tracking-widest uppercase">Aviral Pathak</span>
+            <a href="books.html#practical-life-skills" class="text-[11px] bg-lime text-obsidian px-3 py-1 rounded font-bold hover:opacity-90">
+              Preview
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Mobile Nav -->
+  <div class="md:hidden fixed bottom-0 inset-x-0 bg-paper/95 dark:bg-obsidian/95 border-t border-black/10 dark:border-white/10 backdrop-blur-md flex justify-around py-3 text-xs font-medium z-50">
+    <a href="index.html" class="text-lime font-bold">Home</a>
+    <a href="books.html">Books</a>
+    <a href="quotes.html">Quotes</a>
+    <a href="media.html">Media</a>
+    <a href="connect.html">Connect</a>
+  </div>
+
+  <!-- Footer -->
+  <footer class="border-t border-black/10 dark:border-white/10 py-6 text-center text-xs text-slate-500 pb-20 md:pb-6">
+    © 2026 Aviral Pathak • Author Hub • Built for execution.
+  </footer>
+
+  <script>
+    const html = document.documentElement;
+    const toggle = document.getElementById('themeToggle');
+    if (localStorage.getItem('theme') === 'light') {
+      html.classList.remove('dark');
+      toggle.textContent = 'Dark Mode';
+    }
+    toggle.addEventListener('click', () => {
+      html.classList.toggle('dark');
+      const isDark = html.classList.contains('dark');
+      localStorage.setItem('theme', isDark ? 'dark' : 'light');
+      toggle.textContent = isDark ? 'Paper Mode' : 'Dark Mode';
+    });
+  </script>
+</body>
+</html>
