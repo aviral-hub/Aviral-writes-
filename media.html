@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Media & Podcast — Aviral Pathak</title>
+  <title>Media, Blogs & 2027 Newsletters — Aviral Pathak</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script>
     tailwind.config = {
       darkMode: 'class',
       theme: {
         extend: {
           colors: { obsidian: '#090d16', card: '#0f1623', lime: '#C5FF00', cyan: '#38bdf8', paper: '#f5f2eb', ink: '#1a1a1a' },
-          fontFamily: { sans: ['"Space Grotesk"', 'sans-serif'] }
+          fontFamily: { sans: ['"Space Grotesk"', 'sans-serif'], serif: ['"Newsreader"', 'serif'] }
         }
       }
     }
@@ -22,10 +22,7 @@
 
   <header class="border-b border-black/10 dark:border-white/10 sticky top-0 z-40 backdrop-blur-md bg-paper/90 dark:bg-obsidian/90">
     <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
-      <a href="index.html" class="font-bold text-lg tracking-tight flex items-center gap-2">
-        <span class="w-2.5 h-2.5 rounded-full bg-lime inline-block"></span>
-        AVIRAL PATHAK
-      </a>
+      <a href="index.html" class="font-bold text-lg tracking-tight flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-lime inline-block"></span>AVIRAL PATHAK</a>
       <nav class="hidden md:flex items-center gap-6 text-sm font-medium">
         <a href="index.html" class="hover:text-cyan transition">Home</a>
         <a href="books.html" class="hover:text-cyan transition">Books</a>
@@ -33,79 +30,121 @@
         <a href="media.html" class="text-lime font-semibold">Media</a>
         <a href="connect.html" class="hover:text-cyan transition">Connect</a>
       </nav>
-      <button id="themeToggle" class="text-xs px-3 py-1.5 rounded-full border border-black/20 dark:border-white/20 hover:border-lime transition">
-        Paper Mode
-      </button>
+      <button id="themeToggle" class="text-xs px-3 py-1.5 rounded-full border border-black/20 dark:border-white/20 hover:border-lime transition">Paper Mode</button>
     </div>
   </header>
 
-  <main class="flex-1 max-w-6xl mx-auto px-6 py-14 w-full space-y-12">
-    <div>
+  <main class="flex-1 max-w-6xl mx-auto px-6 py-14 w-full space-y-16">
+    <section>
       <p class="text-xs uppercase tracking-widest text-cyan font-bold mb-2">From Page to Screen</p>
       <h1 class="text-4xl font-bold tracking-tight">Shows & Podcast</h1>
-      <p class="text-slate-600 dark:text-slate-400 mt-2">Short-form videos and long-form conversations expanding on the books.</p>
-    </div>
-
-    <div class="grid md:grid-cols-3 gap-6">
-      <div class="bg-white dark:bg-card border border-black/10 dark:border-white/10 rounded-xl p-6 flex flex-col justify-between">
-        <div>
-          <span class="text-xs font-bold text-lime bg-obsidian px-2.5 py-1 rounded dark:bg-lime/15 dark:text-lime">Podcast</span>
-          <h2 class="text-2xl font-bold mt-4">Great Ideas Great Life</h2>
-          <p class="text-sm text-slate-600 dark:text-slate-400 mt-2 leading-relaxed">
-            Honest conversations on execution, mindset, student growth, and real-world lessons without generic motivation.
-          </p>
+      <div class="grid md:grid-cols-3 gap-6 mt-8">
+        <div class="bg-white dark:bg-card border border-black/10 dark:border-white/10 rounded-xl p-6 flex flex-col justify-between">
+          <div><span class="text-xs font-bold text-lime bg-obsidian px-2.5 py-1 rounded dark:bg-lime/15 dark:text-lime">Podcast</span><h2 class="text-2xl font-bold mt-4">Great Ideas Great Life</h2><p class="text-sm text-slate-600 dark:text-slate-400 mt-2">Honest conversations on execution, mindset, student growth, and real-world lessons.</p></div>
+          <a href="connect.html" class="mt-6 text-sm font-bold text-cyan hover:underline">Suggest a Guest →</a>
         </div>
-        <a href="connect.html" class="mt-6 text-sm font-bold text-cyan hover:underline">Suggest a Guest / Episode →</a>
-      </div>
-
-      <div class="bg-white dark:bg-card border border-black/10 dark:border-white/10 rounded-xl p-6 flex flex-col justify-between">
-        <div>
-          <span class="text-xs font-bold text-cyan bg-cyan/15 px-2.5 py-1 rounded">Video Series</span>
-          <h2 class="text-2xl font-bold mt-4">The Unwritten Rules</h2>
-          <p class="text-sm text-slate-600 dark:text-slate-400 mt-2 leading-relaxed">
-            Fast 50-second breakdowns of the habits, boundaries, and truths most students learn too late.
-          </p>
+        <div class="bg-white dark:bg-card border border-black/10 dark:border-white/10 rounded-xl p-6 flex flex-col justify-between">
+          <div><span class="text-xs font-bold text-cyan bg-cyan/15 px-2.5 py-1 rounded">Video Series</span><h2 class="text-2xl font-bold mt-4">The Unwritten Rules</h2><p class="text-sm text-slate-600 dark:text-slate-400 mt-2">Fast 50-second breakdowns of the habits and truths most students learn too late.</p></div>
+          <a href="quotes.html" class="mt-6 text-sm font-bold text-cyan hover:underline">Read the Rules →</a>
         </div>
-        <a href="quotes.html" class="mt-6 text-sm font-bold text-cyan hover:underline">Read the Rules →</a>
-      </div>
-
-      <div class="bg-white dark:bg-card border border-black/10 dark:border-white/10 rounded-xl p-6 flex flex-col justify-between">
-        <div>
-          <span class="text-xs font-bold text-lime bg-obsidian px-2.5 py-1 rounded dark:bg-lime/15 dark:text-lime">Series</span>
-          <h2 class="text-2xl font-bold mt-4">Dil Se with Aviral</h2>
-          <p class="text-sm text-slate-600 dark:text-slate-400 mt-2 leading-relaxed">
-            Unfiltered reflections in Hinglish and English on self-respect, clarity, and staying grounded.
-          </p>
+        <div class="bg-white dark:bg-card border border-black/10 dark:border-white/10 rounded-xl p-6 flex flex-col justify-between">
+          <div><span class="text-xs font-bold text-lime bg-obsidian px-2.5 py-1 rounded dark:bg-lime/15 dark:text-lime">Series</span><h2 class="text-2xl font-bold mt-4">Dil Se with Aviral</h2><p class="text-sm text-slate-600 dark:text-slate-400 mt-2">Unfiltered reflections in Hinglish and English on self-respect and clarity.</p></div>
+          <a href="connect.html" class="mt-6 text-sm font-bold text-cyan hover:underline">Watch & Connect →</a>
         </div>
-        <a href="connect.html" class="mt-6 text-sm font-bold text-cyan hover:underline">Watch & Connect →</a>
       </div>
-    </div>
+    </section>
+
+    <!-- Blogs from Sheet -->
+    <section class="border-t border-black/10 dark:border-white/10 pt-12">
+      <div class="flex items-end justify-between mb-6">
+        <div><p class="text-xs uppercase tracking-widest text-lime font-bold mb-1">Essays</p><h2 class="text-2xl font-bold">Author Blogs</h2></div>
+        <span id="blogStatus" class="text-xs text-slate-500">Syncing...</span>
+      </div>
+      <div id="blogGrid" class="grid md:grid-cols-2 gap-6"></div>
+    </section>
+
+    <!-- Published 2027 Newsletters -->
+    <section class="border-t border-black/10 dark:border-white/10 pt-12">
+      <div class="flex items-end justify-between mb-6">
+        <div><p class="text-xs uppercase tracking-widest text-cyan font-bold mb-1">365-Day Archive</p><h2 class="text-2xl font-bold">Published 2027 Newsletters</h2></div>
+        <span id="nlStatus" class="text-xs text-slate-500">Syncing...</span>
+      </div>
+      <div id="nlGrid" class="space-y-4"></div>
+    </section>
   </main>
 
-  <div class="md:hidden fixed bottom-0 inset-x-0 bg-paper/95 dark:bg-obsidian/95 border-t border-black/10 dark:border-white/10 flex justify-around py-3 text-xs font-medium z-40">
-    <a href="index.html">Home</a>
-    <a href="books.html">Books</a>
-    <a href="quotes.html">Quotes</a>
-    <a href="media.html" class="text-lime font-bold">Media</a>
-    <a href="connect.html">Connect</a>
+  <!-- Reader Modal -->
+  <div id="readerModal" class="fixed inset-0 bg-black/75 z-50 hidden items-center justify-center p-4" onclick="if(event.target===this) closeReader()">
+    <div class="bg-paper dark:bg-card border border-white/15 rounded-2xl max-w-2xl w-full max-h-[85vh] overflow-y-auto p-8">
+      <div class="flex items-center justify-between mb-4">
+        <span id="rMeta" class="text-xs uppercase tracking-widest text-lime font-bold"></span>
+        <button onclick="closeReader()" class="text-sm px-3 py-1 rounded border border-black/20 dark:border-white/20">Close ✕</button>
+      </div>
+      <h3 id="rTitle" class="text-2xl font-bold mb-4"></h3>
+      <div id="rBody" class="font-serif text-lg leading-relaxed space-y-4 text-slate-700 dark:text-slate-200"></div>
+    </div>
   </div>
 
-  <footer class="border-t border-black/10 dark:border-white/10 py-6 text-center text-xs text-slate-500 pb-20 md:pb-6">
-    © 2026 Aviral Pathak • Author Hub
-  </footer>
+  <div class="md:hidden fixed bottom-0 inset-x-0 bg-paper/95 dark:bg-obsidian/95 border-t border-black/10 dark:border-white/10 flex justify-around py-3 text-xs font-medium z-40">
+    <a href="index.html">Home</a><a href="books.html">Books</a><a href="quotes.html">Quotes</a><a href="media.html" class="text-lime font-bold">Media</a><a href="connect.html">Connect</a>
+  </div>
+  <footer class="border-t border-black/10 dark:border-white/10 py-6 text-center text-xs text-slate-500 pb-20 md:pb-6">© 2026 Aviral Pathak • Author Hub</footer>
 
+  <script src="assets/author-api.js"></script>
   <script>
-    const html = document.documentElement;
-    const toggle = document.getElementById('themeToggle');
-    if (localStorage.getItem('theme') === 'light') {
-      html.classList.remove('dark');
-      toggle.textContent = 'Dark Mode';
+    initThemeToggle();
+    let readerItems = [];
+
+    function openReader(idx) {
+      const item = readerItems[idx];
+      if (!item) return;
+      document.getElementById("rMeta").textContent = item.meta;
+      document.getElementById("rTitle").textContent = item.title;
+      document.getElementById("rBody").innerHTML = item.body || `<p>${item.summary || ""}</p>`;
+      const modal = document.getElementById("readerModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
     }
-    toggle.addEventListener('click', () => {
-      html.classList.toggle('dark');
-      const isDark = html.classList.contains('dark');
-      localStorage.setItem('theme', isDark ? 'dark' : 'light');
-      toggle.textContent = isDark ? 'Paper Mode' : 'Dark Mode';
+    function closeReader() {
+      const modal = document.getElementById("readerModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    AuthorAPI.fetchAll().then(data => {
+      const blogs = Array.isArray(data.blogs) ? data.blogs : [];
+      const nls = Array.isArray(data.newsletters) ? data.newsletters : [];
+
+      document.getElementById("blogStatus").textContent = `${blogs.length} published`;
+      document.getElementById("blogGrid").innerHTML = blogs.length ? blogs.map(b => {
+        const idx = readerItems.push({ meta: `${b.Book || "Essay"} • ${b.PublishDate || ""}`, title: b.Title, body: b.ContentHTML, summary: b.Summary }) - 1;
+        return `
+          <article onclick="openReader(${idx})" class="bg-white dark:bg-card border border-black/10 dark:border-white/10 rounded-xl p-6 hover:border-lime cursor-pointer transition">
+            <p class="text-xs text-cyan font-bold uppercase tracking-wider">${b.Book || "Blog"} • ${b.PublishDate || ""}</p>
+            <h3 class="text-xl font-bold mt-2">${b.Title}</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400 mt-2">${b.Summary || ""}</p>
+            <span class="inline-block mt-4 text-xs font-bold text-lime">Read Essay →</span>
+          </article>
+        `;
+      }).join("") : `<p class="text-sm text-slate-500">No LIVE blogs published yet. Add rows in the <code>Blogs</code> tab.</p>`;
+
+      document.getElementById("nlStatus").textContent = `${nls.length} released as of ${data.today || "today"}`;
+      document.getElementById("nlGrid").innerHTML = nls.length ? nls.map(n => {
+        const idx = readerItems.push({ meta: `Day ${n.Day || ""} • ${n.Date || ""} • ${n.Book || ""}`, title: n.Subject, body: n.BodyHTML, summary: n.WebsiteExcerpt }) - 1;
+        return `
+          <div onclick="openReader(${idx})" class="bg-white dark:bg-card border border-black/10 dark:border-white/10 rounded-xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:border-cyan cursor-pointer transition">
+            <div>
+              <p class="text-xs text-lime font-bold">Day ${n.Day || ""} • ${n.Date || ""} • ${n.Book || ""}</p>
+              <h3 class="text-lg font-bold mt-1">${n.Subject}</h3>
+              <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">${n.WebsiteExcerpt || ""}</p>
+            </div>
+            <span class="text-xs font-bold text-cyan shrink-0">Read Note →</span>
+          </div>
+        `;
+      }).join("") : `<p class="text-sm text-slate-500">No 2027 newsletters released yet. Scheduled dates up to today will appear automatically.</p>`;
+    }).catch(() => {
+      document.getElementById("blogStatus").textContent = "Offline";
+      document.getElementById("nlStatus").textContent = "Offline";
     });
   </script>
 </body>
