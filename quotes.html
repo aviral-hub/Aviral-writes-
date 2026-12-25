@@ -22,10 +22,7 @@
 
   <header class="border-b border-black/10 dark:border-white/10 sticky top-0 z-40 backdrop-blur-md bg-paper/90 dark:bg-obsidian/90">
     <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
-      <a href="index.html" class="font-bold text-lg tracking-tight flex items-center gap-2">
-        <span class="w-2.5 h-2.5 rounded-full bg-lime inline-block"></span>
-        AVIRAL PATHAK
-      </a>
+      <a href="index.html" class="font-bold text-lg tracking-tight flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-lime inline-block"></span>AVIRAL PATHAK</a>
       <nav class="hidden md:flex items-center gap-6 text-sm font-medium">
         <a href="index.html" class="hover:text-cyan transition">Home</a>
         <a href="books.html" class="hover:text-cyan transition">Books</a>
@@ -33,9 +30,7 @@
         <a href="media.html" class="hover:text-cyan transition">Media</a>
         <a href="connect.html" class="hover:text-cyan transition">Connect</a>
       </nav>
-      <button id="themeToggle" class="text-xs px-3 py-1.5 rounded-full border border-black/20 dark:border-white/20 hover:border-lime transition">
-        Paper Mode
-      </button>
+      <button id="themeToggle" class="text-xs px-3 py-1.5 rounded-full border border-black/20 dark:border-white/20 hover:border-lime transition">Paper Mode</button>
     </div>
   </header>
 
@@ -44,7 +39,7 @@
       <div>
         <p class="text-xs uppercase tracking-widest text-lime font-bold mb-2">The Unwritten Rules</p>
         <h1 class="text-4xl font-bold tracking-tight">Quote Vault</h1>
-        <p class="text-slate-600 dark:text-slate-400 mt-2">Filter by theme and copy any quote straight to your clipboard.</p>
+        <p id="quoteStatus" class="text-slate-600 dark:text-slate-400 mt-2 text-sm">Syncing with Master Sheet...</p>
       </div>
       <div class="flex flex-wrap gap-2" id="filters">
         <button data-cat="All" class="filter-btn bg-lime text-obsidian font-bold text-xs px-4 py-2 rounded-full">All</button>
@@ -53,54 +48,43 @@
         <button data-cat="Confidence" class="filter-btn border border-black/20 dark:border-white/20 text-xs px-4 py-2 rounded-full hover:border-cyan">Confidence</button>
       </div>
     </div>
-
     <div id="quoteGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
   </main>
 
   <div class="md:hidden fixed bottom-0 inset-x-0 bg-paper/95 dark:bg-obsidian/95 border-t border-black/10 dark:border-white/10 flex justify-around py-3 text-xs font-medium z-40">
-    <a href="index.html">Home</a>
-    <a href="books.html">Books</a>
-    <a href="quotes.html" class="text-lime font-bold">Quotes</a>
-    <a href="media.html">Media</a>
-    <a href="connect.html">Connect</a>
+    <a href="index.html">Home</a><a href="books.html">Books</a><a href="quotes.html" class="text-lime font-bold">Quotes</a><a href="media.html">Media</a><a href="connect.html">Connect</a>
   </div>
+  <footer class="border-t border-black/10 dark:border-white/10 py-6 text-center text-xs text-slate-500 pb-20 md:pb-6">© 2026 Aviral Pathak • Author Hub</footer>
 
-  <footer class="border-t border-black/10 dark:border-white/10 py-6 text-center text-xs text-slate-500 pb-20 md:pb-6">
-    © 2026 Aviral Pathak • Author Hub
-  </footer>
-
+  <script src="assets/author-api.js"></script>
   <script>
-    const quotes = [
-      { text: "Small promises kept daily beat loud ambitions announced yearly.", book: "Practical Life Skills for Students", cat: "Student Life" },
-      { text: "Your attention isn't broken—it's just rented out to whoever interrupts you fastest.", book: "Why You Can't Pay Attention", cat: "Focus" },
-      { text: "Speaking with confidence starts the moment you stop apologizing for taking up space.", book: "How to Speak with Confidence", cat: "Confidence" },
-      { text: "Motion feels like progress, but execution is the only metric that counts.", book: "Practical Life Skills for Students", cat: "Student Life" },
-      { text: "If everything feels urgent, you haven't decided what actually matters.", book: "Why You Can't Pay Attention", cat: "Focus" },
-      { text: "A clean pause before you answer says more than twenty filler words.", book: "How to Speak with Confidence", cat: "Confidence" }
+    initThemeToggle();
+    let allQuotes = [
+      { Quote: "Small promises kept daily beat loud ambitions announced yearly.", Book: "Practical Life Skills for Students", Category: "Student Life" },
+      { Quote: "Your attention isn't broken—it's just rented out to whoever interrupts you fastest.", Book: "Why You Can't Pay Attention", Category: "Focus" },
+      { Quote: "Speaking with confidence starts the moment you stop apologizing for taking up space.", Book: "How to Speak with Confidence", Category: "Confidence" }
     ];
-
+    let activeFilter = "All";
     const grid = document.getElementById('quoteGrid');
 
-    function render(filter = 'All') {
-      const list = filter === 'All' ? quotes : quotes.filter(q => q.cat === filter);
-      grid.innerHTML = list.map((q, idx) => `
+    function render() {
+      const list = activeFilter === 'All' ? allQuotes : allQuotes.filter(q => String(q.Category || "").toLowerCase() === activeFilter.toLowerCase());
+      grid.innerHTML = list.map(q => `
         <div class="bg-white dark:bg-card border border-black/10 dark:border-white/10 rounded-xl p-6 flex flex-col justify-between">
           <div>
-            <span class="text-[10px] uppercase tracking-widest font-bold text-cyan">${q.cat}</span>
-            <p class="font-serif italic text-lg leading-relaxed mt-3 mb-5">“${q.text}”</p>
+            <span class="text-[10px] uppercase tracking-widest font-bold text-cyan">${q.Category || "General"}</span>
+            <p class="font-serif italic text-lg leading-relaxed mt-3 mb-5">“${q.Quote}”</p>
           </div>
           <div class="flex items-center justify-between pt-4 border-t border-black/10 dark:border-white/10">
-            <span class="text-[11px] text-slate-500">${q.book}</span>
-            <button onclick="copyQuote('${q.text.replace(/'/g, "\\'")}', '${q.book}', this)" class="text-xs font-bold text-lime bg-obsidian px-3 py-1.5 rounded hover:opacity-90 dark:bg-lime dark:text-obsidian">
-              Copy
-            </button>
+            <span class="text-[11px] text-slate-500">${q.Book || ""}</span>
+            <button onclick="copyQuote(this)" data-quote="${encodeURIComponent(`“${q.Quote}” — Aviral Pathak (${q.Book || ""})`)}" class="text-xs font-bold text-lime bg-obsidian px-3 py-1.5 rounded hover:opacity-90 dark:bg-lime dark:text-obsidian">Copy</button>
           </div>
         </div>
       `).join('');
     }
 
-    function copyQuote(text, book, btn) {
-      navigator.clipboard.writeText(`“${text}” — Aviral Pathak (${book})`);
+    function copyQuote(btn) {
+      navigator.clipboard.writeText(decodeURIComponent(btn.dataset.quote));
       const old = btn.textContent;
       btn.textContent = 'Copied!';
       setTimeout(() => btn.textContent = old, 1500);
@@ -108,28 +92,23 @@
 
     document.querySelectorAll('.filter-btn').forEach(btn => {
       btn.addEventListener('click', () => {
-        document.querySelectorAll('.filter-btn').forEach(b => {
-          b.className = 'filter-btn border border-black/20 dark:border-white/20 text-xs px-4 py-2 rounded-full hover:border-cyan';
-        });
+        document.querySelectorAll('.filter-btn').forEach(b => b.className = 'filter-btn border border-black/20 dark:border-white/20 text-xs px-4 py-2 rounded-full hover:border-cyan');
         btn.className = 'filter-btn bg-lime text-obsidian font-bold text-xs px-4 py-2 rounded-full';
-        render(btn.dataset.cat);
+        activeFilter = btn.dataset.cat;
+        render();
       });
     });
 
     render();
-
-    const html = document.documentElement;
-    const toggle = document.getElementById('themeToggle');
-    if (localStorage.getItem('theme') === 'light') {
-      html.classList.remove('dark');
-      toggle.textContent = 'Dark Mode';
-    }
-    toggle.addEventListener('click', () => {
-      html.classList.toggle('dark');
-      const isDark = html.classList.contains('dark');
-      localStorage.setItem('theme', isDark ? 'dark' : 'light');
-      toggle.textContent = isDark ? 'Paper Mode' : 'Dark Mode';
-    });
+    AuthorAPI.fetchAll().then(data => {
+      if (Array.isArray(data.quotes) && data.quotes.length) {
+        allQuotes = data.quotes;
+        render();
+        document.getElementById("quoteStatus").textContent = `${allQuotes.length} live quotes synced from Master Sheet.`;
+      } else {
+        document.getElementById("quoteStatus").textContent = "Showing defaults (add LIVE rows to Quotes tab).";
+      }
+    }).catch(() => { document.getElementById("quoteStatus").textContent = "Showing cached/default quotes."; });
   </script>
 </body>
 </html>
