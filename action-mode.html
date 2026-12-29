@@ -6,6 +6,9 @@
   <meta name="theme-color" content="#090d16" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Action Mode" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="apple-touch-icon" href="/icon-192.png" />
   <title>Action Mode OS — Daily Execution & Habit Engine</title>
   <style>
     :root {
@@ -268,6 +271,7 @@
         <div id="brandTitle">ACTION <span>MODE</span></div>
       </div>
       <div style="display:flex; gap:8px; align-items:center;">
+        <button id="installBtn" class="btn sm hidden" onclick="triggerInstall()">📲 Install</button>
         <span id="syncPill" class="pill">Ready</span>
         <span id="userLabel" class="muted" style="display:none;"></span>
         <button id="logoutBtn" class="btn sec sm hidden" onclick="logout()">Logout</button>
@@ -449,7 +453,6 @@
   <div id="toast">Saved</div>
 
   <script>
-    // PASTE YOUR DEPLOYED APPS SCRIPT WEB APP URL BELOW
     const API_URL = "https://script.google.com/macros/s/AKfycbxrkghC0QcJGJ3h6IbOUBtM_mWHsJ2IDzyPmwcFCqVGLykX4MDn8b8yUifNcrgZ3j8/exec";
 
     const ACCENTS = [
@@ -831,6 +834,35 @@
       if (e.key.toLowerCase() === "n" && !["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName) && user) {
         e.preventDefault(); openView("today"); document.getElementById("newTitle").focus();
       }
+    });
+
+    // PWA Service Worker & 1-Tap Install
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("/sw.js").catch(() => {});
+      });
+    }
+
+    let deferredPrompt = null;
+    window.addEventListener("beforeinstallprompt", e => {
+      e.preventDefault();
+      deferredPrompt = e;
+      document.getElementById("installBtn")?.classList.remove("hidden");
+    });
+
+    async function triggerInstall() {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      const { outcome } = await deferredPrompt.userChoice;
+      if (outcome === "accepted") {
+        document.getElementById("installBtn")?.classList.add("hidden");
+      }
+      deferredPrompt = null;
+    }
+
+    window.addEventListener("appinstalled", () => {
+      document.getElementById("installBtn")?.classList.add("hidden");
+      showToast("Action Mode installed!");
     });
 
     applyPrefs();
