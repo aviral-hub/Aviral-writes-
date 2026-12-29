@@ -9,27 +9,27 @@
   <meta name="apple-mobile-web-app-title" content="Action Mode" />
   <link rel="manifest" href="/manifest.json" />
   <link rel="apple-touch-icon" href="/icon-192.png" />
-  <title>Action Mode Pro — Daily Time-Block &amp; Execution OS</title>
+  <title>Action Mode Pro — Morning-to-Night Visual Time-Block OS</title>
   <style>
     :root {
-      --bg:#090d16; --surface:#111827; --surface-2:#172136; --glass:rgba(17,24,39,.86);
+      --bg:#090d16; --surface:#111827; --surface-2:#172136; --glass:rgba(17,24,39,.88);
       --border:rgba(148,163,184,.16); --text:#f8fafc; --muted:#94a3b8;
       --accent:#c5ff00; --accent-rgb:197,255,0; --cyan:#38bdf8;
-      --p1:#fb7185; --p2:#fbbf24; --p3:#38bdf8;
+      --p1:#fb7185; --p2:#fbbf24; --p3:#38bdf8; --purple:#a78bfa;
       --radius:16px; --ease:cubic-bezier(.22,1,.36,1);
     }
     *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
     body{
       font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
       background:
-        radial-gradient(650px 320px at 10% -5%,rgba(var(--accent-rgb),.09),transparent 60%),
+        radial-gradient(700px 320px at 10% -5%,rgba(var(--accent-rgb),.08),transparent 60%),
         radial-gradient(500px 300px at 95% 0%,rgba(56,189,248,.08),transparent 60%),
         var(--bg);
       color:var(--text);line-height:1.5;min-height:100vh;
       padding-bottom:calc(96px + env(safe-area-inset-bottom));overflow-x:hidden;
     }
-    .wrap{max-width:1120px;margin:0 auto;padding:0 14px}
-    header{position:sticky;top:0;z-index:40;background:rgba(9,13,22,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);padding-top:env(safe-area-inset-top)}
+    .wrap{max-width:1140px;margin:0 auto;padding:0 14px}
+    header{position:sticky;top:0;z-index:40;background:rgba(9,13,22,.9);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);padding-top:env(safe-area-inset-top)}
     .nav{display:flex;justify-content:space-between;align-items:center;padding:11px 0;gap:8px}
     .brand{font-weight:800;letter-spacing:-.025em;font-size:1.02rem;display:flex;align-items:center;gap:8px}
     .brand-dot{width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent)}
@@ -37,129 +37,131 @@
     .pill{font-size:.7rem;padding:4px 9px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--muted)}
     .pill.ok{color:var(--accent);border-color:rgba(var(--accent-rgb),.45);background:rgba(var(--accent-rgb),.08)}
 
-    input,select,textarea{width:100%;background:rgba(9,13,22,.82);color:var(--text);border:1px solid var(--border);border-radius:12px;padding:11px 12px;font-size:16px;font-family:inherit}
+    input,select,textarea{width:100%;background:rgba(9,13,22,.85);color:var(--text);border:1px solid var(--border);border-radius:12px;padding:11px 12px;font-size:16px;font-family:inherit}
     input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent)}
-    .btn{background:var(--accent);color:#090d16;font-weight:700;border:none;border-radius:12px;padding:11px 16px;cursor:pointer;font-size:.88rem;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:transform .14s var(--ease)}
+    .btn{background:var(--accent);color:#090d16;font-weight:700;border:none;border-radius:12px;padding:10px 15px;cursor:pointer;font-size:.86rem;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:transform .14s var(--ease)}
     .btn:active{transform:scale(.95)}
     .btn.sec{background:var(--surface-2);color:var(--text);border:1px solid var(--border)}
-    .btn.sm{padding:7px 11px;font-size:.78rem;border-radius:9px}
-    .btn.icon{width:34px;height:34px;padding:0;border-radius:10px}
+    .btn.sm{padding:6px 10px;font-size:.76rem;border-radius:9px}
+    .btn.icon{width:32px;height:32px;padding:0;border-radius:9px}
     .btn.del{background:transparent;color:var(--p1);border:1px solid rgba(251,113,133,.3)}
 
     .card{background:var(--glass);backdrop-filter:blur(12px);border:1px solid var(--border);border-radius:var(--radius);padding:16px;animation:fadeUp .3s var(--ease) both}
     @keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
     .meta{color:var(--cyan);font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:5px}
-    .muted{color:var(--muted);font-size:.84rem}
+    .muted{color:var(--muted);font-size:.83rem}
     .hidden{display:none!important}
 
-    /* Compact Mobile Hero */
-    .hero-card{display:flex;align-items:center;gap:14px;justify-content:space-between;flex-wrap:wrap;margin-bottom:14px}
-    .ring-wrap{position:relative;width:68px;height:68px;flex-shrink:0}
-    .ring-wrap svg{transform:rotate(-90deg);width:68px;height:68px}
+    /* In-App Slide-Down Notification Banner */
+    #inAppBanner{
+      position:fixed;top:12px;left:50%;transform:translateX(-50%) translateY(-130%);
+      width:calc(100% - 24px);max-width:480px;z-index:95;
+      background:rgba(17,24,39,.96);border:1px solid var(--accent);border-radius:16px;
+      padding:14px 16px;box-shadow:0 16px 40px rgba(0,0,0,.6);
+      transition:transform .32s var(--ease);
+    }
+    #inAppBanner.show{transform:translateX(-50%) translateY(0)}
+    .notif-badge{position:relative}
+    .notif-dot{position:absolute;top:-4px;right:-4px;background:var(--p1);color:#fff;font-size:.62rem;font-weight:800;min-width:16px;height:16px;border-radius:99px;display:flex;align-items:center;justify-content:center;padding:0 4px}
+
+    /* Hero + 18-Hour Day Coverage Strip */
+    .hero-card{margin-bottom:14px}
+    .hero-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    .ring-wrap{position:relative;width:64px;height:64px;flex-shrink:0}
+    .ring-wrap svg{transform:rotate(-90deg);width:64px;height:64px}
     .ring-bg{fill:none;stroke:var(--surface-2);stroke-width:7}
-    .ring-fg{fill:none;stroke:var(--accent);stroke-width:7;stroke-linecap:round;stroke-dasharray:188;stroke-dashoffset:188;transition:stroke-dashoffset .55s var(--ease)}
-    .ring-text{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.88rem}
+    .ring-fg{fill:none;stroke:var(--accent);stroke-width:7;stroke-linecap:round;stroke-dasharray:176;stroke-dashoffset:176;transition:stroke-dashoffset .55s var(--ease)}
+    .ring-text{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.82rem}
 
-    /* Horizontal Scrollable Filter Pills */
-    .h-scroll{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:12px;scrollbar-width:none}
-    .h-scroll::-webkit-scrollbar{display:none}
-    .chip-btn{background:var(--surface);color:var(--muted);border:1px solid var(--border);border-radius:999px;padding:7px 14px;font-size:.8rem;font-weight:600;white-space:nowrap;cursor:pointer}
-    .chip-btn.active{background:var(--accent);color:#090d16;border-color:var(--accent)}
+    .day-strip-wrap{margin-top:14px}
+    .day-strip{position:relative;height:14px;background:var(--surface-2);border-radius:999px;overflow:hidden;border:1px solid var(--border)}
+    .strip-seg{position:absolute;top:0;bottom:0;border-radius:4px;opacity:.9}
+    .strip-labels{display:flex;justify-content:space-between;font-size:.68rem;color:var(--muted);margin-top:4px;font-family:ui-monospace,monospace}
 
-    /* Swipeable Task Cards */
-    .layout{display:grid;grid-template-columns:1.65fr 1fr;gap:14px;align-items:start}
+    /* Visual Vertical Timeline (5 AM - 11 PM = 18 hrs * 60px = 1080px) */
+    .layout{display:grid;grid-template-columns:1.75fr 1fr;gap:14px;align-items:start}
+    .timeline-shell{position:relative;height:1080px;background:rgba(9,13,22,.55);border:1px solid var(--border);border-radius:14px;overflow:hidden}
+    .hour-row{
+      position:absolute;left:0;right:0;height:60px;border-bottom:1px dashed rgba(148,163,184,.12);
+      display:flex;align-items:flex-start;cursor:pointer;transition:background .15s;
+    }
+    .hour-row:hover{background:rgba(var(--accent-rgb),.04)}
+    .hour-label{width:54px;flex-shrink:0;font-family:ui-monospace,monospace;font-size:.7rem;color:var(--muted);padding:4px 8px;user-select:none}
+    .hour-slot-hint{font-size:.68rem;color:rgba(148,163,184,.28);padding:5px 8px;opacity:0;transition:opacity .15s}
+    .hour-row:hover .hour-slot-hint{opacity:1}
+
+    /* Visual Time Block on Timeline */
+    .t-block{
+      position:absolute;left:58px;right:10px;border-radius:11px;padding:7px 11px;
+      border-left:4px solid var(--cyan);background:rgba(23,33,54,.94);
+      border-top:1px solid rgba(255,255,255,.07);border-right:1px solid rgba(255,255,255,.07);border-bottom:1px solid rgba(255,255,255,.07);
+      display:flex;justify-content:space-between;align-items:center;gap:8px;overflow:hidden;
+      z-index:5;transition:transform .16s var(--ease),box-shadow .2s;
+    }
+    .t-block.nonneg{border-left-color:var(--accent);background:linear-gradient(90deg,rgba(var(--accent-rgb),.14),rgba(23,33,54,.96) 55%)}
+    .t-block.live{box-shadow:0 0 0 1.5px var(--accent),0 8px 24px rgba(var(--accent-rgb),.18);z-index:8}
+    .t-block.done{opacity:.52}.t-block.done .tb-name{text-decoration:line-through;color:var(--muted)}
+    .tb-time-mini{font-family:ui-monospace,monospace;font-size:.7rem;color:var(--cyan);font-weight:700}
+
+    /* Live Current-Time Line */
+    .now-line{position:absolute;left:48px;right:0;height:2px;background:var(--accent);z-index:12;pointer-events:none;box-shadow:0 0 10px var(--accent)}
+    .now-dot{position:absolute;left:-5px;top:-4px;width:10px;height:10px;border-radius:50%;background:var(--accent)}
+    .now-tag{position:absolute;left:-46px;top:-9px;background:var(--accent);color:#090d16;font-size:.62rem;font-weight:800;padding:1px 4px;border-radius:4px;font-family:ui-monospace,monospace}
+
+    /* Swipeable List Cards */
     .swipe-wrap{position:relative;overflow:hidden;border-radius:14px;margin-bottom:10px}
-    .swipe-bg{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;padding:0 20px;font-weight:800;font-size:.8rem;letter-spacing:.04em;text-transform:uppercase;pointer-events:none}
-    .swipe-bg .act-complete{color:#090d16;opacity:0;transition:opacity .15s}
-    .swipe-bg .act-delete{color:#fff;opacity:0;transition:opacity .15s}
-    .swipe-wrap.swiping-right{background:var(--accent)}
-    .swipe-wrap.swiping-right .act-complete{opacity:1}
-    .swipe-wrap.swiping-left{background:var(--p1)}
-    .swipe-wrap.swiping-left .act-delete{opacity:1}
-
-    .task-card{position:relative;z-index:2;background:var(--surface-2);border:1px solid var(--border);border-left:4px solid var(--p3);border-radius:14px;padding:13px;touch-action:pan-y;will-change:transform;transition:transform .22s var(--ease)}
+    .swipe-bg{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;padding:0 18px;font-weight:800;font-size:.78rem;text-transform:uppercase;pointer-events:none}
+    .swipe-wrap.swiping-right{background:var(--accent);color:#090d16}
+    .swipe-wrap.swiping-left{background:var(--p1);color:#fff}
+    .task-card{position:relative;z-index:2;background:var(--surface-2);border:1px solid var(--border);border-left:4px solid var(--cyan);border-radius:14px;padding:12px;touch-action:pan-y;transition:transform .2s var(--ease)}
     .task-card.dragging{transition:none}
-    .task-card.p1{border-left-color:var(--p1)}
-    .task-card.p2{border-left-color:var(--p2)}
-    .task-card.nonneg{border-color:rgba(var(--accent-rgb),.65);border-left-color:var(--accent);background:linear-gradient(90deg,rgba(var(--accent-rgb),.08),var(--surface-2) 60%)}
-    .task-card.done{opacity:.58}.task-card.done .t-name{text-decoration:line-through;color:var(--muted)}
-    .task-top{display:grid;grid-template-columns:auto 1fr auto;gap:11px;align-items:center}
-    .chk-btn{width:26px;height:26px;border-radius:8px;border:2px solid var(--muted);background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#090d16;font-weight:900;font-size:.88rem}
+    .task-card.nonneg{border-left-color:var(--accent)}
+    .task-card.done{opacity:.55}.task-card.done .t-name{text-decoration:line-through;color:var(--muted)}
+    .chk-btn{width:24px;height:24px;border-radius:7px;border:2px solid var(--muted);background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#090d16;font-weight:900;font-size:.82rem;flex-shrink:0}
     .chk-btn.checked{background:var(--accent);border-color:var(--accent)}
-    .tag{font-size:.69rem;padding:2px 8px;border-radius:999px;background:rgba(56,189,248,.1);border:1px solid rgba(56,189,248,.22);color:var(--cyan);margin-right:5px}
-    .tag.rec{background:rgba(197,255,0,.1);border-color:rgba(197,255,0,.28);color:var(--accent)}
 
-    /* Daily Time-Block Cards */
-    .tb-form{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
-    .tb-card{
-      display:grid;grid-template-columns:112px 1fr auto;gap:12px;align-items:center;
-      background:var(--surface-2);border:1px solid var(--border);border-radius:14px;
-      padding:13px;margin-bottom:10px;position:relative;
-    }
-    .tb-card.live{border-color:var(--accent);background:linear-gradient(90deg,rgba(var(--accent-rgb),.12),var(--surface-2) 65%);box-shadow:0 0 20px rgba(var(--accent-rgb),.12)}
-    .tb-card.done{opacity:.55}.tb-card.done .tb-title{text-decoration:line-through;color:var(--muted)}
-    .tb-time{font-family:ui-monospace,monospace;font-size:.8rem;font-weight:700;color:var(--cyan);line-height:1.35}
-    .live-badge{display:inline-block;margin-top:4px;font-size:.65rem;font-weight:800;padding:2px 6px;border-radius:6px;background:var(--accent);color:#090d16}
+    /* Whole-Day Wizard Banner */
+    .plan-prompt{border:1px dashed rgba(var(--accent-rgb),.5);background:linear-gradient(135deg,rgba(var(--accent-rgb),.08),rgba(56,189,248,.06));margin-bottom:14px}
 
-    /* Eisenhower Matrix */
-    .matrix{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-    .quad{background:rgba(9,13,22,.55);border:1px solid var(--border);border-radius:14px;padding:12px;min-height:150px}
-    .quad h4{font-size:.76rem;text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px}
-
-    /* Reward & Timer */
-    .reward-box{border-radius:var(--radius);padding:15px;text-align:center;border:1px dashed var(--border);background:var(--surface)}
-    .reward-box.unlocked{border-style:solid;border-color:var(--accent);background:linear-gradient(145deg,rgba(var(--accent-rgb),.14),var(--surface))}
-
-    /* Floating Action Button (FAB) */
-    .fab{
-      position:fixed;right:18px;bottom:calc(78px + env(safe-area-inset-bottom));z-index:55;
-      width:58px;height:58px;border-radius:50%;background:var(--accent);color:#090d16;
-      border:none;font-size:1.8rem;font-weight:800;cursor:pointer;
-      box-shadow:0 10px 28px rgba(var(--accent-rgb),.38);
-      display:flex;align-items:center;justify-content:center;transition:transform .18s var(--ease);
-    }
-    .fab:active{transform:scale(.9)}
-
-    /* Slide-Up Bottom Sheet */
-    .sheet-backdrop{position:fixed;inset:0;z-index:75;background:rgba(4,7,14,.72);backdrop-filter:blur(6px);display:flex;align-items:flex-end;justify-content:center}
-    .sheet{
-      width:100%;max-width:540px;background:var(--surface);border-top:1px solid var(--border);
-      border-radius:22px 22px 0 0;padding:16px 18px calc(22px + env(safe-area-inset-bottom));
-      animation:slideUp .26s var(--ease) both;
-    }
+    /* FAB + Slide-Up Sheet + Nav */
+    .fab{position:fixed;right:18px;bottom:calc(78px + env(safe-area-inset-bottom));z-index:55;width:56px;height:56px;border-radius:50%;background:var(--accent);color:#090d16;border:none;font-size:1.7rem;font-weight:800;cursor:pointer;box-shadow:0 10px 28px rgba(var(--accent-rgb),.36)}
+    .sheet-backdrop{position:fixed;inset:0;z-index:80;background:rgba(4,7,14,.74);backdrop-filter:blur(6px);display:flex;align-items:flex-end;justify-content:center}
+    .sheet{width:100%;max-width:520px;background:var(--surface);border-top:1px solid var(--border);border-radius:22px 22px 0 0;padding:16px 18px calc(22px + env(safe-area-inset-bottom));animation:slideUp .24s var(--ease) both;max-height:85vh;overflow-y:auto}
     @keyframes slideUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
-    .sheet-handle{width:42px;height:4px;border-radius:999px;background:var(--border);margin:0 auto 14px}
-    .opt-row{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
-    .opt-pill{background:var(--surface-2);color:var(--muted);border:1px solid var(--border);border-radius:9px;padding:6px 11px;font-size:.78rem;font-weight:600;cursor:pointer}
-    .opt-pill.active{background:var(--accent);color:#090d16;border-color:var(--accent)}
+    .sheet-handle{width:40px;height:4px;border-radius:99px;background:var(--border);margin:0 auto 12px}
 
-    /* Bottom Nav */
-    .mobile-nav{
-      position:fixed;bottom:0;left:0;right:0;z-index:50;
-      background:rgba(9,13,22,.95);backdrop-filter:blur(16px);border-top:1px solid var(--border);
-      padding:7px 8px calc(7px + env(safe-area-inset-bottom));
-      display:grid;grid-template-columns:repeat(5,1fr);gap:4px;
-    }
-    .m-btn{background:transparent;border:none;color:var(--muted);font-size:.68rem;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;border-radius:10px;cursor:pointer;font-weight:600}
+    .mobile-nav{position:fixed;bottom:0;left:0;right:0;z-index:50;background:rgba(9,13,22,.96);backdrop-filter:blur(16px);border-top:1px solid var(--border);padding:7px 8px calc(7px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+    .m-btn{background:transparent;border:none;color:var(--muted);font-size:.69rem;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;border-radius:10px;cursor:pointer;font-weight:600}
     .m-btn span{font-size:1.1rem}
     .m-btn.active{color:var(--accent);background:rgba(var(--accent-rgb),.1)}
 
-    #toast{position:fixed;top:68px;left:50%;transform:translateX(-50%) translateY(-16px);background:var(--surface-2);color:var(--text);border:1px solid var(--accent);padding:8px 16px;border-radius:999px;font-size:.8rem;font-weight:600;opacity:0;pointer-events:none;z-index:90;transition:all .25s var(--ease)}
+    .tag{font-size:.68rem;padding:2px 7px;border-radius:999px;background:rgba(56,189,248,.12);color:var(--cyan);margin-right:5px}
+    #toast{position:fixed;bottom:84px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--surface-2);color:var(--text);border:1px solid var(--accent);padding:8px 16px;border-radius:999px;font-size:.8rem;font-weight:600;opacity:0;pointer-events:none;z-index:90;transition:all .24s var(--ease)}
     #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
-    @media(max-width:820px){
-      .layout,.matrix{grid-template-columns:1fr}
-      .tb-card{grid-template-columns:92px 1fr auto;gap:8px;padding:11px}
-    }
+    @media(max-width:840px){ .layout{grid-template-columns:1fr} }
   </style>
 </head>
 <body>
+  <!-- IN-APP SLIDE-DOWN NOTIFICATION BANNER -->
+  <div id="inAppBanner">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">
+      <div>
+        <div class="meta" id="banMeta" style="color:var(--accent);">⏰ Time-Block Alert</div>
+        <div id="banTitle" style="font-weight:700;font-size:.98rem;">Block Starting Now</div>
+        <div id="banBody" class="muted" style="font-size:.82rem;"></div>
+      </div>
+      <button class="btn sec sm" onclick="closeBanner()">✕</button>
+    </div>
+    <div id="banActions" style="display:flex;gap:8px;margin-top:10px;"></div>
+  </div>
+
   <header>
     <div class="wrap nav">
       <div class="brand"><div class="brand-dot"></div><div>ACTION <span>PRO</span></div></div>
       <div style="display:flex;gap:6px;align-items:center;">
         <button id="installBtn" class="btn sm hidden" onclick="triggerInstall()">📲</button>
-        <button id="notifBtn" class="btn sec sm" onclick="enableNotifications()">🔔 Alerts</button>
+        <button class="btn sec sm notif-badge" onclick="openNotifDrawer()">🔔 <span id="notifCount" class="notif-dot hidden">0</span></button>
         <button id="soundBtn" class="btn sec sm" onclick="toggleSound()">🔊</button>
         <span id="syncPill" class="pill">Ready</span>
         <button id="logoutBtn" class="btn sec sm hidden" onclick="logout()">Exit</button>
@@ -167,587 +169,668 @@
     </div>
   </header>
 
-  <main class="wrap" style="padding-top:16px;">
+  <main class="wrap" style="padding-top:14px;">
     <!-- AUTH -->
     <section id="authView" class="card" style="max-width:440px;margin:20px auto;">
-      <div class="meta">Mobile-First Execution OS</div>
-      <h1 style="font-size:1.6rem;margin-bottom:12px;">Enter Action Mode</h1>
-      <div class="h-scroll">
-        <button class="chip-btn active" id="tLogin" onclick="switchAuth('login')">Sign In</button>
-        <button class="chip-btn" id="tReg" onclick="switchAuth('register')">Register</button>
+      <div class="meta">Morning-to-Night Visual Planner</div>
+      <h1 style="font-size:1.55rem;margin-bottom:12px;">Plan Your Whole Day</h1>
+      <div style="display:flex;gap:8px;margin-bottom:14px;">
+        <button class="btn sm" id="tLogin" style="flex:1;" onclick="switchAuth('login')">Sign In</button>
+        <button class="btn sec sm" id="tReg" style="flex:1;" onclick="switchAuth('register')">Register</button>
       </div>
-      <form id="loginForm" onsubmit="doLogin(event)" style="display:grid;gap:11px;">
+      <form id="loginForm" onsubmit="doLogin(event)" style="display:grid;gap:10px;">
         <input id="liEmail" type="email" required placeholder="Email" />
         <input id="liPass" type="password" required placeholder="Password" />
         <button class="btn" type="submit">Sign In</button>
         <div id="liMsg" class="muted"></div>
       </form>
-      <form id="regForm" class="hidden" onsubmit="doRegister(event)" style="display:grid;gap:11px;">
+      <form id="regForm" class="hidden" onsubmit="doRegister(event)" style="display:grid;gap:10px;">
         <input id="rgName" required placeholder="Your Name" />
-        <input id="rgEmail" type="email" required placeholder="Email" />
+        <input id="rgEmail" type="email" required placeholder="Email (for 6:00 AM, Daily & Weekly Reports)" />
         <input id="rgPass" type="password" minlength="4" required placeholder="Password (4+ chars)" />
-        <input id="rgReward" required placeholder="Daily Earned Reward (e.g. Coffee walk)" />
-        <button class="btn" type="submit">Create Workspace</button>
+        <input id="rgReward" required placeholder="Daily Earned Reward (e.g. Evening coffee walk)" />
+        <button class="btn" type="submit">Create My Planner</button>
         <div id="rgMsg" class="muted"></div>
       </form>
     </section>
 
-    <!-- APP -->
+    <!-- APP WORKSPACE -->
     <section id="appView" class="hidden">
-      <!-- COMPACT HERO -->
+      <!-- HERO + 18-HOUR VISUAL DAY COVERAGE STRIP -->
       <div class="card hero-card">
-        <div style="display:flex;align-items:center;gap:12px;">
-          <div class="ring-wrap">
-            <svg viewBox="0 0 68 68"><circle class="ring-bg" cx="34" cy="34" r="30"></circle><circle class="ring-fg" id="ringFg" cx="34" cy="34" r="30"></circle></svg>
-            <div class="ring-text" id="ringPct">0%</div>
+        <div class="hero-top">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <div class="ring-wrap">
+              <svg viewBox="0 0 64 64"><circle class="ring-bg" cx="32" cy="32" r="28"></circle><circle class="ring-fg" id="ringFg" cx="32" cy="32" r="28"></circle></svg>
+              <div class="ring-text" id="ringPct">0%</div>
+            </div>
+            <div>
+              <div class="meta" id="greetingMeta">Full-Day Plan</div>
+              <div id="heroStats" style="font-weight:700;font-size:.98rem;">0h planned · 0/0 blocks</div>
+              <div class="muted" id="nextBlockLine">No upcoming blocks yet</div>
+            </div>
           </div>
-          <div>
-            <div class="meta" id="greetingMeta">Today</div>
-            <div id="heroHeadline" style="font-weight:700;font-size:1rem;">Swipe right ✓ · Swipe left ✕</div>
-            <div class="muted" id="kpiLine">0/0 shipped · 1d 🔥</div>
-          </div>
+          <input id="datePicker" type="date" style="width:auto;padding:8px 10px;font-size:.84rem;" onchange="loadWorkspace()" />
         </div>
-        <input id="datePicker" type="date" style="width:auto;padding:8px 10px;font-size:.84rem;" onchange="loadWorkspace()" />
+
+        <div class="day-strip-wrap">
+          <div class="day-strip" id="dayStrip"></div>
+          <div class="strip-labels"><span>5 AM</span><span>9 AM</span><span>1 PM</span><span>5 PM</span><span>9 PM</span><span>11 PM</span></div>
+        </div>
       </div>
 
-      <!-- VIEW 1: TODAY TASKS -->
-      <div id="v_today" class="layout">
-        <div>
-          <div class="h-scroll" id="catFilterBar"></div>
-          <div id="taskList"></div>
+      <!-- EMPTY-DAY FULL PLAN PROMPT -->
+      <div id="planPrompt" class="card plan-prompt hidden">
+        <div class="meta" style="color:var(--accent);">Morning → Night Planning Prompt</div>
+        <h3 style="margin-bottom:6px;">Your day isn't time-blocked yet.</h3>
+        <p class="muted" style="margin-bottom:12px;">Load a full Morning-to-Night blueprint in 1 tap (editable anytime) or tap any hour on the timeline below.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn sm" onclick="loadFullDayBlueprint('peak')">⚡ Peak Execution Day (6 AM–10 PM)</button>
+          <button class="btn sec sm" onclick="loadFullDayBlueprint('balanced')">🌿 Balanced Study/Work Day</button>
+        </div>
+      </div>
+
+      <!-- VIEW 1: VISUAL TIMELINE (PRIMARY) -->
+      <div id="v_timeline" class="layout">
+        <div class="card" style="padding:14px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+            <div>
+              <div class="meta">Visual Time-Block Schedule (5 AM – 11 PM)</div>
+              <div class="muted" style="font-size:.78rem;">Tap any empty hour to add a block</div>
+            </div>
+            <button class="btn sec sm" onclick="scrollToNow()">● Now</button>
+          </div>
+          <div class="timeline-shell" id="timelineShell"></div>
         </div>
 
+        <!-- SIDEBAR: FOCUS TIMER + REWARD + REPORT STATUS -->
         <div style="display:grid;gap:12px;">
-          <div id="rewardBox" class="reward-box">
-            <div class="meta" id="rewardState">🔒 Reward Locked</div>
-            <div id="rewardText" style="font-weight:700;margin-bottom:6px;">Earned Reward</div>
-            <div class="muted">Finish ★ Non-Negotiable or 75% to unlock.</div>
-          </div>
-
           <div class="card">
             <div style="display:flex;justify-content:space-between;align-items:center;">
-              <div class="meta">Focus Sprint &amp; Noise</div>
+              <div class="meta">Active Block Timer</div>
               <button id="noiseBtn" class="btn sec sm" onclick="toggleBrownNoise()">🎧 Noise: Off</button>
             </div>
             <div style="display:flex;justify-content:space-between;align-items:center;margin:8px 0;">
               <div id="timerDisp" style="font-size:2rem;font-weight:800;font-family:ui-monospace,monospace;color:var(--accent);">25:00</div>
-              <div id="timerName" class="muted" style="text-align:right;max-width:150px;">Tap ⏱ on any task</div>
+              <div id="timerName" class="muted" style="text-align:right;max-width:155px;">Tap ⏱ on any block</div>
             </div>
             <div style="display:flex;gap:8px;">
               <button class="btn sm" style="flex:1;" onclick="toggleTimer()">Start / Pause</button>
               <button class="btn sec sm" onclick="resetTimer()">Reset</button>
             </div>
           </div>
+
+          <div class="card" id="rewardBox" style="text-align:center;">
+            <div class="meta" id="rewardState">🔒 Reward Locked</div>
+            <div id="rewardText" style="font-weight:700;margin-bottom:4px;">Earned Reward</div>
+            <div class="muted">Complete ★ Non-Negotiable or 75% of blocks.</div>
+          </div>
+
+          <div class="card">
+            <div class="meta">Automated Email Cadence</div>
+            <div class="muted" style="font-size:.82rem;display:grid;gap:5px;">
+              <div>☀️ <strong>6:00 AM Daily:</strong> Morning plan briefing</div>
+              <div>📊 <strong>9:30 PM Daily:</strong> Hours &amp; completion report</div>
+              <div>🏆 <strong>Sunday 8:00 PM:</strong> Weekly visual scorecard</div>
+            </div>
+            <button class="btn sec sm" style="margin-top:10px;width:100%;" onclick="enableNotifications()">🔔 Enable Browser Push + In-App Alerts</button>
+          </div>
         </div>
       </div>
 
-      <!-- VIEW 2: DAILY TIME-BLOCK SCHEDULE -->
-      <div id="v_blocks" class="hidden">
+      <!-- VIEW 2: SWIPEABLE LIST VIEW -->
+      <div id="v_list" class="hidden">
+        <div class="meta" style="margin-bottom:8px;">Swipe Right ✓ Complete · Swipe Left ✕ Delete</div>
+        <div id="taskList"></div>
+      </div>
+
+      <!-- VIEW 3: DAILY SUMMARY / REPORT PREVIEW -->
+      <div id="v_report" class="hidden">
         <div class="card" style="margin-bottom:14px;">
-          <div class="meta">Daily Time-Blocking · Auto Alerts</div>
-          <h3 style="margin-bottom:10px;">Schedule From → To Work Block</h3>
-          <form onsubmit="addTimeBlock(event)" class="tb-form">
-            <div>
-              <label class="muted" style="font-size:.75rem;">From Time</label>
-              <input id="tbStart" type="time" required value="09:00" />
-            </div>
-            <div>
-              <label class="muted" style="font-size:.75rem;">To Time</label>
-              <input id="tbEnd" type="time" required value="10:00" />
-            </div>
-            <div style="grid-column:span 2;">
-              <input id="tbTitle" required placeholder="What work will you do in this block?" />
-            </div>
-            <select id="tbCat">
-              <option>Deep Work</option><option>Study</option><option>Health</option><option>Meetings</option><option>Personal</option>
-            </select>
-            <button class="btn" type="submit">+ Add Block &amp; Alert</button>
-          </form>
+          <div class="meta">Live Daily Report Preview</div>
+          <h3 style="margin-bottom:10px;">Today's Time Allocation</h3>
+          <div id="reportBreakdown" class="muted"></div>
         </div>
-
-        <div id="timeBlockList"></div>
-      </div>
-
-      <!-- VIEW 3: EISENHOWER MATRIX -->
-      <div id="v_matrix" class="hidden">
-        <div class="meta" style="margin-bottom:8px;">Eisenhower Priority Matrix</div>
-        <div class="matrix" id="matrixGrid"></div>
-      </div>
-
-      <!-- VIEW 4: BRAIN DUMP -->
-      <div id="v_dump" class="hidden">
         <div class="card">
-          <div class="meta">Zero-Friction Inbox</div>
-          <h3 style="margin-bottom:10px;">Brain Dump</h3>
-          <form onsubmit="addDump(event)" style="display:flex;gap:8px;margin-bottom:12px;">
-            <input id="dumpInput" required placeholder="Park a thought or errand..." />
-            <button class="btn sm" type="submit">+ Park</button>
-          </form>
-          <div id="dumpList"></div>
+          <div class="meta">In-App Notification Log</div>
+          <h3 style="margin-bottom:8px;">Today's Reminders</h3>
+          <div id="reportNotifLog" class="muted">No reminders fired yet today.</div>
         </div>
       </div>
 
-      <!-- VIEW 5: MORE (GOALS + SETTINGS + EXPORT) -->
-      <div id="v_more" class="hidden">
-        <div class="card" style="margin-bottom:14px;">
-          <div class="meta">Recurring Targets</div>
-          <h3 style="margin-bottom:10px;">Weekly Goals</h3>
-          <form onsubmit="addGoal(event)" style="display:grid;grid-template-columns:1.5fr 75px auto;gap:8px;margin-bottom:12px;">
-            <input id="goalTitle" required placeholder="e.g. Gym, Study Hours" />
-            <input id="goalTarget" type="number" min="1" value="5" />
-            <button class="btn sm" type="submit">+ Add</button>
-          </form>
-          <div id="goalList"></div>
-        </div>
-
+      <!-- VIEW 4: SETTINGS & FULL-DAY TEMPLATES -->
+      <div id="v_settings" class="hidden">
         <div class="card" style="display:grid;gap:12px;">
-          <div class="meta">Pro Tools &amp; Backup</div>
+          <div class="meta">Controls &amp; Alerts</div>
+          <h3>Settings &amp; Quick Tests</h3>
           <div style="display:flex;gap:8px;">
             <input id="rewardInput" placeholder="Update daily earned reward..." />
             <button class="btn sec sm" onclick="saveReward()">Save</button>
           </div>
-          <button class="btn sec" onclick="testAlert()">🔔 Test Sound &amp; Notification</button>
-          <button class="btn sec" onclick="exportCSV()">📥 Export Today's Tasks (CSV)</button>
+          <button class="btn sec" onclick="testInAppAlert()">🔔 Test In-App Notification + Sound</button>
+          <button class="btn sec" onclick="loadFullDayBlueprint('peak')">⚡ Load Peak Execution Day (6 AM–10 PM)</button>
+          <button class="btn sec" onclick="exportCSV()">📥 Export Day Schedule (CSV)</button>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- FLOATING ACTION BUTTON -->
+  <!-- FAB -->
   <button id="fabBtn" class="fab hidden" onclick="openSheet()">+</button>
 
-  <!-- SLIDE-UP BOTTOM SHEET -->
+  <!-- SLIDE-UP BOTTOM SHEET: ADD TIME-BLOCKED TASK -->
   <div id="addSheet" class="sheet-backdrop hidden" onclick="if(event.target===this)closeSheet()">
     <div class="sheet">
       <div class="sheet-handle"></div>
-      <div class="meta">Quick Add Task</div>
+      <div class="meta">Add Time-Blocked Task</div>
       <form onsubmit="addTask(event)" style="display:grid;gap:10px;">
-        <input id="newTitle" required placeholder="What needs to get done?" />
+        <input id="newTitle" required placeholder="Task / Work block title..." />
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <div><label class="muted" style="font-size:.74rem;">From</label><input id="newStart" type="time" required value="09:00" /></div>
+          <div><label class="muted" style="font-size:.74rem;">To</label><input id="newEnd" type="time" required value="10:00" /></div>
+        </div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
           <select id="newCat">
-            <option>Focus</option><option>Work</option><option>Health</option><option>Study</option><option>Personal</option>
+            <option>Deep Work</option><option>Morning Routine</option><option>Study / MBA</option><option>Health / Gym</option><option>Meetings</option><option>Personal</option>
           </select>
-          <select id="newRecur">
-            <option value="none">One-time</option>
-            <option value="daily">↻ Daily</option>
-            <option value="weekdays">↻ Weekdays</option>
-            <option value="weekly">↻ Weekly</option>
+          <select id="newPrio">
+            <option value="P1">🔴 P1 Urgent</option>
+            <option value="P2" selected>🟡 P2 Important</option>
+            <option value="P3">🔵 P3 Normal</option>
           </select>
         </div>
-        <div>
-          <span class="muted" style="font-size:.76rem;">Priority</span>
-          <div class="opt-row">
-            <button type="button" class="opt-pill active" onclick="pickPrio('P1',this)">🔴 P1 Urgent</button>
-            <button type="button" class="opt-pill" onclick="pickPrio('P2',this)">🟡 P2 Important</button>
-            <button type="button" class="opt-pill" onclick="pickPrio('P3',this)">🔵 P3 Normal</button>
-          </div>
-        </div>
-        <div>
-          <span class="muted" style="font-size:.76rem;">Duration &amp; Optional Reminder</span>
-          <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:4px;">
-            <button type="button" class="opt-pill" onclick="pickMin(15,this)">15m</button>
-            <button type="button" class="opt-pill active" onclick="pickMin(25,this)">25m</button>
-            <button type="button" class="opt-pill" onclick="pickMin(45,this)">45m</button>
-            <button type="button" class="opt-pill" onclick="pickMin(90,this)">90m</button>
-            <input id="newRemind" type="time" style="width:auto;padding:6px 10px;font-size:.82rem;" />
-          </div>
-        </div>
-        <button class="btn" type="submit" style="margin-top:4px;">Add to Action Queue</button>
+        <label style="display:flex;align-items:center;gap:8px;font-size:.86rem;color:var(--muted);">
+          <input id="newNonNeg" type="checkbox" style="width:18px;height:18px;accent-color:var(--accent);" />
+          Pin as ★ Non-Negotiable Block
+        </label>
+        <button class="btn" type="submit">Add to Timeline &amp; Set Reminders</button>
       </form>
+    </div>
+  </div>
+
+  <!-- NOTIFICATION INBOX DRAWER -->
+  <div id="notifDrawer" class="sheet-backdrop hidden" onclick="if(event.target===this)closeNotifDrawer()">
+    <div class="sheet">
+      <div class="sheet-handle"></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <div class="meta" style="margin:0;">In-App Notification Center</div>
+        <button class="btn sec sm" onclick="clearNotifLog()">Clear</button>
+      </div>
+      <div id="notifDrawerList" class="muted">No notifications yet.</div>
     </div>
   </div>
 
   <!-- BOTTOM NAV -->
   <nav id="mobileNav" class="mobile-nav hidden">
-    <button class="m-btn active" data-view="today" onclick="openView('today')"><span>⚡</span>Today</button>
-    <button class="m-btn" data-view="blocks" onclick="openView('blocks')"><span>🗓️</span>Blocks</button>
-    <button class="m-btn" data-view="matrix" onclick="openView('matrix')"><span>⊞</span>Matrix</button>
-    <button class="m-btn" data-view="dump" onclick="openView('dump')"><span>🧠</span>Dump</button>
-    <button class="m-btn" data-view="more" onclick="openView('more')"><span>⚙️</span>More</button>
+    <button class="m-btn active" data-view="timeline" onclick="openView('timeline')"><span>🗓️</span>Timeline</button>
+    <button class="m-btn" data-view="list" onclick="openView('list')"><span>⚡</span>List</button>
+    <button class="m-btn" data-view="report" onclick="openView('report')"><span>📊</span>Report</button>
+    <button class="m-btn" data-view="settings" onclick="openView('settings')"><span>⚙️</span>Settings</button>
   </nav>
 
   <div id="toast">Saved</div>
 
   <script>
     const API_URL = "https://script.google.com/macros/s/AKfycbxrkghC0QcJGJ3h6IbOUBtM_mWHsJ2IDzyPmwcFCqVGLykX4MDn8b8yUifNcrgZ3j8/exec";
-    let user = null, tasks = [], activeCat = "All", selPrio = "P1", selMin = 25;
-    let tSec = 1500, tTotal = 1500, tId = null;
-    let soundEnabled = JSON.parse(localStorage.getItem("am_sound") ?? "true");
-    let dumpItems = JSON.parse(localStorage.getItem("am_dump") || "[]");
-    let weeklyGoals = JSON.parse(localStorage.getItem("am_goals") || "[]");
-    const firedAlerts = new Set();
+    const $ = id => document.getElementById(id);
+    const DAY_START = 5 * 60; // 05:00 AM
+    const DAY_END = 23 * 60;  // 11:00 PM
+    const CAT_COLORS = {
+      "Deep Work":"#c5ff00", "Morning Routine":"#fbbf24", "Study / MBA":"#38bdf8",
+      "Health / Gym":"#4ade80", "Meetings":"#fb7185", "Personal":"#a78bfa"
+    };
 
-    // --- WEB AUDIO SOUND & ALERT ENGINE ---
+    const FULL_DAY_BLUEPRINTS = {
+      peak: [
+        { start:"06:00", end:"06:45", title:"Morning Walk, Hydration & State Reset", cat:"Morning Routine", nonNeg:false },
+        { start:"07:00", end:"08:30", title:"Deep Work Block #1 (Zero Distractions)", cat:"Deep Work", nonNeg:true },
+        { start:"09:00", end:"11:00", title:"Core Work / Study Execution", cat:"Study / MBA", nonNeg:false },
+        { start:"14:00", end:"16:00", title:"Afternoon Build & Admin Clearing", cat:"Deep Work", nonNeg:false },
+        { start:"17:30", end:"19:00", title:"Evening Gym / Physical Training", cat:"Health / Gym", nonNeg:false },
+        { start:"21:30", end:"22:00", title:"Nightly Review & Plan Tomorrow", cat:"Personal", nonNeg:false }
+      ],
+      balanced: [
+        { start:"06:30", end:"07:15", title:"Morning Reset & Reading", cat:"Morning Routine", nonNeg:false },
+        { start:"09:00", end:"11:00", title:"Priority Focus Session", cat:"Deep Work", nonNeg:true },
+        { start:"13:30", end:"15:30", title:"Classes / Meetings / Collaboration", cat:"Meetings", nonNeg:false },
+        { start:"18:00", end:"19:00", title:"Workout / Outdoor Walk", cat:"Health / Gym", nonNeg:false },
+        { start:"21:00", end:"21:45", title:"Wind Down & Tomorrow Prep", cat:"Personal", nonNeg:false }
+      ]
+    };
+
+    let user = null, tasks = [], tSec = 1500, tTotal = 1500, tId = null;
+    let soundEnabled = JSON.parse(localStorage.getItem("am_sound") ?? "true");
+    let notifLog = JSON.parse(localStorage.getItem("am_notif_log") || "[]");
+    let unreadNotifs = 0;
+    const firedKeys = new Set();
+
+    // --- SOUND ENGINE ---
     let audioCtx = null;
     function getAudioCtx(){
       if (!audioCtx){ const AC = window.AudioContext || window.webkitAudioContext; if (AC) audioCtx = new AC(); }
       if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
       return audioCtx;
     }
-    function playTone(freq, offset, dur, type="sine", vol=0.14){
+    function playTone(freq, off, dur, type="sine", vol=0.14){
       const ctx = getAudioCtx(); if (!ctx || !soundEnabled) return;
-      const osc = ctx.createOscillator(), g = ctx.createGain(), now = ctx.currentTime + offset;
+      const osc = ctx.createOscillator(), g = ctx.createGain(), now = ctx.currentTime + off;
       osc.type = type; osc.frequency.setValueAtTime(freq, now);
-      g.gain.setValueAtTime(0.001, now); g.gain.linearRampToValueAtTime(vol, now + 0.02);
+      g.gain.setValueAtTime(0.001, now); g.gain.linearRampToValueAtTime(vol, now + .02);
       g.gain.exponentialRampToValueAtTime(0.001, now + dur);
-      osc.connect(g); g.connect(ctx.destination); osc.start(now); osc.stop(now + dur + 0.02);
+      osc.connect(g); g.connect(ctx.destination); osc.start(now); osc.stop(now + dur + .02);
     }
     const Sounds = {
-      complete(){ playTone(587.33, 0, .15); playTone(880, .12, .26); },
-      reminder(){ playTone(659.25, 0, .18, "triangle", .16); playTone(659.25, .22, .25, "triangle", .16); },
-      alarm(){ playTone(783.99, 0, .2); playTone(987.77, .22, .2); playTone(1174.66, .44, .4); }
+      complete(){ playTone(587.33,0,.15); playTone(880,.12,.25); },
+      headsUp(){ playTone(523.25,0,.18,"triangle",.14); playTone(659.25,.2,.22,"triangle",.14); },
+      start(){ playTone(783.99,0,.18); playTone(987.77,.2,.18); playTone(1174.66,.4,.36); }
     };
     function toggleSound(){
       soundEnabled = !soundEnabled; localStorage.setItem("am_sound", JSON.stringify(soundEnabled));
-      soundBtn.textContent = soundEnabled ? "🔊" : "🔇";
+      $("soundBtn").textContent = soundEnabled ? "🔊" : "🔇";
       if (soundEnabled) Sounds.complete();
     }
-    async function triggerAlert(title, body, tone="reminder"){
-      if (Sounds[tone]) Sounds[tone]();
-      if (navigator.vibrate) navigator.vibrate([160, 80, 160]);
-      if ("Notification" in window && Notification.permission === "granted"){
-        const opts = { body, icon:"/icon-192.png", badge:"/icon-192.png", vibrate:[160,80,160] };
-        try { (await navigator.serviceWorker.ready).showNotification(title, opts); }
-        catch(e){ new Notification(title, opts); }
-      }
-    }
-    async function enableNotifications(){
-      getAudioCtx();
-      if (!("Notification" in window)) return showToast("Not supported on this browser");
-      const p = await Notification.requestPermission();
-      if (p === "granted"){ notifBtn.textContent = "🔔 On"; triggerAlert("Alerts Enabled", "Time-block & task reminders are active.", "complete"); }
-    }
-    function testAlert(){ triggerAlert("⚡ Time-Block Alert", "Your sound & push notifications are working!", "alarm"); }
 
     // Brown Noise
-    let noiseCtx = null, noiseNode = null, noiseOn = false;
+    let noiseCtx=null, noiseNode=null, noiseOn=false;
     function toggleBrownNoise(){
-      if (noiseOn){ noiseNode?.disconnect(); noiseCtx?.close(); noiseCtx=null; noiseOn=false; noiseBtn.textContent="🎧 Noise: Off"; return; }
+      if (noiseOn){ noiseNode?.disconnect(); noiseCtx?.close(); noiseCtx=null; noiseOn=false; $("noiseBtn").textContent="🎧 Noise: Off"; return; }
       const AC = window.AudioContext || window.webkitAudioContext;
       noiseCtx = new AC();
-      const bufSize = 2 * noiseCtx.sampleRate, buf = noiseCtx.createBuffer(1, bufSize, noiseCtx.sampleRate), data = buf.getChannelData(0);
-      let lastOut = 0;
-      for (let i=0;i<bufSize;i++){ const w=Math.random()*2-1; data[i]=(lastOut+(0.02*w))/1.02; lastOut=data[i]; data[i]*=2.8; }
-      noiseNode = noiseCtx.createBufferSource(); noiseNode.buffer = buf; noiseNode.loop = true;
+      const sz = 2 * noiseCtx.sampleRate, buf = noiseCtx.createBuffer(1, sz, noiseCtx.sampleRate), d = buf.getChannelData(0);
+      let last = 0; for(let i=0;i<sz;i++){ const w=Math.random()*2-1; d[i]=(last+0.02*w)/1.02; last=d[i]; d[i]*=2.8; }
+      noiseNode = noiseCtx.createBufferSource(); noiseNode.buffer=buf; noiseNode.loop=true;
       const g = noiseCtx.createGain(); g.gain.value = 0.08;
       noiseNode.connect(g); g.connect(noiseCtx.destination); noiseNode.start();
-      noiseOn = true; noiseBtn.textContent = "🎧 Noise: On";
+      noiseOn = true; $("noiseBtn").textContent = "🎧 Noise: On";
     }
 
+    // --- IN-APP NOTIFICATION BANNER + PUSH ---
+    let banTimer = null;
+    function fireInAppNotification(meta, title, body, tone="start", actionsHtml=""){
+      if (Sounds[tone]) Sounds[tone]();
+      if (navigator.vibrate) navigator.vibrate([160, 70, 160]);
+
+      // Slide-down in-app banner
+      $("banMeta").textContent = meta;
+      $("banTitle").textContent = title;
+      $("banBody").textContent = body;
+      $("banActions").innerHTML = actionsHtml;
+      $("inAppBanner").classList.add("show");
+      clearTimeout(banTimer);
+      banTimer = setTimeout(closeBanner, 12000);
+
+      // Save to Notification Inbox
+      notifLog.unshift({ time: nowHHMM(), meta, title, body });
+      notifLog = notifLog.slice(0, 30);
+      localStorage.setItem("am_notif_log", JSON.stringify(notifLog));
+      unreadNotifs++;
+      updateNotifBadge();
+
+      // Also fire OS/PWA notification if permitted
+      if ("Notification" in window && Notification.permission === "granted"){
+        const opts = { body, icon:"/icon-192.png", badge:"/icon-192.png", vibrate:[160,70,160] };
+        navigator.serviceWorker?.ready.then(r => r.showNotification(title, opts)).catch(() => new Notification(title, opts));
+      }
+    }
+    function closeBanner(){ $("inAppBanner").classList.remove("show"); }
+    function updateNotifBadge(){
+      const dot = $("notifCount");
+      dot.textContent = unreadNotifs;
+      dot.classList.toggle("hidden", unreadNotifs === 0);
+    }
+    function openNotifDrawer(){
+      unreadNotifs = 0; updateNotifBadge();
+      $("notifDrawerList").innerHTML = notifLog.length
+        ? notifLog.map(n => `<div style="padding:10px 0;border-bottom:1px solid var(--border);"><div class="meta">${n.time} · ${n.meta}</div><strong>${n.title}</strong><div class="muted">${n.body}</div></div>`).join("")
+        : "No notifications yet today.";
+      $("notifDrawer").classList.remove("hidden");
+    }
+    function closeNotifDrawer(){ $("notifDrawer").classList.add("hidden"); }
+    function clearNotifLog(){ notifLog = []; localStorage.setItem("am_notif_log", "[]"); openNotifDrawer(); }
+    async function enableNotifications(){
+      getAudioCtx();
+      if (!("Notification" in window)) return showToast("In-app alerts are active!");
+      const p = await Notification.requestPermission();
+      if (p === "granted") fireInAppNotification("✅ Alerts Active", "Notifications Ready", "You'll get 5-min warnings, start alerts, and end check-ins.", "complete");
+    }
+    function testInAppAlert(){
+      fireInAppNotification("⚡ Time-Block Starting", "Deep Work Sprint", "09:00 → 10:30 · Phone face-down, lock in.", "start",
+        `<button class="btn sm" onclick="loadTimer(25,'Deep Work Sprint');closeBanner()">⏱ Start Timer</button>`);
+    }
+
+    // --- TIME HELPERS ---
     function todayISO(){ return new Date().toISOString().slice(0,10); }
-    function addDaysISO(base, days){ const d=new Date(base+"T00:00:00"); d.setDate(d.getDate()+days); return d.toISOString().slice(0,10); }
-    function nowHHMM(){ const n=new Date(); return `${String(n.getHours()).padStart(2,"0")}:${String(n.getMinutes()).padStart(2,"0")}`; }
-    function showToast(m){ toast.textContent=m; toast.classList.add("show"); clearTimeout(toast._t); toast._t=setTimeout(()=>toast.classList.remove("show"),2200); }
-    function setSync(txt,ok=false){ syncPill.textContent=txt; syncPill.className="pill"+(ok?" ok":""); }
+    function nowHHMM(){ const n = new Date(); return `${String(n.getHours()).padStart(2,"0")}:${String(n.getMinutes()).padStart(2,"0")}`; }
+    function toMin(hhmm){ const [h,m] = (hhmm || "09:00").split(":").map(Number); return (h || 0) * 60 + (m || 0); }
+    function minToHHMM(m){ return `${String(Math.floor(m/60)).padStart(2,"0")}:${String(m%60).padStart(2,"0")}`; }
+    function getBlockTimes(t){
+      if (t.doneNote && t.doneNote.startsWith("block:")){
+        const [start, end] = t.doneNote.replace("block:", "").split("-");
+        return { start: start || "09:00", end: end || "10:00" };
+      }
+      const start = t.remindAt || "09:00";
+      const end = minToHHMM(Math.min(23*60+59, toMin(start) + Number(t.minutes || 30)));
+      return { start, end };
+    }
+
+    function showToast(m){ $("toast").textContent=m; $("toast").classList.add("show"); clearTimeout($("toast")._t); $("toast")._t=setTimeout(()=>$("toast").classList.remove("show"),2200); }
+    function setSync(txt,ok=false){ $("syncPill").textContent=txt; $("syncPill").className="pill"+(ok?" ok":""); }
 
     function switchAuth(m){
-      loginForm.classList.toggle("hidden",m!=="login"); regForm.classList.toggle("hidden",m!=="register");
-      tLogin.classList.toggle("active",m==="login"); tReg.classList.toggle("active",m==="register");
+      $("loginForm").classList.toggle("hidden", m!=="login");
+      $("regForm").classList.toggle("hidden", m!=="register");
+      $("tLogin").className = m==="login" ? "btn sm" : "btn sec sm";
+      $("tReg").className = m==="register" ? "btn sm" : "btn sec sm";
     }
     function openView(v){
-      ["today","blocks","matrix","dump","more"].forEach(x => document.getElementById("v_"+x).classList.toggle("hidden", x!==v));
+      ["timeline","list","report","settings"].forEach(x => $("v_"+x).classList.toggle("hidden", x!==v));
       document.querySelectorAll("[data-view]").forEach(b => b.classList.toggle("active", b.dataset.view===v));
-      if (v==="matrix") renderMatrix();
-      if (v==="blocks") renderTimeBlocks();
+      if (v === "report") renderReportView();
     }
-    function openSheet(){ addSheet.classList.remove("hidden"); setTimeout(()=>newTitle.focus(),120); }
-    function closeSheet(){ addSheet.classList.add("hidden"); }
-    function pickPrio(p,btn){ selPrio=p; btn.parentElement.querySelectorAll(".opt-pill").forEach(b=>b.classList.remove("active")); btn.classList.add("active"); }
-    function pickMin(m,btn){ selMin=m; btn.parentElement.querySelectorAll(".opt-pill").forEach(b=>b.classList.remove("active")); btn.classList.add("active"); }
+    function openSheet(prefillStart="", prefillEnd=""){
+      if (prefillStart) $("newStart").value = prefillStart;
+      if (prefillEnd) $("newEnd").value = prefillEnd;
+      $("addSheet").classList.remove("hidden");
+      setTimeout(() => $("newTitle").focus(), 100);
+    }
+    function closeSheet(){ $("addSheet").classList.add("hidden"); }
 
     async function postApi(payload){
-      const r = await fetch(API_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload)});
+      const r = await fetch(API_URL, { method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify(payload) });
       return r.json();
     }
     async function doRegister(e){
       e.preventDefault();
-      const out = await postApi({ action:"register", name:rgName.value.trim(), email:rgEmail.value.trim(), password:rgPass.value, dailyReward:rgReward.value.trim() });
+      const out = await postApi({ action:"register", name:$("rgName").value.trim(), email:$("rgEmail").value.trim(), password:$("rgPass").value, dailyReward:$("rgReward").value.trim() });
       if (out.status==="ok"){ user=out.user; localStorage.setItem("am_user",JSON.stringify(user)); enterApp(); }
-      else rgMsg.textContent = out.message || "Failed";
+      else $("rgMsg").textContent = out.message || "Failed";
     }
     async function doLogin(e){
       e.preventDefault();
-      const out = await postApi({ action:"login", email:liEmail.value.trim(), password:liPass.value });
+      const out = await postApi({ action:"login", email:$("liEmail").value.trim(), password:$("liPass").value });
       if (out.status==="ok"){ user=out.user; localStorage.setItem("am_user",JSON.stringify(user)); enterApp(); }
-      else liMsg.textContent = out.message || "Failed";
+      else $("liMsg").textContent = out.message || "Failed";
     }
     function logout(){
       localStorage.removeItem("am_user"); user=null;
-      appView.classList.add("hidden"); mobileNav.classList.add("hidden"); fabBtn.classList.add("hidden");
-      authView.classList.remove("hidden"); logoutBtn.classList.add("hidden");
+      $("appView").classList.add("hidden"); $("mobileNav").classList.add("hidden"); $("fabBtn").classList.add("hidden");
+      $("authView").classList.remove("hidden"); $("logoutBtn").classList.add("hidden");
     }
 
     async function enterApp(){
-      authView.classList.add("hidden"); appView.classList.remove("hidden");
-      mobileNav.classList.remove("hidden"); fabBtn.classList.remove("hidden"); logoutBtn.classList.remove("hidden");
-      greetingMeta.textContent = `Hi, ${user.name}`; datePicker.value = todayISO();
+      $("authView").classList.add("hidden"); $("appView").classList.remove("hidden");
+      $("mobileNav").classList.remove("hidden"); $("fabBtn").classList.remove("hidden"); $("logoutBtn").classList.remove("hidden");
+      $("greetingMeta").textContent = `${user.name}'s Full-Day Plan`;
+      $("datePicker").value = todayISO();
       await loadWorkspace();
+      setTimeout(scrollToNow, 200);
     }
 
     async function loadWorkspace(){
-      const dk = datePicker.value || todayISO();
+      const dk = $("datePicker").value || todayISO();
       setSync("Syncing...");
       try {
         const res = await fetch(`${API_URL}?action=loadWorkspace&email=${encodeURIComponent(user.email)}&dateKey=${dk}`).then(r=>r.json());
         if (res.status==="ok"){ user=res.user; tasks=res.tasks||[]; setSync("Synced",true); }
       } catch(e){ setSync("Offline"); }
-      renderTasks(); renderTimeBlocks(); renderDump(); renderGoals();
+      renderAll();
     }
 
-    // --- TODAY TASKS + SWIPE GESTURES ---
-    function isBlock(t){ return t.doneNote && t.doneNote.startsWith("block:"); }
+    function renderAll(){
+      renderHero();
+      renderTimeline();
+      renderListView();
+      $("planPrompt").classList.toggle("hidden", tasks.length > 0);
+    }
 
-    function renderTasks(){
-      const regular = tasks.filter(t => !isBlock(t));
-      const cats = ["All", ...new Set(regular.map(t=>t.category))];
-      catFilterBar.innerHTML = cats.map(c => `<button class="chip-btn ${c===activeCat?"active":""}" onclick="activeCat='${c}';renderTasks()">${c}</button>`).join("");
+    function renderHero(){
+      const total = tasks.length, done = tasks.filter(t=>t.completed).length;
+      const pct = total ? Math.round((done/total)*100) : 0;
+      const plannedHrs = (tasks.reduce((s,t) => s + Number(t.minutes||0), 0) / 60).toFixed(1);
+      const unlocked = tasks.some(t=>t.isNonNegotiable && t.completed) || (total>0 && pct>=75);
 
-      const list = regular.filter(t => activeCat==="All" || t.category===activeCat)
-        .sort((a,b) => Number(b.isNonNegotiable)-Number(a.isNonNegotiable) || Number(a.completed)-Number(b.completed));
+      $("ringPct").textContent = `${pct}%`;
+      $("ringFg").style.strokeDashoffset = 176 - (176*pct)/100;
+      $("heroStats").textContent = `${plannedHrs}h planned · ${done}/${total} blocks done`;
+      $("rewardState").textContent = unlocked ? "🔓 REWARD UNLOCKED" : "🔒 Reward Locked";
+      $("rewardText").textContent = user.dailyReward || "Guilt-free break";
+      $("rewardBox").style.borderColor = unlocked ? "var(--accent)" : "var(--border)";
 
-      taskList.innerHTML = list.length ? list.map(t => {
-        const pClass = (t.priority||"P3").toLowerCase();
-        const rec = t.doneNote && t.doneNote.startsWith("recur:") ? t.doneNote.replace("recur:","") : "";
+      // Next upcoming block
+      const now = nowHHMM();
+      const upcoming = tasks.filter(t => !t.completed).map(t => ({ ...t, ...getBlockTimes(t) }))
+        .sort((a,b) => a.start.localeCompare(b.start))
+        .find(t => t.end > now);
+      $("nextBlockLine").textContent = upcoming
+        ? (upcoming.start <= now ? `🔴 LIVE: ${upcoming.title} (until ${upcoming.end})` : `Next at ${upcoming.start}: ${upcoming.title}`)
+        : (total ? "All scheduled blocks finished!" : "Tap + or load a full-day blueprint.");
+
+      // 18-Hour Horizontal Day Coverage Strip
+      const span = DAY_END - DAY_START;
+      $("dayStrip").innerHTML = tasks.map(t => {
+        const { start, end } = getBlockTimes(t);
+        const s = Math.max(DAY_START, Math.min(DAY_END, toMin(start)));
+        const e = Math.max(s + 15, Math.min(DAY_END, toMin(end)));
+        const left = ((s - DAY_START) / span) * 100;
+        const width = ((e - s) / span) * 100;
+        const col = t.completed ? "#4ade80" : (CAT_COLORS[t.category] || "#38bdf8");
+        return `<div class="strip-seg" style="left:${left}%;width:${width}%;background:${col};" title="${start}–${end} ${t.title}"></div>`;
+      }).join("");
+    }
+
+    function renderTimeline(){
+      const shell = $("timelineShell");
+      let html = "";
+      for (let h = 5; h < 23; h++){
+        const top = (h - 5) * 60;
+        const hh = String(h).padStart(2,"0");
+        const nextHh = String(h + 1).padStart(2,"0");
+        html += `<div class="hour-row" style="top:${top}px;" onclick="openSheet('${hh}:00','${nextHh}:00')">
+          <div class="hour-label">${hh}:00</div>
+          <div class="hour-slot-hint">+ Tap to block ${hh}:00–${nextHh}:00</div>
+        </div>`;
+      }
+
+      const now = nowHHMM(), nowM = toMin(now), isToday = ($("datePicker").value || todayISO()) === todayISO();
+
+      // Render blocks proportionally
+      tasks.forEach(t => {
+        const { start, end } = getBlockTimes(t);
+        const sM = Math.max(DAY_START, Math.min(DAY_END - 20, toMin(start)));
+        const eM = Math.max(sM + 34, Math.min(DAY_END, toMin(end)));
+        const top = sM - DAY_START;
+        const height = Math.max(38, eM - sM);
+        const live = isToday && !t.completed && now >= start && now < end;
+        const col = t.isNonNegotiable ? "var(--accent)" : (CAT_COLORS[t.category] || "var(--cyan)");
+
+        html += `
+          <div class="t-block ${t.isNonNegotiable?"nonneg":""} ${live?"live":""} ${t.completed?"done":""}"
+               style="top:${top}px;height:${height}px;border-left-color:${col};"
+               onclick="event.stopPropagation()">
+            <div style="min-width:0;display:flex;align-items:center;gap:9px;">
+              <button class="chk-btn ${t.completed?"checked":""}" onclick="toggleDone('${t.taskId}',${!t.completed})">${t.completed?"✓":""}</button>
+              <div style="min-width:0;">
+                <div class="tb-name" style="font-weight:700;font-size:.86rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${t.isNonNegotiable?"★ ":""}${t.title}</div>
+                <div class="tb-time-mini">${start}–${end} · ${t.category}${live?" · LIVE":""}</div>
+              </div>
+            </div>
+            <div style="display:flex;gap:4px;flex-shrink:0;">
+              <button class="btn sec icon" title="Start Timer" onclick="loadTimer(${t.minutes},'${t.title.replace(/'/g,"")}')">⏱</button>
+              <button class="btn del icon" title="Delete" onclick="delTask('${t.taskId}')">✕</button>
+            </div>
+          </div>`;
+      });
+
+      // Live current-time line
+      if (isToday && nowM >= DAY_START && nowM <= DAY_END){
+        html += `<div class="now-line" id="nowLine" style="top:${nowM - DAY_START}px;">
+          <div class="now-dot"></div><div class="now-tag">${now}</div>
+        </div>`;
+      }
+      shell.innerHTML = html;
+    }
+
+    function scrollToNow(){
+      const line = $("nowLine");
+      if (line) line.scrollIntoView({ behavior:"smooth", block:"center" });
+    }
+
+    function renderListView(){
+      const sorted = [...tasks].sort((a,b) => getBlockTimes(a).start.localeCompare(getBlockTimes(b).start));
+      $("taskList").innerHTML = sorted.length ? sorted.map(t => {
+        const { start, end } = getBlockTimes(t);
         return `
           <div class="swipe-wrap" data-task-id="${t.taskId}" data-completed="${t.completed}">
-            <div class="swipe-bg">
-              <span class="act-complete">${t.completed?"↩ Undo":"✓ Complete"}</span>
-              <span class="act-delete">✕ Delete</span>
-            </div>
-            <div class="task-card ${pClass} ${t.isNonNegotiable?"nonneg":""} ${t.completed?"done":""}">
-              <div class="task-top">
-                <button class="chk-btn ${t.completed?"checked":""}" onclick="toggleDone('${t.taskId}',${!t.completed})">${t.completed?"✓":""}</button>
-                <div>
-                  <div class="t-name" style="font-weight:600;">${t.isNonNegotiable?"★ ":""}${t.title}</div>
-                  <div style="margin-top:4px;">
-                    <span class="tag">${t.category}</span>
-                    ${rec?`<span class="tag rec">↻ ${rec}</span>`:""}
-                    <span class="muted">${t.minutes}m${t.remindAt?` · ⏰${t.remindAt}`:""}</span>
+            <div class="swipe-bg"><span>${t.completed?"↩ Undo":"✓ Done"}</span><span>✕ Delete</span></div>
+            <div class="task-card ${t.isNonNegotiable?"nonneg":""} ${t.completed?"done":""}">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+                <div style="display:flex;align-items:center;gap:10px;">
+                  <button class="chk-btn ${t.completed?"checked":""}" onclick="toggleDone('${t.taskId}',${!t.completed})">${t.completed?"✓":""}</button>
+                  <div>
+                    <div class="t-name" style="font-weight:600;">${t.isNonNegotiable?"★ ":""}${t.title}</div>
+                    <div class="muted" style="font-size:.78rem;"><span class="tag">${start}–${end}</span>${t.category}</div>
                   </div>
                 </div>
-                <div style="display:flex;gap:5px;">
-                  <button class="btn sec icon" onclick="toggleNonNeg('${t.taskId}')">★</button>
-                  <button class="btn sec icon" onclick="loadTimer(${t.minutes},'${t.title.replace(/'/g,"")}')">⏱</button>
-                  <button class="btn del icon" onclick="delTask('${t.taskId}')">✕</button>
-                </div>
+                <button class="btn sec icon" onclick="loadTimer(${t.minutes},'${t.title.replace(/'/g,"")}')">⏱</button>
               </div>
             </div>
           </div>`;
-      }).join("") : `<div class="card muted" style="text-align:center;padding:28px;">Tap the neon <strong>+</strong> button to add your first task.</div>`;
-
+      }).join("") : `<div class="card muted" style="text-align:center;">No blocks scheduled yet.</div>`;
       bindSwipeGestures();
-
-      const total = tasks.length, done = tasks.filter(t=>t.completed).length;
-      const pct = total ? Math.round((done/total)*100) : 0;
-      const unlocked = tasks.some(t=>t.isNonNegotiable && t.completed) || (total>0 && pct>=75);
-
-      ringPct.textContent = `${pct}%`;
-      ringFg.style.strokeDashoffset = 188 - (188*pct)/100;
-      kpiLine.textContent = `${done}/${total} shipped · ${user.streak||1}d 🔥`;
-      rewardBox.className = "reward-box" + (unlocked?" unlocked":"");
-      rewardState.textContent = unlocked ? "🔓 REWARD UNLOCKED" : "🔒 Reward Locked";
-      rewardText.textContent = user.dailyReward || "Guilt-free break";
     }
 
     function bindSwipeGestures(){
-      const THRESHOLD = 85;
       document.querySelectorAll(".swipe-wrap").forEach(wrap => {
-        const card = wrap.querySelector(".task-card");
-        const taskId = wrap.dataset.taskId;
-        const isCompleted = wrap.dataset.completed === "true";
-        let startX=0, startY=0, dx=0, isHoriz=null;
-
-        card.addEventListener("touchstart", e => {
-          if (e.touches.length !== 1) return;
-          startX = e.touches[0].clientX; startY = e.touches[0].clientY;
-          dx = 0; isHoriz = null; card.classList.add("dragging");
-        }, { passive:true });
-
+        const card = wrap.querySelector(".task-card"), id = wrap.dataset.taskId, done = wrap.dataset.completed === "true";
+        let sx=0, sy=0, dx=0, horiz=null;
+        card.addEventListener("touchstart", e => { sx=e.touches[0].clientX; sy=e.touches[0].clientY; dx=0; horiz=null; card.classList.add("dragging"); }, { passive:true });
         card.addEventListener("touchmove", e => {
-          const diffX = e.touches[0].clientX - startX, diffY = e.touches[0].clientY - startY;
-          if (isHoriz === null && (Math.abs(diffX)>10 || Math.abs(diffY)>10)) isHoriz = Math.abs(diffX) > Math.abs(diffY);
-          if (!isHoriz) return;
-          dx = Math.max(-140, Math.min(140, diffX));
+          const rx = e.touches[0].clientX - sx, ry = e.touches[0].clientY - sy;
+          if (horiz===null && (Math.abs(rx)>10 || Math.abs(ry)>10)) horiz = Math.abs(rx) > Math.abs(ry);
+          if (!horiz) return;
+          dx = Math.max(-130, Math.min(130, rx));
           card.style.transform = `translateX(${dx}px)`;
           wrap.classList.toggle("swiping-right", dx > 16);
           wrap.classList.toggle("swiping-left", dx < -16);
         }, { passive:true });
-
         card.addEventListener("touchend", () => {
           card.classList.remove("dragging");
-          if (dx >= THRESHOLD){
-            if (navigator.vibrate) navigator.vibrate(25);
-            card.style.transform = "translateX(100%)";
-            setTimeout(() => toggleDone(taskId, !isCompleted), 170);
-          } else if (dx <= -THRESHOLD){
-            if (navigator.vibrate) navigator.vibrate([30,40,30]);
-            card.style.transform = "translateX(-100%)";
-            setTimeout(() => { delTask(taskId); showToast("Task deleted"); }, 170);
-          } else {
-            card.style.transform = "translateX(0)";
-            wrap.classList.remove("swiping-right","swiping-left");
-          }
+          if (dx >= 80){ card.style.transform="translateX(100%)"; setTimeout(()=>toggleDone(id,!done),160); }
+          else if (dx <= -80){ card.style.transform="translateX(-100%)"; setTimeout(()=>delTask(id),160); }
+          else { card.style.transform="translateX(0)"; wrap.classList.remove("swiping-right","swiping-left"); }
         });
       });
     }
 
-    // --- DAILY TIME-BLOCKS (FROM -> TO) ---
-    function parseBlockTimes(t){
-      const raw = (t.doneNote || "").replace("block:", "");
-      const [start, end] = raw.split("-");
-      return { start: start || "09:00", end: end || "10:00" };
+    function renderReportView(){
+      const totM = tasks.reduce((s,t)=>s+Number(t.minutes||0),0);
+      const byCat = {};
+      tasks.forEach(t => { byCat[t.category] = (byCat[t.category]||0) + Number(t.minutes||0); });
+      $("reportBreakdown").innerHTML = totM ? Object.entries(byCat).map(([c,m]) => {
+        const p = Math.round((m/totM)*100);
+        return `<div style="margin-bottom:10px;"><div style="display:flex;justify-content:space-between;font-size:.84rem;"><span>${c}</span><strong>${(m/60).toFixed(1)}h (${p}%)</strong></div>
+          <div style="height:7px;background:var(--surface-2);border-radius:99px;margin-top:4px;overflow:hidden;"><div style="width:${p}%;height:100%;background:${CAT_COLORS[c]||"var(--accent)"};"></div></div></div>`;
+      }).join("") : "Add time blocks to see today's breakdown.";
+
+      $("reportNotifLog").innerHTML = notifLog.length
+        ? notifLog.slice(0,10).map(n => `<div style="padding:7px 0;border-bottom:1px solid var(--border);font-size:.82rem;"><strong>${n.time}</strong> · ${n.title} <span class="muted">(${n.body})</span></div>`).join("")
+        : "No reminders fired yet today.";
     }
 
-    function addTimeBlock(e){
-      e.preventDefault();
-      const start = tbStart.value, end = tbEnd.value;
-      if (!start || !end || end <= start) return showToast("End time must be after Start time");
-      const [sh, sm] = start.split(":").map(Number), [eh, em] = end.split(":").map(Number);
-      const mins = (eh * 60 + em) - (sh * 60 + sm);
-
-      const t = {
-        taskId:"tb_"+Date.now(), dateKey:datePicker.value || todayISO(),
-        title:tbTitle.value.trim(), category:tbCat.value, priority:"P2",
-        minutes:mins, remindAt:start, isNonNegotiable:false, completed:false,
-        doneNote:`block:${start}-${end}`
-      };
-      tasks.push(t); tbTitle.value = "";
-      renderTimeBlocks(); renderTasks(); showToast(`⏰ Block set: ${start}–${end}`);
-      postApi({ action:"saveTask", email:user.email, task:t }).then(()=>setSync("Synced",true));
-    }
-
-    function renderTimeBlocks(){
-      const now = nowHHMM();
-      const isToday = (datePicker.value || todayISO()) === todayISO();
-      const blocks = tasks.filter(isBlock).sort((a,b) => parseBlockTimes(a).start.localeCompare(parseBlockTimes(b).start));
-
-      timeBlockList.innerHTML = blocks.length ? blocks.map(t => {
-        const { start, end } = parseBlockTimes(t);
-        const live = isToday && !t.completed && now >= start && now < end;
-        return `
-          <div class="tb-card ${live?"live":""} ${t.completed?"done":""}">
-            <div class="tb-time">
-              ${start} → ${end}
-              ${live ? `<div class="live-badge">LIVE NOW</div>` : `<div class="muted" style="font-size:.7rem;">${t.minutes} min</div>`}
-            </div>
-            <div>
-              <div class="tb-title" style="font-weight:600;">${t.title}</div>
-              <div style="margin-top:3px;"><span class="tag">${t.category}</span><span class="muted">🔔 ${start}</span></div>
-            </div>
-            <div style="display:flex;gap:5px;">
-              <button class="chk-btn ${t.completed?"checked":""}" onclick="toggleDone('${t.taskId}',${!t.completed})">${t.completed?"✓":""}</button>
-              <button class="btn sec icon" onclick="loadTimer(${t.minutes},'${t.title.replace(/'/g,"")}')">⏱</button>
-              <button class="btn del icon" onclick="delTask('${t.taskId}')">✕</button>
-            </div>
-          </div>`;
-      }).join("") : `<div class="card muted" style="text-align:center;padding:24px;">No time blocks yet. Schedule your day above to get automatic start alerts.</div>`;
-    }
-
-    // --- AUTO ALERT CHECKER (EVERY 20 SECONDS) ---
-    setInterval(() => {
-      if (!user || !tasks.length) return;
-      const hhmm = nowHHMM(), td = todayISO();
-      if ((datePicker.value || td) === td) renderTimeBlocks(); // Refresh LIVE NOW badge
-
-      tasks.forEach(t => {
-        if (t.completed || !t.remindAt || t.dateKey !== td) return;
-        const key = `${t.taskId}_${hhmm}`;
-        if (t.remindAt === hhmm && !firedAlerts.has(key)){
-          firedAlerts.add(key);
-          if (isBlock(t)){
-            const { start, end } = parseBlockTimes(t);
-            triggerAlert(`🗓️ Time-Block Starting (${start}–${end})`, t.title, "alarm");
-            showToast(`🗓️ Now: ${t.title}`);
-          } else {
-            triggerAlert(t.isNonNegotiable ? "★ Non-Negotiable Reminder" : "⏰ Task Reminder", `${t.title} (${t.minutes}m)`, "reminder");
-            showToast(`⏰ ${t.title}`);
-          }
-        }
-      });
-    }, 20000);
-
-    function renderMatrix(){
-      const q = [
-        { title:"🔴 Do First (P1)", items: tasks.filter(t=>!t.completed && t.priority==="P1") },
-        { title:"🟡 Schedule (P2)", items: tasks.filter(t=>!t.completed && t.priority==="P2") },
-        { title:"🔵 Normal (P3)", items: tasks.filter(t=>!t.completed && (!t.priority || t.priority==="P3")) },
-        { title:"✅ Shipped Today", items: tasks.filter(t=>t.completed) }
-      ];
-      matrixGrid.innerHTML = q.map(b => `
-        <div class="quad">
-          <h4>${b.title} (${b.items.length})</h4>
-          ${b.items.length ? b.items.map(t=>`<div style="font-size:.84rem;padding:6px 0;border-bottom:1px dashed var(--border);">${t.title}</div>`).join("") : `<div class="muted">Empty</div>`}
-        </div>`).join("");
-    }
-
+    // --- CRUD & FULL-DAY BLUEPRINTS ---
     function addTask(e){
       e.preventDefault();
-      const rec = newRecur.value;
+      const start = $("newStart").value, end = $("newEnd").value;
+      if (end <= start) return showToast("End time must be after Start time");
+      const mins = toMin(end) - toMin(start);
       const t = {
-        taskId:"t_"+Date.now(), dateKey:datePicker.value || todayISO(),
-        title:newTitle.value.trim(), category:newCat.value, priority:selPrio,
-        minutes:selMin, remindAt:newRemind.value || "",
-        isNonNegotiable:tasks.filter(x=>!isBlock(x)).length===0, completed:false,
-        doneNote: rec !== "none" ? `recur:${rec}` : ""
+        taskId:"tb_"+Date.now(), dateKey:$("datePicker").value || todayISO(),
+        title:$("newTitle").value.trim(), category:$("newCat").value, priority:$("newPrio").value,
+        minutes:mins, remindAt:start, isNonNegotiable:$("newNonNeg").checked, completed:false,
+        doneNote:`block:${start}-${end}`
       };
-      tasks.push(t); newTitle.value=""; newRemind.value=""; closeSheet();
-      renderTasks(); showToast("Task added");
+      tasks.push(t); $("newTitle").value=""; $("newNonNeg").checked=false; closeSheet();
+      renderAll(); showToast(`Blocked ${start}–${end}`);
       postApi({ action:"saveTask", email:user.email, task:t }).then(()=>setSync("Synced",true));
+    }
+
+    function loadFullDayBlueprint(key){
+      const dk = $("datePicker").value || todayISO();
+      (FULL_DAY_BLUEPRINTS[key] || []).forEach((b, i) => {
+        const t = {
+          taskId:`bp_${Date.now()}_${i}`, dateKey:dk, title:b.title, category:b.cat, priority:"P2",
+          minutes:toMin(b.end)-toMin(b.start), remindAt:b.start, isNonNegotiable:b.nonNeg, completed:false,
+          doneNote:`block:${b.start}-${b.end}`
+        };
+        tasks.push(t);
+        postApi({ action:"saveTask", email:user.email, task:t });
+      });
+      renderAll(); openView("timeline"); showToast("Full day planned! Reminders active.");
     }
 
     function toggleDone(id, val){
       const t = tasks.find(x=>x.taskId===id); if (!t) return;
-      t.completed = val;
-      if (val) Sounds.complete();
-      renderTasks(); renderTimeBlocks();
-      postApi({ action:"saveTask", email:user.email, task:t });
-
-      if (val && t.doneNote && t.doneNote.startsWith("recur:")){
-        const step = t.doneNote.replace("recur:","")==="weekly" ? 7 : 1;
-        const nextDate = addDaysISO(t.dateKey, step);
-        const clone = { ...t, taskId:"t_rec_"+Date.now(), dateKey:nextDate, completed:false };
-        postApi({ action:"saveTask", email:user.email, task:clone });
-        showToast(`↻ Scheduled next for ${nextDate}`);
-      }
+      t.completed = val; if (val) Sounds.complete();
+      renderAll(); postApi({ action:"saveTask", email:user.email, task:t });
     }
-    function toggleNonNeg(id){ const t=tasks.find(x=>x.taskId===id); if(!t)return; t.isNonNegotiable=!t.isNonNegotiable; renderTasks(); postApi({action:"saveTask",email:user.email,task:t}); }
-    function delTask(id){ tasks=tasks.filter(x=>x.taskId!==id); renderTasks(); renderTimeBlocks(); postApi({action:"deleteTask",email:user.email,taskId:id}); }
-    function saveReward(){ const v=rewardInput.value.trim(); if(!v)return; user.dailyReward=v; rewardInput.value=""; renderTasks(); postApi({action:"updateReward",email:user.email,dailyReward:v}); showToast("Reward saved"); }
-
+    function delTask(id){ tasks=tasks.filter(x=>x.taskId!==id); renderAll(); postApi({ action:"deleteTask", email:user.email, taskId:id }); }
+    function saveReward(){ const v=$("rewardInput").value.trim(); if(!v)return; user.dailyReward=v; $("rewardInput").value=""; renderHero(); postApi({action:"updateReward",email:user.email,dailyReward:v}); showToast("Reward saved"); }
     function exportCSV(){
-      const rows = [["Date","Title","Category","Priority","Minutes","Reminder","Completed"], ...tasks.map(t=>[t.dateKey, `"${t.title}"`, t.category, t.priority, t.minutes, t.remindAt||"", t.completed])];
-      const a = document.createElement("a");
-      a.href = "data:text/csv;charset=utf-8," + encodeURIComponent(rows.map(r=>r.join(",")).join("\n"));
-      a.download = `action-mode-${datePicker.value||todayISO()}.csv`; a.click();
+      const rows=[["Date","From","To","Title","Category","Completed"], ...tasks.map(t=>{const b=getBlockTimes(t); return [t.dateKey,b.start,b.end,`"${t.title}"`,t.category,t.completed];})];
+      const a=document.createElement("a"); a.href="data:text/csv;charset=utf-8,"+encodeURIComponent(rows.map(r=>r.join(",")).join("\n")); a.download=`day-plan-${$("datePicker").value||todayISO()}.csv`; a.click();
     }
 
-    function renderDump(){ dumpList.innerHTML = dumpItems.length ? dumpItems.map((d,i)=>`<div class="task-card" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><span>${d.text}</span><div style="display:flex;gap:6px;"><button class="btn sm" onclick="promoteDump(${i})">→ Today</button><button class="btn del sm" onclick="dumpItems.splice(${i},1);localStorage.setItem('am_dump',JSON.stringify(dumpItems));renderDump()">✕</button></div></div>`).join("") : `<div class="muted">Inbox clear.</div>`; }
-    function addDump(e){ e.preventDefault(); dumpItems.unshift({text:dumpInput.value.trim()}); localStorage.setItem("am_dump",JSON.stringify(dumpItems)); dumpInput.value=""; renderDump(); }
-    function promoteDump(i){ const it=dumpItems.splice(i,1)[0]; localStorage.setItem("am_dump",JSON.stringify(dumpItems)); const t={taskId:"t_"+Date.now(),dateKey:datePicker.value||todayISO(),title:it.text,category:"Focus",priority:"P2",minutes:25,isNonNegotiable:false,completed:false}; tasks.push(t); postApi({action:"saveTask",email:user.email,task:t}); renderDump(); renderTasks(); openView("today"); }
+    // --- LIVE IN-APP REMINDER ENGINE (-5m WARNING, START, END) ---
+    setInterval(() => {
+      if (!user) return;
+      const td = todayISO(), nowM = toMin(nowHHMM()), isToday = ($("datePicker").value || td) === td;
+      if (isToday){ renderHero(); renderTimeline(); }
 
-    function renderGoals(){ goalList.innerHTML = weeklyGoals.length ? weeklyGoals.map((g,i)=>`<div class="task-card" style="margin-bottom:8px;"><div style="display:flex;justify-content:space-between;align-items:center;"><strong>${g.title} (${g.current}/${g.target})</strong><div style="display:flex;gap:5px;"><button class="btn sm" onclick="weeklyGoals[${i}].current++;Sounds.complete();localStorage.setItem('am_goals',JSON.stringify(weeklyGoals));renderGoals()">+1</button><button class="btn del sm" onclick="weeklyGoals.splice(${i},1);localStorage.setItem('am_goals',JSON.stringify(weeklyGoals));renderGoals()">✕</button></div></div></div>`).join("") : `<div class="muted">No goals yet.</div>`; }
-    function addGoal(e){ e.preventDefault(); weeklyGoals.push({title:goalTitle.value.trim(),target:Number(goalTarget.value||5),current:0}); localStorage.setItem("am_goals",JSON.stringify(weeklyGoals)); e.target.reset(); renderGoals(); }
+      tasks.forEach(t => {
+        if (t.completed || t.dateKey !== td) return;
+        const { start, end } = getBlockTimes(t);
+        const sM = toMin(start), eM = toMin(end);
+
+        // 1. 5-Minute Heads-Up
+        if (nowM === sM - 5 && !firedKeys.has(t.taskId + "_pre")){
+          firedKeys.add(t.taskId + "_pre");
+          fireInAppNotification("⏳ Starting in 5 Minutes", t.title, `${start} → ${end} (${t.category})`, "headsUp",
+            `<button class="btn sm" onclick="loadTimer(${t.minutes},'${t.title.replace(/'/g,"")}');closeBanner()">Start Early</button>`);
+        }
+        // 2. Exact Start Alert
+        if (nowM === sM && !firedKeys.has(t.taskId + "_start")){
+          firedKeys.add(t.taskId + "_start");
+          fireInAppNotification("⚡ Time-Block Starting Now", t.title, `${start} → ${end} · Lock in.`, "start",
+            `<button class="btn sm" onclick="loadTimer(${t.minutes},'${t.title.replace(/'/g,"")}');closeBanner()">⏱ Start Timer</button>`);
+        }
+        // 3. Exact End Check-In
+        if (nowM === eM && !firedKeys.has(t.taskId + "_end")){
+          firedKeys.add(t.taskId + "_end");
+          fireInAppNotification("✅ Block Finished — Check In", t.title, `Scheduled end (${end}) reached. Did you complete it?`, "complete",
+            `<button class="btn sm" onclick="toggleDone('${t.taskId}',true);closeBanner()">✓ Mark Done</button>`);
+        }
+      });
+    }, 30000);
 
     // Timer
-    function loadTimer(m,title){ clearInterval(tId); tId=null; tTotal=m*60; tSec=tTotal; timerName.textContent=title; drawTimer(); openView("today"); showToast(`Timer: ${m}m`); }
-    function drawTimer(){ timerDisp.textContent=`${String(Math.floor(tSec/60)).padStart(2,"0")}:${String(tSec%60).padStart(2,"0")}`; }
+    function loadTimer(m,title){ clearInterval(tId); tId=null; tTotal=m*60; tSec=tTotal; $("timerName").textContent=title; drawTimer(); openView("timeline"); showToast(`Timer: ${m}m`); }
+    function drawTimer(){ $("timerDisp").textContent=`${String(Math.floor(tSec/60)).padStart(2,"0")}:${String(tSec%60).padStart(2,"0")}`; }
     function toggleTimer(){
       if(!tSec)return;
       if(tId){clearInterval(tId);tId=null;return;}
       tId=setInterval(()=>{
         if(tSec>0){tSec--;drawTimer();}
-        else {clearInterval(tId);tId=null;triggerAlert("⚡ Sprint Complete!", timerName.textContent, "alarm");showToast("⚡ Sprint complete!");}
+        else {clearInterval(tId);tId=null;fireInAppNotification("⚡ Sprint Complete",$("timerName").textContent,"Take a quick breath and log your block.","start");}
       },1000);
     }
     function resetTimer(){ clearInterval(tId); tId=null; tSec=tTotal; drawTimer(); }
 
     if("serviceWorker" in navigator) window.addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));
     let deferredPrompt=null;
-    window.addEventListener("beforeinstallprompt",e=>{ e.preventDefault(); deferredPrompt=e; installBtn.classList.remove("hidden"); });
-    async function triggerInstall(){ if(!deferredPrompt)return; deferredPrompt.prompt(); await deferredPrompt.userChoice; deferredPrompt=null; installBtn.classList.add("hidden"); }
+    window.addEventListener("beforeinstallprompt",e=>{ e.preventDefault(); deferredPrompt=e; $("installBtn").classList.remove("hidden"); });
+    async function triggerInstall(){ if(!deferredPrompt)return; deferredPrompt.prompt(); await deferredPrompt.userChoice; deferredPrompt=null; $("installBtn").classList.add("hidden"); }
 
-    soundBtn.textContent = soundEnabled ? "🔊" : "🔇";
-    if ("Notification" in window && Notification.permission === "granted") notifBtn.textContent = "🔔 On";
+    $("soundBtn").textContent = soundEnabled ? "🔊" : "🔇";
     const saved = localStorage.getItem("am_user");
     if (saved){ user = JSON.parse(saved); enterApp(); }
   </script>
