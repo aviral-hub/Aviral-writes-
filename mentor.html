@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mentor OS — 5-Week Personalized Speaking &amp; Self-Mastery | Aviral Pathak</title>
+  <style>
+    :root {
+      --bg:#090d16; --surface:#111827; --surface-2:#172033;
+      --border:#243047; --text:#f3f4f6; --muted:#94a3b8;
+      --accent:#c5ff00; --cyan:#38bdf8; --danger:#f87171; --warn:#fbbf24;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:Inter,system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);line-height:1.55;padding-bottom:70px}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+    header{position:sticky;top:0;z-index:30;background:rgba(9,13,22,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+    .nav{display:flex;justify-content:space-between;align-items:center;padding:14px 0;gap:12px;flex-wrap:wrap}
+    .brand{font-weight:800;letter-spacing:-.02em;font-size:1.05rem}.brand span{color:var(--accent)}
+    .pill{font-size:.76rem;padding:4px 10px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--muted)}
+    .pill.ok{color:var(--accent);border-color:rgba(197,255,0,.45)}
+    .pill.err{color:var(--danger);border-color:rgba(248,113,113,.45)}
+    input,select,textarea{width:100%;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:10px 12px;font-size:.92rem}
+    input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent)}
+    .btn{background:var(--accent);color:#090d16;font-weight:700;border:none;border-radius:8px;padding:10px 16px;cursor:pointer;font-size:.9rem;transition:opacity .15s}
+    .btn:hover{opacity:.92}
+    .btn.sec{background:var(--surface-2);color:var(--text);border:1px solid var(--border)}
+    .btn.sm{padding:6px 10px;font-size:.8rem}
+    .card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:20px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px}
+    .muted{color:var(--muted);font-size:.88rem}
+    .meta{color:var(--cyan);font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px}
+    .tabs{display:flex;gap:8px;margin-bottom:16px;border-bottom:1px solid var(--border);padding-bottom:10px;overflow-x:auto}
+    .tab{background:transparent;color:var(--muted);border:1px solid transparent;padding:8px 14px;border-radius:8px;cursor:pointer;font-weight:600;white-space:nowrap}
+    .tab.active{background:var(--surface-2);color:var(--accent);border-color:var(--border)}
+    .hidden{display:none!important}
+    .q-item{background:var(--surface-2);border:1px solid var(--border);border-radius:10px;padding:12px;margin-bottom:10px}
+    .q-head{display:flex;justify-content:space-between;gap:8px;font-size:.88rem;margin-bottom:6px}
+    .q-head strong{color:var(--accent);min-width:24px;text-align:right}
+    input[type="range"]{padding:0;accent-color:var(--accent)}
+    .week-pills{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+    .wpill{padding:8px 14px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--muted);cursor:pointer;font-weight:600;font-size:.85rem}
+    .wpill.active{background:var(--accent);color:#090d16;border-color:var(--accent)}
+    .block{display:grid;grid-template-columns:135px 1fr auto;gap:12px;align-items:center;background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:14px;margin-bottom:10px}
+    .time-badge{font-family:ui-monospace,monospace;font-size:.8rem;color:var(--cyan);font-weight:700}
+    .progress-wrap{background:var(--surface-2);height:9px;border-radius:999px;overflow:hidden;margin-top:8px}
+    .progress-bar{height:100%;background:linear-gradient(90deg,var(--cyan),var(--accent));width:0%;transition:width .3s}
+    .video-frame{aspect-ratio:16/9;width:100%;border:1px solid var(--border);border-radius:10px;background:#05080f;display:flex;align-items:center;justify-content:center;color:var(--muted);overflow:hidden;font-size:.86rem;text-align:center;padding:12px}
+    .msg{padding:10px 14px;border-radius:10px;background:var(--surface-2);border-left:3px solid var(--cyan);margin-bottom:10px;font-size:.9rem}
+    .msg.mentor{border-left-color:var(--accent)}
+    .kpi-row{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px}
+    .kpi{background:var(--surface-2);border:1px solid var(--border);border-radius:10px;padding:10px 14px;min-width:120px}
+    .kpi b{font-size:1.25rem;color:var(--accent);display:block}
+    .main-grid{display:grid;grid-template-columns:1.65fr 1fr;gap:16px}
+    @media(max-width:860px){.main-grid{grid-template-columns:1fr}.block{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <div class="brand">MENTOR <span>OS</span> · aviralwrites</div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+        <span id="syncPill" class="pill">Ready</span>
+        <span id="userBadge" class="muted">Not signed in</span>
+        <button id="logoutBtn" class="btn sec sm hidden" onclick="logout()">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap" style="padding-top:24px;">
+    <!-- AUTH VIEW -->
+    <section id="authView" class="card" style="max-width:680px;margin:16px auto;">
+      <div class="meta">By Aviral Pathak · Personalized 5-Week System</div>
+      <h1 style="font-size:1.7rem;margin-bottom:14px;">Sign In or Curate Your 5-Week Plan</h1>
+
+      <div class="tabs">
+        <button class="tab active" id="tabLogin" onclick="switchAuth('login')">Login</button>
+        <button class="tab" id="tabRegister" onclick="switchAuth('register')">Register &amp; 10-Question Diagnostic</button>
+      </div>
+
+      <!-- LOGIN FORM -->
+      <form id="loginForm" onsubmit="handleLogin(event)" style="display:grid;gap:12px;">
+        <div><label class="muted">Email</label><input id="liEmail" type="email" required placeholder="you@example.com" /></div>
+        <div><label class="muted">Password</label><input id="liPass" type="password" required placeholder="Your password" /></div>
+        <button class="btn" type="submit">Login to My Dashboard</button>
+        <div id="loginMsg" class="muted"></div>
+      </form>
+
+      <!-- REGISTER FORM -->
+      <form id="regForm" class="hidden" onsubmit="handleRegister(event)" style="display:grid;gap:12px;">
+        <div class="grid" style="grid-template-columns:1fr 1fr;gap:10px;">
+          <div><label class="muted">Full Name</label><input id="rgName" required placeholder="Your name" /></div>
+          <div><label class="muted">Email</label><input id="rgEmail" type="email" required placeholder="you@example.com" /></div>
+        </div>
+        <div class="grid" style="grid-template-columns:1fr 1fr 1fr;gap:10px;">
+          <div><label class="muted">Password</label><input id="rgPass" type="password" minlength="4" required /></div>
+          <div>
+            <label class="muted">Daily Time</label>
+            <select id="rgMinutes">
+              <option value="20">20 min (Sprint)</option>
+              <option value="40" selected>40 min (Balanced)</option>
+              <option value="60">60 min (Deep)</option>
+            </select>
+          </div>
+          <div>
+            <label class="muted">Best Window</label>
+            <select id="rgWindow">
+              <option value="morning">Morning (6:00 AM)</option>
+              <option value="afternoon">Afternoon (2:30 PM)</option>
+              <option value="evening" selected>Evening (7:30 PM)</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="muted">Primary Speaking / Growth Arena</label>
+          <select id="rgArena">
+            <option value="college">College / Viva / Seminars</option>
+            <option value="career" selected>Interviews &amp; Corporate Career</option>
+            <option value="sales">Business &amp; Client Pitching</option>
+            <option value="creator">YouTube / Camera / Content</option>
+          </select>
+        </div>
+
+        <hr style="border:none;border-top:1px solid var(--border);margin:4px 0;" />
+        <div class="meta">10-Question Weighted Diagnostic (1 = Needs Work · 5 = Strong)</div>
+        <div id="diagQuestions"></div>
+
+        <div class="card" style="background:var(--surface-2);padding:14px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+            <div>
+              <div class="muted">Live Readiness Preview</div>
+              <div id="previewMeta" style="font-size:.88rem;color:var(--cyan);"></div>
+            </div>
+            <div style="font-size:1.7rem;font-weight:800;color:var(--accent);"><span id="previewScore">60</span>/100</div>
+          </div>
+        </div>
+
+        <button class="btn" type="submit">Create Account &amp; Generate My 5-Week Plan</button>
+        <div id="regMsg" class="muted"></div>
+      </form>
+    </section>
+
+    <!-- APP DASHBOARD -->
+    <section id="appView" class="hidden">
+      <div class="card" style="margin-bottom:16px;">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:14px;">
+          <div>
+            <div class="meta">Your Personalized Blueprint · aviralwrites.vercel.app/mentor.html</div>
+            <h2 id="welcomeTitle">Welcome</h2>
+            <p id="profileSummary" class="muted"></p>
+          </div>
+          <div class="kpi-row" style="margin-top:0;">
+            <div class="kpi"><span class="muted">Readiness</span><b id="kpiReadiness">0/100</b></div>
+            <div class="kpi"><span class="muted">Track</span><b id="kpiTrack" style="font-size:1rem;text-transform:uppercase;padding-top:4px;">—</b></div>
+            <div class="kpi"><span class="muted">Progress</span><b id="kpiPct">0%</b></div>
+          </div>
+        </div>
+        <div class="progress-wrap"><div id="overallBar" class="progress-bar"></div></div>
+      </div>
+
+      <div class="week-pills" id="weekPills"></div>
+
+      <div class="main-grid">
+        <!-- LEFT: DAILY TIME-BLOCKED PLAN -->
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+            <div>
+              <div class="meta" id="weekMeta">Week 1 · Day 1</div>
+              <h3 id="weekTitle">Self-Audit &amp; Reset</h3>
+            </div>
+            <select id="daySelect" style="width:auto;" onchange="renderDay()"></select>
+          </div>
+
+          <div id="timeBlocks"></div>
+
+          <div style="margin-top:14px;">
+            <label class="muted">Daily Reflection (1 Win + 1 Correction)</label>
+            <textarea id="dayNote" rows="2" placeholder="What clicked today? What will you tighten tomorrow?"></textarea>
+            <button class="btn sec sm" style="margin-top:8px;" onclick="saveDayNote()">Save Reflection to Sheet</button>
+          </div>
+        </div>
+
+        <!-- RIGHT: WEEKLY YOUTUBE VIDEO + LIVE TIMER -->
+        <div style="display:grid;gap:16px;align-content:start;">
+          <div class="card">
+            <div class="meta">Focus Block Timer</div>
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <div id="timerDisplay" style="font-size:2.1rem;font-weight:800;font-family:ui-monospace,monospace;color:var(--accent);">00:00</div>
+              <div id="timerLabel" class="muted" style="text-align:right;max-width:160px;">Pick any block timer below</div>
+            </div>
+            <div style="display:flex;gap:8px;margin-top:12px;">
+              <button class="btn sm" onclick="toggleTimer()">Start / Pause</button>
+              <button class="btn sec sm" onclick="resetTimer()">Reset</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="meta">Weekly Video Guide</div>
+            <h3 id="vidTitle">Week 1 Briefing</h3>
+            <div class="video-frame" id="vidFrame" style="margin:10px 0;">Paste your YouTube URL in the WeeklyVideos sheet tab.</div>
+            <p id="vidSummary" class="muted"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1-ON-1 MENTOR THREAD -->
+      <div class="card" style="margin-top:16px;">
+        <div class="meta">1-on-1 Personal Mentoring</div>
+        <h3>Direct Check-In with Aviral</h3>
+        <div id="mentorThread" style="margin:12px 0;max-height:260px;overflow-y:auto;"></div>
+        <form onsubmit="sendMentorMessage(event)" style="display:flex;gap:8px;flex-wrap:wrap;">
+          <input id="mentorInput" style="flex:1;min-width:220px;" required placeholder="Share today's win, blocker, or recording link..." />
+          <button class="btn" type="submit">Send Check-In</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // PASTE YOUR DEPLOYED APPS SCRIPT WEB APP URL BELOW
+    const API_URL = "https://script.google.com/macros/s/AKfycbwANF_epuh-d1h-3Db0HLDQIStyUZZPdsdqgfuX8MRFSnuL3cQ9buhbpsM3dVvG742n/exec";
+
+    const DIAGNOSTIC_QUESTIONS = [
+      { id:"q1", weight:1.5, track:"pressure",    text:"When asked an unexpected question, how fast do you stay calm instead of freezing?" },
+      { id:"q2", weight:1.5, track:"clarity",     text:"After a 2-minute explanation, how clearly do listeners grasp your main point?" },
+      { id:"q3", weight:1.4, track:"consistency", text:"How reliably do you finish a 20–40 min practice block on busy days?" },
+      { id:"q4", weight:1.3, track:"pressure",    text:"When interrupted mid-sentence, how steady do your voice and tone stay?" },
+      { id:"q5", weight:1.0, track:"confidence",  text:"How natural is your eye contact and posture on camera or across a table?" },
+      { id:"q6", weight:1.2, track:"clarity",     text:"How easily do you turn technical/academic details into plain examples?" },
+      { id:"q7", weight:0.8, track:"consistency", text:"How often do you review voice/video recordings to catch filler words?" },
+      { id:"q8", weight:1.0, track:"pressure",    text:"Under a 60-second clock, how well do you keep your opening hook?" },
+      { id:"q9", weight:0.5, track:"confidence",  text:"How clearly do you state boundaries, timelines, or 'no' without guilt?" },
+      { id:"q10",weight:0.5, track:"clarity",     text:"Do you enter high-stakes rooms with a 3-bullet thesis instead of winging it?" }
+    ];
+
+    const TASK_MATRIX = {
+      confidence: {
+        college: { drill:"60s unedited answer to a syllabus question starting with your thesis.", audit:"Count self-apologies and chin drops.", rep:"Raise your hand once in class with a 1-sentence premise." },
+        career:  { drill:"90s STAR-Lite walkthrough of one project you owned end-to-end.", audit:"Spot hedging ('just helped', 'kind of') on impact.", rep:"Share 1 quantified metric in standup without downplaying it." },
+        sales:   { drill:"60s discovery opener naming buyer pain + 1 permission question.", audit:"Spot price-apology inflection or rushing silence.", rep:"Hold a 3-second quiet pause after quoting scope." },
+        creator: { drill:"2 takes of a 45s hook straight to lens with zero retake on fillers.", audit:"Check shoulder tension and first-2s framing.", rep:"Send 1 raw voice/video draft to an accountability partner." }
+      },
+      clarity: {
+        college: { drill:"Compress a 3-page concept into Headline → 2 Pillars → 1 Example (75s).", audit:"Confirm sentence #1 states the answer upfront.", rep:"Summarize a peer's idea in 2 crisp sentences." },
+        career:  { drill:"Speak a 4-line brief (Status / Risk / Ask / ETA).", audit:"Cut adjectives and passive voice.", rep:"Deliver a 3-bullet update instead of a long narrative." },
+        sales:   { drill:"Map Current Cost → Mechanism → Proof in 60s (no feature dump).", audit:"Flag jargon that needed a second sentence.", rep:"Recap a call in 3 bullets: problem, owner, next date." },
+        creator: { drill:"Draft 3 hooks; read sharpest hook + 1 takeaway.", audit:"Cut throat-clearing before second 3.", rep:"Turn 1 note into a single 3-line script/caption." }
+      },
+      consistency: {
+        college: { drill:"Minimum-viable 2-minute drill—zero skips on exam days.", audit:"Compare actual start time vs. scheduled window.", rep:"Run 1 micro-explanation before social feeds." },
+        career:  { drill:"5-minute voice memo debriefing one work decision.", audit:"Check weekday streak without perfectionism.", rep:"Update 1-line wins & blockers before log-off." },
+        sales:   { drill:"1 timed follow-up script + 1 objection card daily.", audit:"Confirm prep happened before outreach.", rep:"Send 1 follow-up with a concrete 10-min slot." },
+        creator: { drill:"Record 1 raw 30s take into a daily Vault folder.", audit:"Track shipped/archived count over likes.", rep:"Tag today's clip with 1 hook label." }
+      },
+      pressure: {
+        college: { drill:"3 rapid-fire examiner 'Why?' probes via Acknowledge → Frame → Answer.", audit:"Watch breathing on probes #2 and #3.", rep:"Ask 1 clarifying follow-up after critique." },
+        career:  { drill:"45s response to a scope cut or missed-KPI question.", audit:"Check for defensiveness or over-explaining.", rep:"Name a trade-off openly in review." },
+        sales:   { drill:"Pivot 'too expensive' or 'send a deck' with a calm question.", audit:"Verify no immediate discount on first pushback.", rep:"Anchor ROI timeline and ask top buying criterion." },
+        creator: { drill:"60s live-style commentary with distraction timer running.", audit:"Note jaw clenching and cadence drift.", rep:"Reply to 1 critical comment with calm poise." }
+      }
+    };
+
+    const WEEK_TITLES = {
+      1: "Self-Audit & Reset",
+      2: "Vocal Grounding & Clarity",
+      3: "Structure & Persuasion",
+      4: "Composure Under Pressure",
+      5: "Signature Identity & Lock"
+    };
+    const WINDOW_LABEL = { morning:"6:00 AM", afternoon:"2:30 PM", evening:"7:30 PM" };
+
+    let currentUser = null, taskState = {}, mentorLogs = [], videos = {}, selWeek = 1, selDay = 1;
+    let timerSec = 0, timerTotal = 0, timerId = null;
+
+    function setSync(txt, cls="") {
+      const el = document.getElementById("syncPill");
+      el.textContent = txt; el.className = "pill " + cls;
+    }
+
+    function switchAuth(mode) {
+      document.getElementById("loginForm").classList.toggle("hidden", mode !== "login");
+      document.getElementById("regForm").classList.toggle("hidden", mode !== "register");
+      document.getElementById("tabLogin").classList.toggle("active", mode === "login");
+      document.getElementById("tabRegister").classList.toggle("active", mode === "register");
+    }
+
+    function initDiagnostic() {
+      document.getElementById("diagQuestions").innerHTML = DIAGNOSTIC_QUESTIONS.map((q, i) => `
+        <div class="q-item">
+          <div class="q-head"><span>${i+1}. ${q.text} <span class="muted">(${q.weight}x)</span></span><strong id="qv_${q.id}">3</strong></div>
+          <input type="range" min="1" max="5" value="3" id="qs_${q.id}" oninput="updateDiagPreview()" />
+        </div>
+      `).join("");
+      updateDiagPreview();
+    }
+
+    function computeDiagnostic() {
+      const trackTotals = { confidence:0, clarity:0, consistency:0, pressure:0 };
+      const trackMax = { confidence:0, clarity:0, consistency:0, pressure:0 };
+      const answers = {};
+      let wSum = 0, wMax = 0;
+
+      DIAGNOSTIC_QUESTIONS.forEach(q => {
+        const val = Number(document.getElementById("qs_" + q.id).value || 3);
+        answers[q.id] = val;
+        document.getElementById("qv_" + q.id).textContent = val;
+        wSum += val * q.weight;
+        wMax += 5 * q.weight;
+        trackTotals[q.track] += val * q.weight;
+        trackMax[q.track] += 5 * q.weight;
+      });
+
+      const readinessIndex = Math.round((wSum / wMax) * 100);
+      const bottleneck = Object.keys(trackTotals).sort((a, b) => (trackTotals[a]/trackMax[a]) - (trackTotals[b]/trackMax[b]))[0];
+      const tier = readinessIndex < 45 ? "Tier 1 · Foundation" : readinessIndex < 72 ? "Tier 2 · Calibration" : "Tier 3 · High-Stakes";
+      return { answers, readinessIndex, bottleneck, tier };
+    }
+
+    function updateDiagPreview() {
+      const d = computeDiagnostic();
+      document.getElementById("previewScore").textContent = d.readinessIndex;
+      document.getElementById("previewMeta").textContent = `Primary Focus: ${d.bottleneck.toUpperCase()} · ${d.tier}`;
+    }
+
+    async function apiPost(payload) {
+      const res = await fetch(API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      });
+      return res.json();
+    }
+
+    async function handleRegister(e) {
+      e.preventDefault();
+      const msg = document.getElementById("regMsg");
+      if (!API_URL.startsWith("http")) { msg.textContent = "Paste your deployed Apps Script URL in mentor.html first."; return; }
+      msg.textContent = "Creating account & curating plan...";
+      const d = computeDiagnostic();
+      const payload = {
+        action: "register",
+        name: document.getElementById("rgName").value.trim(),
+        email: document.getElementById("rgEmail").value.trim(),
+        password: document.getElementById("rgPass").value,
+        dailyMinutes: Number(document.getElementById("rgMinutes").value),
+        timeWindow: document.getElementById("rgWindow").value,
+        arena: document.getElementById("rgArena").value,
+        bottleneck: d.bottleneck,
+        readinessIndex: d.readinessIndex,
+        tier: d.tier,
+        diagnosticJson: JSON.stringify(d.answers)
+      };
+      try {
+        const out = await apiPost(payload);
+        if (out.status === "ok") {
+          currentUser = out.profile;
+          localStorage.setItem("mos_v3_user", JSON.stringify(currentUser));
+          setSync("Registered & Synced", "ok");
+          enterApp();
+        } else {
+          msg.textContent = out.message || "Registration failed.";
+          setSync("Auth Error", "err");
+        }
+      } catch (err) {
+        msg.textContent = "Network error. Confirm Apps Script deployment access = Anyone.";
+        setSync("Offline", "err");
+      }
+    }
+
+    async function handleLogin(e) {
+      e.preventDefault();
+      const msg = document.getElementById("loginMsg");
+      if (!API_URL.startsWith("http")) { msg.textContent = "Paste your deployed Apps Script URL in mentor.html first."; return; }
+      msg.textContent = "Signing in...";
+      try {
+        const out = await apiPost({
+          action: "login",
+          email: document.getElementById("liEmail").value.trim(),
+          password: document.getElementById("liPass").value
+        });
+        if (out.status === "ok") {
+          currentUser = out.profile;
+          localStorage.setItem("mos_v3_user", JSON.stringify(currentUser));
+          setSync("Signed In", "ok");
+          enterApp();
+        } else {
+          msg.textContent = out.message || "Login failed.";
+          setSync("Login Failed", "err");
+        }
+      } catch (err) {
+        msg.textContent = "Connection failed. Check Apps Script deployment.";
+        setSync("Offline", "err");
+      }
+    }
+
+    function logout() {
+      localStorage.removeItem("mos_v3_user");
+      currentUser = null;
+      resetTimer();
+      document.getElementById("appView").classList.add("hidden");
+      document.getElementById("authView").classList.remove("hidden");
+      document.getElementById("logoutBtn").classList.add("hidden");
+      document.getElementById("userBadge").textContent = "Not signed in";
+    }
+
+    async function enterApp() {
+      document.getElementById("authView").classList.add("hidden");
+      document.getElementById("appView").classList.remove("hidden");
+      document.getElementById("logoutBtn").classList.remove("hidden");
+      document.getElementById("userBadge").textContent = currentUser.name;
+      document.getElementById("welcomeTitle").textContent = `${currentUser.name}'s 5-Week Plan`;
+      document.getElementById("profileSummary").textContent =
+        `${currentUser.tier} · ${currentUser.dailyMinutes} min/day (${WINDOW_LABEL[currentUser.timeWindow] || "7:30 PM"}) · Arena: ${currentUser.arena}`;
+      document.getElementById("kpiReadiness").textContent = `${currentUser.readinessIndex || 50}/100`;
+      document.getElementById("kpiTrack").textContent = currentUser.bottleneck;
+
+      document.getElementById("weekPills").innerHTML = [1,2,3,4,5].map(w =>
+        `<button class="wpill ${w===selWeek?"active":""}" onclick="selectWeek(${w})">Week ${w}</button>`
+      ).join("");
+      document.getElementById("daySelect").innerHTML = [1,2,3,4,5,6,7].map(d =>
+        `<option value="${d}">Day ${d}</option>`
+      ).join("");
+
+      await loadRemoteData();
+      renderDay();
+      renderMentor();
+    }
+
+    async function loadRemoteData() {
+      if (!API_URL.startsWith("http")) return;
+      try {
+        setSync("Syncing...");
+        const [uRes, vRes] = await Promise.all([
+          fetch(`${API_URL}?action=loadUser&email=${encodeURIComponent(currentUser.email)}`).then(r => r.json()),
+          fetch(`${API_URL}?action=getVideos`).then(r => r.json())
+        ]);
+        if (uRes.status === "ok") {
+          taskState = uRes.tasks || {};
+          mentorLogs = uRes.mentorLogs || [];
+        }
+        if (vRes.status === "ok") (vRes.videos || []).forEach(v => videos[v.week] = v);
+        setSync("Sheet Synced", "ok");
+      } catch (e) { setSync("Local Cache", "err"); }
+    }
+
+    function selectWeek(w) {
+      selWeek = w;
+      document.querySelectorAll(".wpill").forEach((b, i) => b.classList.toggle("active", i + 1 === w));
+      renderDay();
+    }
+
+    function renderDay() {
+      selDay = Number(document.getElementById("daySelect").value || 1);
+      const mins = Number(currentUser.dailyMinutes || 40);
+      const b1 = Math.max(3, Math.round(mins * 0.15));
+      const b2 = Math.max(8, Math.round(mins * 0.40));
+      const b3 = Math.max(5, Math.round(mins * 0.25));
+      const b4 = Math.max(4, mins - b1 - b2 - b3);
+      const slices = [b1, b2, b3, b4];
+
+      const copy = (TASK_MATRIX[currentUser.bottleneck] && TASK_MATRIX[currentUser.bottleneck][currentUser.arena])
+        || TASK_MATRIX.clarity.career;
+
+      const blocks = [
+        { title: "State & Breath Reset", desc: "Box breathing (4-4-4-4), jaw release, shoulder drop before opening your camera." },
+        { title: "Core Curated Drill", desc: copy.drill },
+        { title: "Playback Micro-Audit", desc: copy.audit },
+        { title: "Real-World Rep", desc: copy.rep }
+      ];
+
+      document.getElementById("weekMeta").textContent = `Week ${selWeek} · Day ${selDay}`;
+      document.getElementById("weekTitle").textContent = WEEK_TITLES[selWeek];
+
+      document.getElementById("timeBlocks").innerHTML = blocks.map((b, i) => {
+        const id = `w${selWeek}d${selDay}b${i+1}`;
+        const done = Boolean(taskState[id]?.completed);
+        return `
+          <div class="block">
+            <div>
+              <div class="time-badge">Block ${i+1} · ${slices[i]} min</div>
+              <button class="btn sec sm" style="margin-top:6px;" onclick="loadTimer(${slices[i]}, '${b.title}')">⏱ Load</button>
+            </div>
+            <div>
+              <strong style="${done?"text-decoration:line-through;color:var(--muted)":""}">${b.title}</strong>
+              <div class="muted">${b.desc}</div>
+            </div>
+            <input type="checkbox" style="width:20px;height:20px;accent-color:var(--accent);" ${done?"checked":""} onchange="toggleTask('${id}', this.checked)" />
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("dayNote").value = taskState[`w${selWeek}d${selDay}_note`]?.notes || "";
+
+      // Video embed
+      const v = videos[selWeek] || {};
+      document.getElementById("vidTitle").textContent = v.title || `Week ${selWeek} Guide`;
+      document.getElementById("vidSummary").textContent = v.summary || "Add your YouTube URL in WeeklyVideos sheet tab.";
+      const frame = document.getElementById("vidFrame");
+      if (v.youtubeUrl && v.youtubeUrl.includes("http")) {
+        const embed = v.youtubeUrl.replace("watch?v=", "embed/").replace("youtu.be/", "www.youtube.com/embed/");
+        frame.innerHTML = `<iframe width="100%" height="100%" src="${embed}" frameborder="0" allowfullscreen></iframe>`;
+      } else {
+        frame.textContent = `Add Week ${selWeek} YouTube URL in the WeeklyVideos sheet tab.`;
+      }
+
+      const doneCount = Object.entries(taskState).filter(([k, v]) => !k.endsWith("_note") && v.completed).length;
+      const pct = Math.min(100, Math.round((doneCount / (5 * 7 * 4)) * 100));
+      document.getElementById("kpiPct").textContent = `${pct}%`;
+      document.getElementById("overallBar").style.width = `${pct}%`;
+    }
+
+    function toggleTask(taskId, completed) {
+      taskState[taskId] = { ...(taskState[taskId] || {}), completed };
+      renderDay();
+      apiPost({ action:"saveTask", email:currentUser.email, week:selWeek, day:selDay, taskId, completed })
+        .then(() => setSync("Saved", "ok"))
+        .catch(() => setSync("Sync Err", "err"));
+    }
+
+    function saveDayNote() {
+      const notes = document.getElementById("dayNote").value.trim();
+      const taskId = `w${selWeek}d${selDay}_note`;
+      taskState[taskId] = { completed:false, notes };
+      apiPost({ action:"saveTask", email:currentUser.email, week:selWeek, day:selDay, taskId, completed:false, notes })
+        .then(() => setSync("Note Saved", "ok"));
+    }
+
+    function loadTimer(minutes, label) {
+      clearInterval(timerId); timerId = null;
+      timerTotal = minutes * 60; timerSec = timerTotal;
+      document.getElementById("timerLabel").textContent = label;
+      drawTimer();
+    }
+    function drawTimer() {
+      const m = String(Math.floor(timerSec / 60)).padStart(2, "0");
+      const s = String(timerSec % 60).padStart(2, "0");
+      document.getElementById("timerDisplay").textContent = `${m}:${s}`;
+    }
+    function toggleTimer() {
+      if (!timerSec) return;
+      if (timerId) { clearInterval(timerId); timerId = null; return; }
+      timerId = setInterval(() => {
+        if (timerSec > 0) { timerSec--; drawTimer(); }
+        else { clearInterval(timerId); timerId = null; document.getElementById("timerLabel").textContent = "Block complete!"; }
+      }, 1000);
+    }
+    function resetTimer() {
+      clearInterval(timerId); timerId = null; timerSec = timerTotal; drawTimer();
+    }
+
+    function renderMentor() {
+      const box = document.getElementById("mentorThread");
+      box.innerHTML = mentorLogs.length
+        ? mentorLogs.map(m => `<div class="msg ${m.sender.toLowerCase()==="mentor"?"mentor":""}"><strong>${m.sender} · Week ${m.week}</strong><div>${m.message}</div></div>`).join("")
+        : `<div class="muted">No messages yet. Post your first check-in below—replies added in the MentorNotes sheet appear here automatically.</div>`;
+    }
+
+    async function sendMentorMessage(e) {
+      e.preventDefault();
+      const msg = document.getElementById("mentorInput").value.trim();
+      if (!msg) return;
+      mentorLogs.push({ week:selWeek, sender:currentUser.name, message:msg });
+      document.getElementById("mentorInput").value = "";
+      renderMentor();
+      await apiPost({ action:"addMentorNote", email:currentUser.email, week:selWeek, sender:currentUser.name, message:msg });
+      setSync("Sent", "ok");
+    }
+
+    initDiagnostic();
+    const saved = localStorage.getItem("mos_v3_user");
+    if (saved) { currentUser = JSON.parse(saved); enterApp(); }
+  </script>
+</body>
+</html>
