@@ -2,777 +2,536 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#090d16" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Action Mode" />
   <link rel="manifest" href="/manifest.json" />
   <link rel="apple-touch-icon" href="/icon-192.png" />
-  <title>Action Mode OS — Daily Execution &amp; Habit Engine</title>
+  <title>Action Mode Pro — Mobile Execution OS</title>
   <style>
     :root {
-      --bg:#090d16; --surface:#111827; --surface-2:#172136; --glass:rgba(17,24,39,.8);
+      --bg:#090d16; --surface:#111827; --surface-2:#172136; --glass:rgba(17,24,39,.86);
       --border:rgba(148,163,184,.16); --text:#f8fafc; --muted:#94a3b8;
-      --accent:#c5ff00; --accent-rgb:197,255,0; --cyan:#38bdf8; --danger:#fb7185;
+      --accent:#c5ff00; --accent-rgb:197,255,0; --cyan:#38bdf8;
+      --p1:#fb7185; --p2:#fbbf24; --p3:#38bdf8;
       --radius:16px; --ease:cubic-bezier(.22,1,.36,1);
     }
     *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
     body{
       font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
       background:
-        radial-gradient(900px 420px at 10% -10%,rgba(var(--accent-rgb),.08),transparent 60%),
-        radial-gradient(700px 380px at 95% 0%,rgba(56,189,248,.08),transparent 60%),
+        radial-gradient(650px 320px at 10% -5%,rgba(var(--accent-rgb),.09),transparent 60%),
+        radial-gradient(500px 300px at 95% 0%,rgba(56,189,248,.08),transparent 60%),
         var(--bg);
-      color:var(--text);line-height:1.55;min-height:100vh;padding-bottom:96px;overflow-x:hidden;
+      color:var(--text);line-height:1.5;min-height:100vh;
+      padding-bottom:calc(96px + env(safe-area-inset-bottom));overflow-x:hidden;
     }
-    .wrap{max-width:1200px;margin:0 auto;padding:0 18px}
-    header{position:sticky;top:0;z-index:40;background:rgba(9,13,22,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
-    .nav{display:flex;justify-content:space-between;align-items:center;padding:12px 0;gap:10px;flex-wrap:wrap}
-    .brand{font-weight:800;letter-spacing:-.025em;font-size:1.06rem;display:flex;align-items:center;gap:8px}
-    .brand-dot{width:10px;height:10px;border-radius:50%;background:var(--accent);box-shadow:0 0 14px var(--accent)}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 14px}
+    header{position:sticky;top:0;z-index:40;background:rgba(9,13,22,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);padding-top:env(safe-area-inset-top)}
+    .nav{display:flex;justify-content:space-between;align-items:center;padding:11px 0;gap:8px}
+    .brand{font-weight:800;letter-spacing:-.025em;font-size:1.02rem;display:flex;align-items:center;gap:8px}
+    .brand-dot{width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent)}
     .brand span{color:var(--accent)}
-    .pill{font-size:.73rem;padding:5px 10px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--muted)}
+    .pill{font-size:.7rem;padding:4px 9px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--muted)}
     .pill.ok{color:var(--accent);border-color:rgba(var(--accent-rgb),.45);background:rgba(var(--accent-rgb),.08)}
-    input,select,textarea{width:100%;background:rgba(9,13,22,.78);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:10px 12px;font-size:.91rem;font-family:inherit}
-    input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(var(--accent-rgb),.14)}
-    .btn{background:var(--accent);color:#090d16;font-weight:700;border:none;border-radius:10px;padding:10px 15px;cursor:pointer;font-size:.86rem;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:transform .16s var(--ease),opacity .2s}
-    .btn:hover{transform:translateY(-1px)}.btn:active{transform:scale(.96)}
+
+    input,select,textarea{width:100%;background:rgba(9,13,22,.82);color:var(--text);border:1px solid var(--border);border-radius:12px;padding:12px 13px;font-size:16px;font-family:inherit}
+    input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent)}
+    .btn{background:var(--accent);color:#090d16;font-weight:700;border:none;border-radius:12px;padding:11px 16px;cursor:pointer;font-size:.88rem;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:transform .14s var(--ease)}
+    .btn:active{transform:scale(.95)}
     .btn.sec{background:var(--surface-2);color:var(--text);border:1px solid var(--border)}
-    .btn.sm{padding:6px 10px;font-size:.77rem;border-radius:8px}
-    .btn.icon{width:32px;height:32px;padding:0;border-radius:8px}
-    .btn.del{background:transparent;color:var(--danger);border:1px solid rgba(251,113,133,.3)}
-    .card{background:var(--glass);backdrop-filter:blur(12px);border:1px solid var(--border);border-radius:var(--radius);padding:18px;animation:fadeUp .35s var(--ease) both}
+    .btn.sm{padding:7px 11px;font-size:.78rem;border-radius:9px}
+    .btn.icon{width:34px;height:34px;padding:0;border-radius:10px}
+    .btn.del{background:transparent;color:var(--p1);border:1px solid rgba(251,113,133,.3)}
+
+    .card{background:var(--glass);backdrop-filter:blur(12px);border:1px solid var(--border);border-radius:var(--radius);padding:16px;animation:fadeUp .3s var(--ease) both}
     @keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
-    .meta{color:var(--cyan);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px}
-    .muted{color:var(--muted);font-size:.86rem}
+    .meta{color:var(--cyan);font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:5px}
+    .muted{color:var(--muted);font-size:.84rem}
     .hidden{display:none!important}
-    .desktop-tabs{display:flex;gap:8px;margin:16px 0;padding:5px;background:var(--surface);border:1px solid var(--border);border-radius:12px;width:fit-content;max-width:100%;overflow-x:auto}
-    .tab{background:transparent;color:var(--muted);border:none;padding:8px 14px;border-radius:9px;cursor:pointer;font-weight:600;font-size:.84rem;white-space:nowrap}
-    .tab.active{background:var(--accent);color:#090d16}
-    .hero-grid{display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:center}
-    .ring-wrap{position:relative;width:82px;height:82px}
-    .ring-wrap svg{transform:rotate(-90deg);width:82px;height:82px}
-    .ring-bg{fill:none;stroke:var(--surface-2);stroke-width:8}
-    .ring-fg{fill:none;stroke:var(--accent);stroke-width:8;stroke-linecap:round;stroke-dasharray:226;stroke-dashoffset:226;transition:stroke-dashoffset .6s var(--ease)}
-    .ring-text{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1rem}
-    .kpi-strip{display:flex;gap:10px;flex-wrap:wrap}
-    .kpi-mini{background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:9px 13px;min-width:104px}
-    .kpi-mini b{display:block;font-size:1.1rem;color:var(--accent)}
-    .energy-bar{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
-    .e-btn{background:var(--surface-2);color:var(--muted);border:1px solid var(--border);border-radius:999px;padding:4px 11px;font-size:.76rem;cursor:pointer;font-weight:600}
-    .e-btn.active{border-color:var(--accent);color:var(--accent);background:rgba(var(--accent-rgb),.1)}
-    .layout{display:grid;grid-template-columns:1.7fr 1fr;gap:16px;align-items:start}
-    .quick-add{display:grid;grid-template-columns:1.5fr .9fr 72px 104px auto;gap:8px;margin-bottom:14px;padding:10px;border-radius:12px;background:rgba(255,255,255,.02);border:1px solid var(--border)}
-    .task-card{background:var(--surface-2);border:1px solid var(--border);border-radius:13px;padding:12px 14px;margin-bottom:10px;transition:transform .18s var(--ease),border-color .2s}
-    .task-card:hover{border-color:rgba(var(--accent-rgb),.38)}
-    .task-card.nonneg{border-color:rgba(var(--accent-rgb),.65);background:linear-gradient(90deg,rgba(var(--accent-rgb),.09),var(--surface-2) 60%)}
-    .task-card.done{opacity:.6}.task-card.done .t-name{text-decoration:line-through;color:var(--muted)}
+
+    /* Compact Mobile Hero */
+    .hero-card{display:flex;align-items:center;gap:14px;justify-content:space-between;flex-wrap:wrap;margin-bottom:14px}
+    .ring-wrap{position:relative;width:68px;height:68px;flex-shrink:0}
+    .ring-wrap svg{transform:rotate(-90deg);width:68px;height:68px}
+    .ring-bg{fill:none;stroke:var(--surface-2);stroke-width:7}
+    .ring-fg{fill:none;stroke:var(--accent);stroke-width:7;stroke-linecap:round;stroke-dasharray:188;stroke-dashoffset:188;transition:stroke-dashoffset .55s var(--ease)}
+    .ring-text{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.88rem}
+
+    /* Horizontal Scrollable Mode Pills */
+    .h-scroll{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:12px;scrollbar-width:none}
+    .h-scroll::-webkit-scrollbar{display:none}
+    .chip-btn{background:var(--surface);color:var(--muted);border:1px solid var(--border);border-radius:999px;padding:7px 14px;font-size:.8rem;font-weight:600;white-space:nowrap;cursor:pointer}
+    .chip-btn.active{background:var(--accent);color:#090d16;border-color:var(--accent)}
+
+    /* Task Cards */
+    .layout{display:grid;grid-template-columns:1.65fr 1fr;gap:14px;align-items:start}
+    .task-card{background:var(--surface-2);border:1px solid var(--border);border-left:4px solid var(--p3);border-radius:14px;padding:13px;margin-bottom:10px;transition:transform .16s var(--ease)}
+    .task-card.p1{border-left-color:var(--p1)}
+    .task-card.p2{border-left-color:var(--p2)}
+    .task-card.nonneg{border-color:rgba(var(--accent-rgb),.65);border-left-color:var(--accent);background:linear-gradient(90deg,rgba(var(--accent-rgb),.08),var(--surface-2) 60%)}
+    .task-card.done{opacity:.55}.task-card.done .t-name{text-decoration:line-through;color:var(--muted)}
     .task-top{display:grid;grid-template-columns:auto 1fr auto;gap:11px;align-items:center}
-    .chk-btn{width:23px;height:23px;border-radius:7px;border:2px solid var(--muted);background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#090d16;font-weight:900;font-size:.82rem}
+    .chk-btn{width:26px;height:26px;border-radius:8px;border:2px solid var(--muted);background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#090d16;font-weight:900;font-size:.88rem}
     .chk-btn.checked{background:var(--accent);border-color:var(--accent)}
-    .tag{font-size:.7rem;padding:2px 8px;border-radius:999px;background:rgba(56,189,248,.1);border:1px solid rgba(56,189,248,.25);color:var(--cyan);margin-right:6px}
-    .sub-panel{margin-top:10px;padding-top:10px;border-top:1px dashed var(--border);display:grid;gap:8px}
-    .sub-row{display:flex;align-items:center;gap:8px;font-size:.84rem}
-    .kanban{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-    .k-col{background:rgba(9,13,22,.5);border:1px solid var(--border);border-radius:12px;padding:10px;min-height:220px}
-    .k-col h4{font-size:.8rem;text-transform:uppercase;color:var(--cyan);margin-bottom:10px;letter-spacing:.06em}
-    .reward-box{border-radius:var(--radius);padding:16px;text-align:center;border:1px dashed var(--border);background:var(--surface)}
+    .tag{font-size:.69rem;padding:2px 8px;border-radius:999px;background:rgba(56,189,248,.1);border:1px solid rgba(56,189,248,.22);color:var(--cyan);margin-right:5px}
+    .tag.rec{background:rgba(197,255,0,.1);border-color:rgba(197,255,0,.28);color:var(--accent)}
+
+    /* Eisenhower Matrix */
+    .matrix{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .quad{background:rgba(9,13,22,.55);border:1px solid var(--border);border-radius:14px;padding:12px;min-height:150px}
+    .quad h4{font-size:.76rem;text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px}
+
+    /* Reward & Timer */
+    .reward-box{border-radius:var(--radius);padding:15px;text-align:center;border:1px dashed var(--border);background:var(--surface)}
     .reward-box.unlocked{border-style:solid;border-color:var(--accent);background:linear-gradient(145deg,rgba(var(--accent-rgb),.14),var(--surface))}
-    .bar-row{margin-bottom:8px;font-size:.82rem}
-    .bar-track{height:7px;background:var(--surface-2);border-radius:999px;overflow:hidden;margin-top:3px}
-    .bar-fill{height:100%;background:var(--accent)}
-    .heat-grid{display:grid;grid-template-columns:repeat(10,1fr);gap:8px;margin-top:12px}
-    .heat-cell{aspect-ratio:1;border-radius:8px;background:var(--surface-2);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:.73rem;font-weight:600}
-    .tpl-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
-    .swatch-row{display:flex;gap:10px;margin-top:8px}
-    .swatch{width:28px;height:28px;border-radius:50%;cursor:pointer;border:2px solid transparent}
-    .swatch.active{border-color:#fff;transform:scale(1.12)}
-    .chip-list{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
-    .chip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:var(--surface-2);border:1px solid var(--border);font-size:.8rem}
-    .chip button{background:none;border:none;color:var(--danger);cursor:pointer;font-weight:700}
-    /* Fullscreen Focus & Shutdown Modal */
-    .overlay{position:fixed;inset:0;z-index:80;background:rgba(9,13,22,.96);backdrop-filter:blur(18px);display:flex;align-items:center;justify-content:center;padding:20px}
-    .focus-box{text-align:center;max-width:520px;width:100%}
-    .focus-clock{font-size:clamp(3.6rem,12vw,6rem);font-weight:800;font-family:ui-monospace,monospace;color:var(--accent);margin:14px 0}
-    .mobile-nav{display:none;position:fixed;bottom:0;left:0;right:0;z-index:50;background:rgba(9,13,22,.95);backdrop-filter:blur(16px);border-top:1px solid var(--border);padding:8px 10px calc(8px + env(safe-area-inset-bottom));grid-template-columns:repeat(4,1fr);gap:6px}
-    .m-btn{background:transparent;border:none;color:var(--muted);font-size:.71rem;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 4px;border-radius:10px;cursor:pointer;font-weight:600}
-    .m-btn.active{color:var(--accent);background:rgba(var(--accent-rgb),.1)}
-    #toast{position:fixed;bottom:84px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--surface-2);color:var(--text);border:1px solid var(--accent);padding:9px 16px;border-radius:999px;font-size:.82rem;font-weight:600;opacity:0;pointer-events:none;z-index:90;transition:all .25s var(--ease)}
-    #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-    .confetti{position:fixed;width:8px;height:8px;border-radius:2px;pointer-events:none;z-index:95;animation:fall .9s var(--ease) forwards}
-    @keyframes fall{0%{transform:translate(0,0) rotate(0deg);opacity:1}100%{transform:translate(var(--tx),var(--ty)) rotate(540deg);opacity:0}}
-    @media(max-width:860px){
-      .layout,.hero-grid,.kanban{grid-template-columns:1fr}
-      .quick-add{grid-template-columns:1fr 1fr}.quick-add input:first-child,.quick-add button{grid-column:span 2}
-      .desktop-tabs{display:none}.mobile-nav{display:grid}.heat-grid{grid-template-columns:repeat(6,1fr)}
+
+    /* Floating Action Button (FAB) */
+    .fab{
+      position:fixed;right:18px;bottom:calc(78px + env(safe-area-inset-bottom));z-index:55;
+      width:58px;height:58px;border-radius:50%;background:var(--accent);color:#090d16;
+      border:none;font-size:1.8rem;font-weight:800;cursor:pointer;
+      box-shadow:0 10px 28px rgba(var(--accent-rgb),.38);
+      display:flex;align-items:center;justify-content:center;transition:transform .18s var(--ease);
     }
+    .fab:active{transform:scale(.9)}
+
+    /* Slide-Up Bottom Sheet */
+    .sheet-backdrop{position:fixed;inset:0;z-index:75;background:rgba(4,7,14,.72);backdrop-filter:blur(6px);display:flex;align-items:flex-end;justify-content:center}
+    .sheet{
+      width:100%;max-width:540px;background:var(--surface);border-top:1px solid var(--border);
+      border-radius:22px 22px 0 0;padding:16px 18px calc(22px + env(safe-area-inset-bottom));
+      animation:slideUp .26s var(--ease) both;
+    }
+    @keyframes slideUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+    .sheet-handle{width:42px;height:4px;border-radius:999px;background:var(--border);margin:0 auto 14px}
+    .opt-row{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+    .opt-pill{background:var(--surface-2);color:var(--muted);border:1px solid var(--border);border-radius:9px;padding:6px 11px;font-size:.78rem;font-weight:600;cursor:pointer}
+    .opt-pill.active{background:var(--accent);color:#090d16;border-color:var(--accent)}
+
+    /* Mobile Bottom Nav */
+    .mobile-nav{
+      position:fixed;bottom:0;left:0;right:0;z-index:50;
+      background:rgba(9,13,22,.95);backdrop-filter:blur(16px);border-top:1px solid var(--border);
+      padding:7px 8px calc(7px + env(safe-area-inset-bottom));
+      display:grid;grid-template-columns:repeat(5,1fr);gap:4px;
+    }
+    .m-btn{background:transparent;border:none;color:var(--muted);font-size:.68rem;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;border-radius:10px;cursor:pointer;font-weight:600}
+    .m-btn span{font-size:1.1rem}
+    .m-btn.active{color:var(--accent);background:rgba(var(--accent-rgb),.1)}
+
+    #toast{position:fixed;top:68px;left:50%;transform:translateX(-50%) translateY(-16px);background:var(--surface-2);color:var(--text);border:1px solid var(--accent);padding:8px 16px;border-radius:999px;font-size:.8rem;font-weight:600;opacity:0;pointer-events:none;z-index:90;transition:all .25s var(--ease)}
+    #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+    @media(max-width:820px){ .layout,.matrix{grid-template-columns:1fr} }
   </style>
 </head>
 <body>
   <header>
     <div class="wrap nav">
-      <div class="brand"><div class="brand-dot"></div><div id="brandTitle">ACTION <span>MODE</span></div></div>
-      <div style="display:flex;gap:7px;align-items:center;flex-wrap:wrap;">
-        <button id="installBtn" class="btn sm hidden" onclick="triggerInstall()">📲 Install</button>
-        <button id="notifBtn" class="btn sec sm" onclick="enableNotifications()">🔔 Alerts</button>
-        <button id="soundBtn" class="btn sec sm" onclick="toggleSound()">🔊 Sound</button>
+      <div class="brand"><div class="brand-dot"></div><div>ACTION <span>PRO</span></div></div>
+      <div style="display:flex;gap:6px;align-items:center;">
+        <button id="installBtn" class="btn sm hidden" onclick="triggerInstall()">📲</button>
+        <button id="notifBtn" class="btn sec sm" onclick="enableNotifications()">🔔</button>
         <span id="syncPill" class="pill">Ready</span>
-        <button id="logoutBtn" class="btn sec sm hidden" onclick="logout()">Logout</button>
+        <button id="logoutBtn" class="btn sec sm hidden" onclick="logout()">Exit</button>
       </div>
     </div>
   </header>
 
-  <main class="wrap" style="padding-top:20px;">
+  <main class="wrap" style="padding-top:16px;">
     <!-- AUTH -->
-    <section id="authView" class="card" style="max-width:470px;margin:24px auto;">
-      <div class="meta">Habit-Forming Daily OS · Laptop &amp; Phone</div>
-      <h1 style="font-size:1.7rem;margin-bottom:6px;">Turn Intent into Action</h1>
-      <p class="muted" style="margin-bottom:14px;">Cloud-synced with Google Sheets. Built for any goal or routine.</p>
-      <div class="desktop-tabs" style="display:flex;width:100%;margin:0 0 14px;">
-        <button class="tab active" style="flex:1;" id="tLogin" onclick="switchAuth('login')">Sign In</button>
-        <button class="tab" style="flex:1;" id="tReg" onclick="switchAuth('register')">Register</button>
+    <section id="authView" class="card" style="max-width:440px;margin:20px auto;">
+      <div class="meta">Mobile-First Execution OS</div>
+      <h1 style="font-size:1.6rem;margin-bottom:12px;">Enter Action Mode</h1>
+      <div class="h-scroll">
+        <button class="chip-btn active" id="tLogin" onclick="switchAuth('login')">Sign In</button>
+        <button class="chip-btn" id="tReg" onclick="switchAuth('register')">Register</button>
       </div>
       <form id="loginForm" onsubmit="doLogin(event)" style="display:grid;gap:11px;">
         <input id="liEmail" type="email" required placeholder="Email" />
         <input id="liPass" type="password" required placeholder="Password" />
-        <button class="btn" type="submit">Enter Workspace</button>
+        <button class="btn" type="submit">Sign In</button>
         <div id="liMsg" class="muted"></div>
       </form>
       <form id="regForm" class="hidden" onsubmit="doRegister(event)" style="display:grid;gap:11px;">
         <input id="rgName" required placeholder="Your Name" />
-        <input id="rgEmail" type="email" required placeholder="Email (for Reports)" />
-        <input id="rgPass" type="password" minlength="4" required placeholder="Password (min 4 chars)" />
+        <input id="rgEmail" type="email" required placeholder="Email" />
+        <input id="rgPass" type="password" minlength="4" required placeholder="Password (4+ chars)" />
         <input id="rgReward" required placeholder="Daily Earned Reward (e.g. Coffee walk)" />
-        <button class="btn" type="submit">Create My Action Mode</button>
+        <button class="btn" type="submit">Create Workspace</button>
         <div id="rgMsg" class="muted"></div>
       </form>
     </section>
 
     <!-- APP -->
     <section id="appView" class="hidden">
-      <!-- HERO + ENERGY CHECK-IN -->
-      <div class="card hero-grid" style="margin-bottom:14px;">
-        <div class="ring-wrap">
-          <svg viewBox="0 0 86 86"><circle class="ring-bg" cx="43" cy="43" r="36"></circle><circle class="ring-fg" id="ringFg" cx="43" cy="43" r="36"></circle></svg>
-          <div class="ring-text" id="ringPct">0%</div>
-        </div>
-        <div>
-          <div class="meta" id="greetingMeta">Welcome Back</div>
-          <h2 id="heroHeadline" style="font-size:1.25rem;">Lock your 1 Non-Negotiable today.</h2>
-          <div class="energy-bar">
-            <span class="muted" style="font-size:.78rem;align-self:center;">Energy:</span>
-            <button class="e-btn" data-energy="low" onclick="setEnergy('low')">🔋 Low (MVP)</button>
-            <button class="e-btn active" data-energy="steady" onclick="setEnergy('steady')">⚡ Steady</button>
-            <button class="e-btn" data-energy="peak" onclick="setEnergy('peak')">🔥 Peak</button>
-            <button class="btn sec sm" style="margin-left:auto;" onclick="openShutdown()">🌙 Shutdown Ritual</button>
+      <!-- COMPACT HERO -->
+      <div class="card hero-card">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div class="ring-wrap">
+            <svg viewBox="0 0 68 68"><circle class="ring-bg" cx="34" cy="34" r="30"></circle><circle class="ring-fg" id="ringFg" cx="34" cy="34" r="30"></circle></svg>
+            <div class="ring-text" id="ringPct">0%</div>
+          </div>
+          <div>
+            <div class="meta" id="greetingMeta">Today</div>
+            <div id="heroHeadline" style="font-weight:700;font-size:1rem;">Pin 1 ★ Non-Negotiable</div>
+            <div class="muted" id="kpiLine">0/0 shipped · 1d 🔥</div>
           </div>
         </div>
-        <div class="kpi-strip">
-          <div class="kpi-mini"><span class="muted">Shipped</span><b id="kpiDone">0 / 0</b></div>
-          <div class="kpi-mini"><span class="muted">Streak</span><b id="kpiStreak">1d 🔥</b></div>
-          <div class="kpi-mini"><span class="muted">Shield</span><b id="kpiShield" style="cursor:pointer;" title="Click to use Freeze Shield" onclick="useFreeze()">🛡️ 1</b></div>
-        </div>
-      </div>
-
-      <div class="desktop-tabs">
-        <button class="tab active" data-view="today" onclick="openView('today')">⚡ Today</button>
-        <button class="tab" data-view="templates" onclick="openView('templates')">🧩 Templates</button>
-        <button class="tab" data-view="heatmap" onclick="openView('heatmap')">🔥 30-Day Grid</button>
-        <button class="tab" data-view="customize" onclick="openView('customize')">🎨 Customize</button>
+        <input id="datePicker" type="date" style="width:auto;padding:8px 10px;font-size:.84rem;" onchange="loadWorkspace()" />
       </div>
 
       <!-- VIEW 1: TODAY -->
       <div id="v_today" class="layout">
-        <div class="card">
-          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
-            <div><div class="meta" id="dateLabel">Execution Queue</div><h3>Today's Tasks</h3></div>
-            <div style="display:flex;gap:8px;align-items:center;">
-              <button class="btn sec sm" id="viewModeBtn" onclick="toggleBoardMode()">📋 Kanban View</button>
-              <input id="datePicker" type="date" style="width:auto;" onchange="loadWorkspace()" />
-            </div>
-          </div>
-
-          <form class="quick-add" onsubmit="addTask(event)">
-            <input id="newTitle" required placeholder="Verb + deliverable... (Press N)" />
-            <select id="newCat"></select>
-            <input id="newMins" type="number" min="5" max="240" value="25" title="Minutes" />
-            <input id="newRemind" type="time" title="Reminder Time" />
-            <button class="btn" type="submit">+ Add</button>
-          </form>
-
+        <div>
+          <div class="h-scroll" id="catFilterBar"></div>
           <div id="taskList"></div>
-          <div id="kanbanBoard" class="kanban hidden"></div>
         </div>
 
-        <!-- SIDEBAR -->
-        <div style="display:grid;gap:14px;">
+        <div style="display:grid;gap:12px;">
           <div id="rewardBox" class="reward-box">
             <div class="meta" id="rewardState">🔒 Reward Locked</div>
-            <h3 id="rewardText" style="margin-bottom:6px;">Earned Reward</h3>
-            <p class="muted" style="margin-bottom:10px;">Finish your ★ Non-Negotiable or hit 75% to unlock.</p>
-            <div style="display:flex;gap:6px;">
-              <input id="rewardInput" placeholder="Update today's reward..." />
-              <button class="btn sec sm" onclick="saveReward()">Set</button>
-            </div>
+            <div id="rewardText" style="font-weight:700;margin-bottom:6px;">Earned Reward</div>
+            <div class="muted">Finish ★ Non-Negotiable or 75% to unlock.</div>
           </div>
 
+          <!-- FOCUS TIMER + BROWN NOISE -->
           <div class="card">
             <div style="display:flex;justify-content:space-between;align-items:center;">
-              <div class="meta">Focus Sprint Timer</div>
-              <button class="btn sec sm" onclick="openFocusMode()">⛶ Fullscreen</button>
+              <div class="meta">Focus Sprint &amp; Noise</div>
+              <button id="noiseBtn" class="btn sec sm" onclick="toggleBrownNoise()">🎧 Brown Noise: Off</button>
             </div>
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:4px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin:8px 0;">
               <div id="timerDisp" style="font-size:2rem;font-weight:800;font-family:ui-monospace,monospace;color:var(--accent);">25:00</div>
-              <div id="timerName" class="muted" style="text-align:right;max-width:155px;">Tap ⏱ on any task</div>
+              <div id="timerName" class="muted" style="text-align:right;max-width:150px;">Tap ⏱ on any task</div>
             </div>
-            <div style="display:flex;gap:8px;margin-top:10px;">
+            <div style="display:flex;gap:8px;">
               <button class="btn sm" style="flex:1;" onclick="toggleTimer()">Start / Pause</button>
               <button class="btn sec sm" onclick="resetTimer()">Reset</button>
             </div>
           </div>
-
-          <div class="card">
-            <div class="meta">Time Breakdown</div>
-            <div id="catBreakdown" class="muted">Add tasks to see category allocation.</div>
-          </div>
         </div>
       </div>
 
-      <!-- VIEW 2: TEMPLATES -->
-      <div id="v_templates" class="hidden">
-        <div class="tpl-grid" id="templateGrid"></div>
-        <div class="card" style="margin-top:14px;">
-          <div class="meta">Template Builder</div>
-          <h3 style="margin-bottom:8px;">Create Reusable Blueprint</h3>
-          <form onsubmit="saveCustomTemplate(event)" style="display:grid;gap:10px;">
-            <input id="ctName" required placeholder="Template Name" />
-            <textarea id="ctTasks" rows="3" required placeholder="One task per line: Task Title | Minutes"></textarea>
-            <button class="btn" type="submit" style="width:max-content;">Save Template to Sheet</button>
-          </form>
-        </div>
+      <!-- VIEW 2: EISENHOWER MATRIX -->
+      <div id="v_matrix" class="hidden">
+        <div class="meta" style="margin-bottom:8px;">Eisenhower Priority Matrix (Pro)</div>
+        <div class="matrix" id="matrixGrid"></div>
       </div>
 
-      <!-- VIEW 3: HEATMAP -->
-      <div id="v_heatmap" class="hidden">
+      <!-- VIEW 3: BRAIN DUMP -->
+      <div id="v_dump" class="hidden">
         <div class="card">
-          <div class="meta">Consistency Proof</div>
-          <h3>Last 30 Days Execution Grid</h3>
-          <p class="muted">Protect your streak—use a 🛡️ Shield on unavoidable off-days.</p>
-          <div class="heat-grid" id="heatGrid"></div>
+          <div class="meta">Zero-Friction Inbox</div>
+          <h3 style="margin-bottom:10px;">Brain Dump</h3>
+          <form onsubmit="addDump(event)" style="display:flex;gap:8px;margin-bottom:12px;">
+            <input id="dumpInput" required placeholder="Park a thought or errand..." />
+            <button class="btn sm" type="submit">+ Park</button>
+          </form>
+          <div id="dumpList"></div>
         </div>
       </div>
 
-      <!-- VIEW 4: CUSTOMIZE (CLOUD SYNCED) -->
-      <div id="v_customize" class="hidden">
-        <div class="layout">
-          <div class="card" style="display:grid;gap:12px;">
-            <div class="meta">Synced Across Laptop &amp; Phone</div>
-            <h3>Personalize Workspace &amp; Theme</h3>
-            <div><label class="muted">Workspace Name</label><input id="prefBrand" /></div>
-            <div><label class="muted">Accent Color</label><div class="swatch-row" id="swatchRow"></div></div>
-            <button class="btn" style="width:max-content;" onclick="savePrefs()">Save &amp; Sync Appearance</button>
+      <!-- VIEW 4: WEEKLY GOALS -->
+      <div id="v_goals" class="hidden">
+        <div class="card">
+          <div class="meta">Recurring Targets</div>
+          <h3 style="margin-bottom:10px;">Weekly Goals</h3>
+          <form onsubmit="addGoal(event)" style="display:grid;grid-template-columns:1.5fr 75px auto;gap:8px;margin-bottom:12px;">
+            <input id="goalTitle" required placeholder="e.g. Gym, Study Hours" />
+            <input id="goalTarget" type="number" min="1" value="5" />
+            <button class="btn sm" type="submit">+ Add</button>
+          </form>
+          <div id="goalList"></div>
+        </div>
+      </div>
+
+      <!-- VIEW 5: MORE / EXPORT -->
+      <div id="v_more" class="hidden">
+        <div class="card" style="display:grid;gap:12px;">
+          <div class="meta">Pro Tools &amp; Backup</div>
+          <h3>Workspace Settings</h3>
+          <div style="display:flex;gap:8px;">
+            <input id="rewardInput" placeholder="Update daily earned reward..." />
+            <button class="btn sec sm" onclick="saveReward()">Save</button>
           </div>
-          <div class="card">
-            <div class="meta">Any Task · Any Lifestyle</div>
-            <h3>Your Custom Categories</h3>
-            <div class="chip-list" id="catChips"></div>
-            <form onsubmit="addCategory(event)" style="display:flex;gap:8px;margin-top:8px;">
-              <input id="newCatInput" required placeholder="New category..." />
-              <button class="btn sec sm" type="submit">+ Add</button>
-            </form>
-          </div>
+          <button class="btn sec" onclick="exportCSV()">📥 Export Today's Tasks (CSV)</button>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- FULLSCREEN FOCUS OVERLAY -->
-  <div id="focusOverlay" class="overlay hidden">
-    <div class="focus-box">
-      <div class="meta">Deep Focus Mode · Zero Distractions</div>
-      <h2 id="focusTaskTitle" style="font-size:1.6rem;">Active Sprint</h2>
-      <div id="focusClock" class="focus-clock">25:00</div>
-      <div style="display:flex;gap:10px;justify-content:center;">
-        <button class="btn" onclick="toggleTimer()">Start / Pause</button>
-        <button class="btn sec" onclick="resetTimer()">Reset</button>
-        <button class="btn sec" onclick="closeFocusMode()">Exit Focus</button>
-      </div>
-    </div>
-  </div>
+  <!-- FLOATING ACTION BUTTON -->
+  <button id="fabBtn" class="fab hidden" onclick="openSheet()">+</button>
 
-  <!-- END-OF-DAY SHUTDOWN MODAL -->
-  <div id="shutdownModal" class="overlay hidden">
-    <div class="card" style="max-width:460px;width:100%;">
-      <div class="meta">60-Second Shutdown Ritual</div>
-      <h3 style="margin-bottom:10px;">Close Today &amp; Pre-Load Tomorrow</h3>
-      <form onsubmit="submitShutdown(event)" style="display:grid;gap:10px;">
-        <input id="sdWin" required placeholder="1 Win from today..." />
-        <input id="sdBlocker" placeholder="1 Blocker or lesson..." />
-        <input id="sdTomorrow" required placeholder="Tomorrow's ★ Non-Negotiable (auto-added!)" />
-        <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:4px;">
-          <button type="button" class="btn sec sm" onclick="closeShutdown()">Cancel</button>
-          <button type="submit" class="btn sm">Complete Shutdown</button>
+  <!-- SLIDE-UP BOTTOM SHEET FOR ADDING TASKS -->
+  <div id="addSheet" class="sheet-backdrop hidden" onclick="if(event.target===this)closeSheet()">
+    <div class="sheet">
+      <div class="sheet-handle"></div>
+      <div class="meta">Quick Add Task</div>
+      <form onsubmit="addTask(event)" style="display:grid;gap:10px;">
+        <input id="newTitle" required placeholder="What needs to get done?" />
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <select id="newCat">
+            <option>Focus</option><option>Work</option><option>Health</option><option>Study</option><option>Personal</option>
+          </select>
+          <select id="newRecur">
+            <option value="none">One-time</option>
+            <option value="daily">↻ Daily</option>
+            <option value="weekdays">↻ Weekdays</option>
+            <option value="weekly">↻ Weekly</option>
+          </select>
         </div>
+
+        <div>
+          <span class="muted" style="font-size:.76rem;">Priority</span>
+          <div class="opt-row" id="prioRow">
+            <button type="button" class="opt-pill active" onclick="pickPrio('P1',this)">🔴 P1 Urgent</button>
+            <button type="button" class="opt-pill" onclick="pickPrio('P2',this)">🟡 P2 Important</button>
+            <button type="button" class="opt-pill" onclick="pickPrio('P3',this)">🔵 P3 Normal</button>
+          </div>
+        </div>
+
+        <div>
+          <span class="muted" style="font-size:.76rem;">Duration &amp; Optional Reminder</span>
+          <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:4px;">
+            <button type="button" class="opt-pill" onclick="pickMin(15,this)">15m</button>
+            <button type="button" class="opt-pill active" onclick="pickMin(25,this)">25m</button>
+            <button type="button" class="opt-pill" onclick="pickMin(45,this)">45m</button>
+            <button type="button" class="opt-pill" onclick="pickMin(90,this)">90m</button>
+            <input id="newRemind" type="time" style="width:auto;padding:6px 10px;font-size:.82rem;" />
+          </div>
+        </div>
+
+        <button class="btn" type="submit" style="margin-top:4px;">Add to Action Queue</button>
       </form>
     </div>
   </div>
 
-  <!-- MOBILE NAV -->
+  <!-- BOTTOM NAV -->
   <nav id="mobileNav" class="mobile-nav hidden">
     <button class="m-btn active" data-view="today" onclick="openView('today')"><span>⚡</span>Today</button>
-    <button class="m-btn" data-view="templates" onclick="openView('templates')"><span>🧩</span>Templates</button>
-    <button class="m-btn" data-view="heatmap" onclick="openView('heatmap')"><span>🔥</span>Streak</button>
-    <button class="m-btn" data-view="customize" onclick="openView('customize')"><span>🎨</span>Custom</button>
+    <button class="m-btn" data-view="matrix" onclick="openView('matrix')"><span>⊞</span>Matrix</button>
+    <button class="m-btn" data-view="dump" onclick="openView('dump')"><span>🧠</span>Dump</button>
+    <button class="m-btn" data-view="goals" onclick="openView('goals')"><span>🎯</span>Goals</button>
+    <button class="m-btn" data-view="more" onclick="openView('more')"><span>⚙️</span>More</button>
   </nav>
 
   <div id="toast">Saved</div>
 
   <script>
     const API_URL = "https://script.google.com/macros/s/AKfycbxrkghC0QcJGJ3h6IbOUBtM_mWHsJ2IDzyPmwcFCqVGLykX4MDn8b8yUifNcrgZ3j8/exec";
-    const ACCENTS = [
-      { name:"Neon Lime", hex:"#c5ff00", rgb:"197,255,0" },
-      { name:"Electric Cyan", hex:"#38bdf8", rgb:"56,189,248" },
-      { name:"Solar Amber", hex:"#fbbf24", rgb:"251,191,36" },
-      { name:"Pulse Rose", hex:"#fb7185", rgb:"251,113,133" }
-    ];
-    const UNIVERSAL_TEMPLATES = [
-      { name:"Morning Momentum (45m)", desc:"Win the first hour.", tasks:[
-        { title:"Hydrate + write top 3 outcomes", category:"Personal", minutes:10, isNonNegotiable:false },
-        { title:"35-min uninterrupted priority sprint", category:"Focus", minutes:35, isNonNegotiable:true }
-      ]},
-      { name:"Balanced Life Day", desc:"Work + Health + Admin.", tasks:[
-        { title:"Complete today's #1 priority", category:"Focus", minutes:50, isNonNegotiable:true },
-        { title:"30-min walk, gym, or mobility", category:"Health", minutes:30, isNonNegotiable:false },
-        { title:"15-min inbox & life admin", category:"Admin", minutes:15, isNonNegotiable:false }
-      ]},
-      { name:"Deep Work Sprint (90m)", desc:"High-output block.", tasks:[
-        { title:"Phone away + define deliverable", category:"Focus", minutes:5, isNonNegotiable:false },
-        { title:"90-min zero-distraction execution", category:"Focus", minutes:90, isNonNegotiable:true }
-      ]}
-    ];
+    let user = null, tasks = [], activeCat = "All", selPrio = "P1", selMin = 25;
+    let tSec = 1500, tTotal = 1500, tId = null;
+    let dumpItems = JSON.parse(localStorage.getItem("am_dump") || "[]");
+    let weeklyGoals = JSON.parse(localStorage.getItem("am_goals") || "[]");
 
-    let prefs = JSON.parse(localStorage.getItem("am_prefs") || "null") || { brand:"ACTION MODE", accentIdx:0, categories:["Focus","Work","Health","Personal","Learning","Admin"] };
-    let user = null, tasks = [], customTemplates = [], stats = {};
-    let tSec = 1500, tTotal = 1500, tId = null, wasUnlocked = false;
-    let energy = "steady", boardMode = "list", soundOn = true, expandedTask = null;
-    const firedReminders = new Set();
+    // Brown Noise Audio Engine
+    let noiseCtx = null, noiseNode = null, noiseOn = false;
+    function toggleBrownNoise(){
+      if (noiseOn){
+        noiseNode?.disconnect(); noiseCtx?.close(); noiseCtx = null; noiseOn = false;
+        document.getElementById("noiseBtn").textContent = "🎧 Brown Noise: Off";
+        return;
+      }
+      const AC = window.AudioContext || window.webkitAudioContext;
+      noiseCtx = new AC();
+      const bufSize = 2 * noiseCtx.sampleRate, buf = noiseCtx.createBuffer(1, bufSize, noiseCtx.sampleRate);
+      const data = buf.getChannelData(0);
+      let lastOut = 0;
+      for (let i = 0; i < bufSize; i++){
+        const white = Math.random() * 2 - 1;
+        data[i] = (lastOut + (0.02 * white)) / 1.02;
+        lastOut = data[i]; data[i] *= 2.8;
+      }
+      noiseNode = noiseCtx.createBufferSource(); noiseNode.buffer = buf; noiseNode.loop = true;
+      const gain = noiseCtx.createGain(); gain.gain.value = 0.08;
+      noiseNode.connect(gain); gain.connect(noiseCtx.destination); noiseNode.start();
+      noiseOn = true; document.getElementById("noiseBtn").textContent = "🎧 Brown Noise: On";
+    }
 
     function todayISO(){ return new Date().toISOString().slice(0,10); }
-    function tomorrowISO(){ return new Date(Date.now() + 86400000).toISOString().slice(0,10); }
+    function addDaysISO(base, days){ const d = new Date(base + "T00:00:00"); d.setDate(d.getDate()+days); return d.toISOString().slice(0,10); }
+    function showToast(m){ const t = document.getElementById("toast"); t.textContent=m; t.classList.add("show"); clearTimeout(t._t); t._t=setTimeout(()=>t.classList.remove("show"),2000); }
+    function setSync(txt,ok=false){ const e=document.getElementById("syncPill"); e.textContent=txt; e.className="pill"+(ok?" ok":""); }
 
-    function showToast(msg){
-      const t = document.getElementById("toast");
-      t.textContent = msg; t.classList.add("show");
-      clearTimeout(t._tid); t._tid = setTimeout(() => t.classList.remove("show"), 2200);
-    }
-
-    function playChime(){
-      if (!soundOn) return;
-      try {
-        const ctx = new (window.AudioContext || window.webkitAudioContext)();
-        const osc = ctx.createOscillator(), gain = ctx.createGain();
-        osc.type = "sine"; osc.frequency.setValueAtTime(587.33, ctx.currentTime);
-        osc.frequency.exponentialRampToValueAtTime(880, ctx.currentTime + 0.25);
-        gain.gain.setValueAtTime(0.15, ctx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.45);
-        osc.connect(gain); gain.connect(ctx.destination);
-        osc.start(); osc.stop(ctx.currentTime + 0.46);
-      } catch(e){}
-    }
-    function toggleSound(){
-      soundOn = !soundOn;
-      document.getElementById("soundBtn").textContent = soundOn ? "🔊 Sound" : "🔇 Muted";
-    }
-
-    function burstConfetti(){
-      const cols = [ACCENTS[prefs.accentIdx].hex, "#38bdf8", "#fff", "#fbbf24"];
-      for(let i=0;i<22;i++){
-        const el = document.createElement("div"); el.className = "confetti";
-        el.style.left = "50%"; el.style.top = "40%"; el.style.background = cols[i%cols.length];
-        el.style.setProperty("--tx", `${(Math.random()-.5)*300}px`);
-        el.style.setProperty("--ty", `${(Math.random()-.6)*260}px`);
-        document.body.appendChild(el); setTimeout(() => el.remove(), 920);
-      }
-    }
-
-    function applyPrefs(){
-      const a = ACCENTS[prefs.accentIdx] || ACCENTS[0];
-      document.documentElement.style.setProperty("--accent", a.hex);
-      document.documentElement.style.setProperty("--accent-rgb", a.rgb);
-      const parts = prefs.brand.trim().split(" ");
-      document.getElementById("brandTitle").innerHTML = parts.length > 1 ? `${parts[0]} <span>${parts.slice(1).join(" ")}</span>` : `<span>${prefs.brand}</span>`;
-      document.getElementById("prefBrand").value = prefs.brand;
-      document.getElementById("newCat").innerHTML = prefs.categories.map(c => `<option>${c}</option>`).join("");
-      document.getElementById("catChips").innerHTML = prefs.categories.map((c,i) => `<span class="chip">${c}${prefs.categories.length>1?`<button onclick="removeCategory(${i})">×</button>`:""}</span>`).join("");
-      document.getElementById("swatchRow").innerHTML = ACCENTS.map((s,i) => `<div class="swatch ${i===prefs.accentIdx?"active":""}" style="background:${s.hex}" onclick="pickAccent(${i})"></div>`).join("");
-    }
-    function pickAccent(i){ prefs.accentIdx = i; savePrefs(); }
-    function savePrefs(){
-      prefs.brand = document.getElementById("prefBrand").value.trim() || "ACTION MODE";
-      localStorage.setItem("am_prefs", JSON.stringify(prefs));
-      applyPrefs(); showToast("Theme synced");
-      if (user) postApi({ action:"savePrefs", email:user.email, prefs });
-    }
-    function addCategory(e){
-      e.preventDefault();
-      const v = document.getElementById("newCatInput").value.trim();
-      if (v && !prefs.categories.includes(v)) { prefs.categories.push(v); savePrefs(); }
-      document.getElementById("newCatInput").value = "";
-    }
-    function removeCategory(i){ prefs.categories.splice(i,1); savePrefs(); }
-
-    function setSync(txt, ok=false){ const el = document.getElementById("syncPill"); el.textContent = txt; el.className = "pill" + (ok?" ok":""); }
     function switchAuth(m){
-      document.getElementById("loginForm").classList.toggle("hidden", m!=="login");
-      document.getElementById("regForm").classList.toggle("hidden", m!=="register");
-      document.getElementById("tLogin").classList.toggle("active", m==="login");
-      document.getElementById("tReg").classList.toggle("active", m==="register");
+      document.getElementById("loginForm").classList.toggle("hidden",m!=="login");
+      document.getElementById("regForm").classList.toggle("hidden",m!=="register");
+      document.getElementById("tLogin").classList.toggle("active",m==="login");
+      document.getElementById("tReg").classList.toggle("active",m==="register");
     }
-    function openView(name){
-      ["today","templates","heatmap","customize"].forEach(v => document.getElementById("v_"+v).classList.toggle("hidden", v!==name));
-      document.querySelectorAll("[data-view]").forEach(b => b.classList.toggle("active", b.dataset.view===name));
+    function openView(v){
+      ["today","matrix","dump","goals","more"].forEach(x => document.getElementById("v_"+x).classList.toggle("hidden", x!==v));
+      document.querySelectorAll("[data-view]").forEach(b => b.classList.toggle("active", b.dataset.view===v));
+      if (v==="matrix") renderMatrix();
     }
+    function openSheet(){ document.getElementById("addSheet").classList.remove("hidden"); setTimeout(()=>document.getElementById("newTitle").focus(),120); }
+    function closeSheet(){ document.getElementById("addSheet").classList.add("hidden"); }
+    function pickPrio(p,btn){ selPrio=p; btn.parentElement.querySelectorAll(".opt-pill").forEach(b=>b.classList.remove("active")); btn.classList.add("active"); }
+    function pickMin(m,btn){ selMin=m; btn.parentElement.querySelectorAll(".opt-pill").forEach(b=>b.classList.remove("active")); btn.classList.add("active"); }
 
     async function postApi(payload){
-      const res = await fetch(API_URL, { method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify(payload) });
-      return res.json();
+      const r = await fetch(API_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload)});
+      return r.json();
     }
-
     async function doRegister(e){
       e.preventDefault();
-      document.getElementById("rgMsg").textContent = "Creating workspace...";
-      const out = await postApi({
-        action:"register", name:document.getElementById("rgName").value.trim(),
-        email:document.getElementById("rgEmail").value.trim(),
-        password:document.getElementById("rgPass").value,
-        dailyReward:document.getElementById("rgReward").value.trim()
-      });
-      if (out.status==="ok"){ user = out.user; localStorage.setItem("am_user", JSON.stringify(user)); enterApp(); }
-      else document.getElementById("rgMsg").textContent = out.message || "Failed";
+      const out = await postApi({ action:"register", name:rgName.value.trim(), email:rgEmail.value.trim(), password:rgPass.value, dailyReward:rgReward.value.trim() });
+      if (out.status==="ok"){ user=out.user; localStorage.setItem("am_user",JSON.stringify(user)); enterApp(); }
+      else rgMsg.textContent = out.message || "Failed";
     }
     async function doLogin(e){
       e.preventDefault();
-      document.getElementById("liMsg").textContent = "Signing in...";
-      const out = await postApi({ action:"login", email:document.getElementById("liEmail").value.trim(), password:document.getElementById("liPass").value });
-      if (out.status==="ok"){ user = out.user; localStorage.setItem("am_user", JSON.stringify(user)); enterApp(); }
-      else document.getElementById("liMsg").textContent = out.message || "Failed";
+      const out = await postApi({ action:"login", email:liEmail.value.trim(), password:liPass.value });
+      if (out.status==="ok"){ user=out.user; localStorage.setItem("am_user",JSON.stringify(user)); enterApp(); }
+      else liMsg.textContent = out.message || "Failed";
     }
     function logout(){
-      localStorage.removeItem("am_user"); user = null;
-      document.getElementById("appView").classList.add("hidden");
-      document.getElementById("mobileNav").classList.add("hidden");
-      document.getElementById("authView").classList.remove("hidden");
-      document.getElementById("logoutBtn").classList.add("hidden");
+      localStorage.removeItem("am_user"); user=null;
+      appView.classList.add("hidden"); mobileNav.classList.add("hidden"); fabBtn.classList.add("hidden");
+      authView.classList.remove("hidden"); logoutBtn.classList.add("hidden");
     }
 
     async function enterApp(){
-      document.getElementById("authView").classList.add("hidden");
-      document.getElementById("appView").classList.remove("hidden");
-      document.getElementById("mobileNav").classList.remove("hidden");
-      document.getElementById("logoutBtn").classList.remove("hidden");
-      document.getElementById("greetingMeta").textContent = `Welcome back, ${user.name}`;
-      document.getElementById("datePicker").value = todayISO();
+      authView.classList.add("hidden"); appView.classList.remove("hidden");
+      mobileNav.classList.remove("hidden"); fabBtn.classList.remove("hidden"); logoutBtn.classList.remove("hidden");
+      greetingMeta.textContent = `Hi, ${user.name}`; datePicker.value = todayISO();
       await loadWorkspace();
     }
 
     async function loadWorkspace(){
-      const dk = document.getElementById("datePicker").value || todayISO();
-      document.getElementById("dateLabel").textContent = `Date · ${dk}`;
+      const dk = datePicker.value || todayISO();
       setSync("Syncing...");
       try {
-        const res = await fetch(`${API_URL}?action=loadWorkspace&email=${encodeURIComponent(user.email)}&dateKey=${dk}`).then(r => r.json());
-        if (res.status==="ok"){
-          user = res.user; tasks = res.tasks || []; customTemplates = res.customTemplates || []; stats = res.stats || {};
-          if (user.prefs && user.prefs.brand) { prefs = user.prefs; localStorage.setItem("am_prefs", JSON.stringify(prefs)); applyPrefs(); }
-          setSync("Synced", true);
-        }
+        const res = await fetch(`${API_URL}?action=loadWorkspace&email=${encodeURIComponent(user.email)}&dateKey=${dk}`).then(r=>r.json());
+        if (res.status==="ok"){ user=res.user; tasks=res.tasks||[]; setSync("Synced",true); }
       } catch(e){ setSync("Offline"); }
-      renderAll();
+      renderTasks(); renderDump(); renderGoals();
     }
-
-    function setEnergy(lvl){
-      energy = lvl;
-      document.querySelectorAll(".e-btn").forEach(b => b.classList.toggle("active", b.dataset.energy===lvl));
-      showToast(lvl==="low" ? "Low Energy: showing MVP focus" : `Energy: ${lvl}`);
-      renderTasks();
-    }
-
-    function toggleBoardMode(){
-      boardMode = boardMode==="list" ? "kanban" : "list";
-      document.getElementById("viewModeBtn").textContent = boardMode==="list" ? "📋 Kanban View" : "📝 List View";
-      renderTasks();
-    }
-
-    function renderAll(){ renderTasks(); renderTemplates(); renderHeatmap(); }
 
     function renderTasks(){
-      let visible = [...tasks].sort((a,b) => Number(b.isNonNegotiable)-Number(a.isNonNegotiable) || Number(a.completed)-Number(b.completed));
-      if (energy==="low") visible = visible.filter(t => t.isNonNegotiable || !t.completed).slice(0, Math.max(2, visible.filter(t=>t.isNonNegotiable).length));
+      const cats = ["All", ...new Set(tasks.map(t=>t.category))];
+      catFilterBar.innerHTML = cats.map(c => `<button class="chip-btn ${c===activeCat?"active":""}" onclick="activeCat='${c}';renderTasks()">${c}</button>`).join("");
 
-      const listEl = document.getElementById("taskList"), kanbanEl = document.getElementById("kanbanBoard");
-      listEl.classList.toggle("hidden", boardMode!=="list");
-      kanbanEl.classList.toggle("hidden", boardMode!=="kanban");
+      const list = tasks.filter(t => activeCat==="All" || t.category===activeCat)
+        .sort((a,b) => Number(b.isNonNegotiable)-Number(a.isNonNegotiable) || Number(a.completed)-Number(b.completed));
 
-      if (boardMode==="list"){
-        listEl.innerHTML = visible.length ? visible.map(t => {
-          const isOpen = expandedTask === t.taskId;
-          const subs = t.subtasks || [];
-          return `
-            <div class="task-card ${t.isNonNegotiable?"nonneg":""} ${t.completed?"done":""}">
-              <div class="task-top">
-                <button class="chk-btn ${t.completed?"checked":""}" onclick="toggleDone('${t.taskId}', ${!t.completed})">${t.completed?"✓":""}</button>
-                <div style="cursor:pointer;" onclick="toggleExpand('${t.taskId}')">
-                  <div class="t-name" style="font-weight:600;">${t.isNonNegotiable?"★ ":""}${t.title}</div>
-                  <div style="margin-top:3px;"><span class="tag">${t.category}</span><span class="muted">${t.minutes}m${t.remindAt?` · ⏰ ${t.remindAt}`:""}${subs.length?` · ${subs.filter(s=>s.done).length}/${subs.length} steps`:""}</span></div>
-                </div>
-                <div style="display:flex;gap:5px;">
-                  <button class="btn sec icon" title="Pin ★" onclick="toggleNonNeg('${t.taskId}')">★</button>
-                  <button class="btn sec icon" title="Timer" onclick="loadTimer(${t.minutes}, '${t.title.replace(/'/g,"")}')">⏱</button>
-                  <button class="btn del icon" title="Delete" onclick="delTask('${t.taskId}')">✕</button>
+      taskList.innerHTML = list.length ? list.map(t => {
+        const pClass = (t.priority||"P3").toLowerCase();
+        const rec = t.doneNote && t.doneNote.startsWith("recur:") ? t.doneNote.replace("recur:","") : "";
+        return `
+          <div class="task-card ${pClass} ${t.isNonNegotiable?"nonneg":""} ${t.completed?"done":""}">
+            <div class="task-top">
+              <button class="chk-btn ${t.completed?"checked":""}" onclick="toggleDone('${t.taskId}',${!t.completed})">${t.completed?"✓":""}</button>
+              <div>
+                <div class="t-name" style="font-weight:600;">${t.isNonNegotiable?"★ ":""}${t.title}</div>
+                <div style="margin-top:4px;">
+                  <span class="tag">${t.category}</span>
+                  ${rec?`<span class="tag rec">↻ ${rec}</span>`:""}
+                  <span class="muted">${t.minutes}m${t.remindAt?` · ⏰${t.remindAt}`:""}</span>
                 </div>
               </div>
-              ${isOpen ? `
-                <div class="sub-panel">
-                  ${subs.map((s,si) => `<label class="sub-row"><input type="checkbox" style="width:15px;height:15px;accent-color:var(--accent);" ${s.done?"checked":""} onchange="toggleSub('${t.taskId}',${si},this.checked)" /> <span style="${s.done?"text-decoration:line-through;color:var(--muted)":""}">${s.text}</span></label>`).join("")}
-                  <div style="display:flex;gap:6px;">
-                    <input id="subIn_${t.taskId}" placeholder="Add micro-step..." style="padding:7px 10px;font-size:.82rem;" />
-                    <button class="btn sec sm" onclick="addSub('${t.taskId}')">+ Step</button>
-                  </div>
-                  <div style="display:flex;gap:6px;">
-                    <input id="noteIn_${t.taskId}" value="${(t.doneNote||"").replace(/"/g,"&quot;")}" placeholder="Done note / shipped link..." style="padding:7px 10px;font-size:.82rem;" />
-                    <button class="btn sec sm" onclick="saveDoneNote('${t.taskId}')">Save Note</button>
-                  </div>
-                </div>
-              ` : ""}
-            </div>`;
-        }).join("") : `<div class="muted" style="padding:18px 0;text-align:center;">Queue is clear. Add a task or load a template.</div>`;
-      } else {
-        const cols = [["todo","To Do"],["focus","In Focus"],["done","Shipped"]];
-        kanbanEl.innerHTML = cols.map(([st, label]) => `
-          <div class="k-col">
-            <h4>${label}</h4>
-            ${tasks.filter(t => (t.status || (t.completed?"done":"todo")) === st).map(t => `
-              <div class="task-card ${t.isNonNegotiable?"nonneg":""}" style="padding:10px;">
-                <div style="font-weight:600;font-size:.86rem;margin-bottom:6px;">${t.isNonNegotiable?"★ ":""}${t.title}</div>
-                <div style="display:flex;justify-content:space-between;align-items:center;">
-                  <span class="tag">${t.minutes}m</span>
-                  <div style="display:flex;gap:4px;">
-                    ${st!=="todo"?`<button class="btn sec sm" onclick="moveStatus('${t.taskId}','todo')">←</button>`:""}
-                    ${st==="todo"?`<button class="btn sec sm" onclick="moveStatus('${t.taskId}','focus')">Focus</button>`:""}
-                    ${st!=="done"?`<button class="btn sm" onclick="moveStatus('${t.taskId}','done')">✓</button>`:""}
-                  </div>
-                </div>
+              <div style="display:flex;gap:5px;">
+                <button class="btn sec icon" onclick="toggleNonNeg('${t.taskId}')">★</button>
+                <button class="btn sec icon" onclick="loadTimer(${t.minutes},'${t.title.replace(/'/g,"")}')">⏱</button>
+                <button class="btn del icon" onclick="delTask('${t.taskId}')">✕</button>
               </div>
-            `).join("")}
-          </div>
-        `).join("");
-      }
+            </div>
+          </div>`;
+      }).join("") : `<div class="card muted" style="text-align:center;padding:28px;">Tap the neon <strong>+</strong> button to add your first task.</div>`;
 
-      // KPIs & Reward
-      const total = tasks.length, done = tasks.filter(t => t.completed).length;
+      const total = tasks.length, done = tasks.filter(t=>t.completed).length;
       const pct = total ? Math.round((done/total)*100) : 0;
-      const unlocked = tasks.some(t => t.isNonNegotiable && t.completed) || (total>0 && pct>=75);
-      if (unlocked && !wasUnlocked){ burstConfetti(); playChime(); showToast("🔓 Earned Reward Unlocked!"); }
-      wasUnlocked = unlocked;
+      const unlocked = tasks.some(t=>t.isNonNegotiable && t.completed) || (total>0 && pct>=75);
 
-      document.getElementById("ringPct").textContent = `${pct}%`;
-      document.getElementById("ringFg").style.strokeDashoffset = 226 - (226*pct)/100;
-      document.getElementById("kpiDone").textContent = `${done} / ${total}`;
-      document.getElementById("kpiStreak").textContent = `${user.streak||1}d 🔥`;
-      document.getElementById("kpiShield").textContent = `🛡️ ${user.freezeShields ?? 1}`;
-      document.getElementById("rewardBox").className = "reward-box" + (unlocked?" unlocked":"");
-      document.getElementById("rewardState").textContent = unlocked ? "🔓 REWARD UNLOCKED" : "🔒 Reward Locked";
-      document.getElementById("rewardText").textContent = user.dailyReward || "Guilt-free break";
-
-      // Category Time Breakdown
-      const totMins = tasks.reduce((s,t) => s + Number(t.minutes||0), 0);
-      const byCat = {};
-      tasks.forEach(t => { byCat[t.category] = (byCat[t.category]||0) + Number(t.minutes||0); });
-      document.getElementById("catBreakdown").innerHTML = totMins ? Object.entries(byCat).map(([c,m]) => {
-        const p = Math.round((m/totMins)*100);
-        return `<div class="bar-row"><div style="display:flex;justify-content:space-between;"><span>${c}</span><span>${m}m (${p}%)</span></div><div class="bar-track"><div class="bar-fill" style="width:${p}%"></div></div></div>`;
-      }).join("") : "Add tasks to see time allocation.";
+      ringPct.textContent = `${pct}%`;
+      ringFg.style.strokeDashoffset = 188 - (188*pct)/100;
+      kpiLine.textContent = `${done}/${total} shipped · ${user.streak||1}d 🔥`;
+      rewardBox.className = "reward-box" + (unlocked?" unlocked":"");
+      rewardState.textContent = unlocked ? "🔓 REWARD UNLOCKED" : "🔒 Reward Locked";
+      rewardText.textContent = user.dailyReward || "Guilt-free break";
     }
 
-    function toggleExpand(id){ expandedTask = expandedTask===id ? null : id; renderTasks(); }
-    function addSub(id){
-      const t = tasks.find(x=>x.taskId===id), inp = document.getElementById("subIn_"+id);
-      if (!t || !inp.value.trim()) return;
-      t.subtasks = t.subtasks || []; t.subtasks.push({ text:inp.value.trim(), done:false });
-      renderTasks(); postApi({ action:"saveTask", email:user.email, task:t });
-    }
-    function toggleSub(id, si, val){
-      const t = tasks.find(x=>x.taskId===id); if (!t) return;
-      t.subtasks[si].done = val; renderTasks(); postApi({ action:"saveTask", email:user.email, task:t });
-    }
-    function saveDoneNote(id){
-      const t = tasks.find(x=>x.taskId===id); if (!t) return;
-      t.doneNote = document.getElementById("noteIn_"+id).value.trim();
-      showToast("Note saved"); postApi({ action:"saveTask", email:user.email, task:t });
-    }
-    function moveStatus(id, st){
-      const t = tasks.find(x=>x.taskId===id); if (!t) return;
-      t.status = st; t.completed = (st==="done");
-      if (t.completed) playChime();
-      renderTasks(); postApi({ action:"saveTask", email:user.email, task:t });
+    function renderMatrix(){
+      const q = [
+        { title:"🔴 Do First (P1)", items: tasks.filter(t=>!t.completed && t.priority==="P1") },
+        { title:"🟡 Schedule (P2)", items: tasks.filter(t=>!t.completed && t.priority==="P2") },
+        { title:"🔵 Quick / Normal (P3)", items: tasks.filter(t=>!t.completed && (!t.priority || t.priority==="P3")) },
+        { title:"✅ Shipped Today", items: tasks.filter(t=>t.completed) }
+      ];
+      matrixGrid.innerHTML = q.map(b => `
+        <div class="quad">
+          <h4>${b.title} (${b.items.length})</h4>
+          ${b.items.length ? b.items.map(t=>`<div style="font-size:.84rem;padding:6px 0;border-bottom:1px dashed var(--border);">${t.title}</div>`).join("") : `<div class="muted">Empty</div>`}
+        </div>`).join("");
     }
 
     function addTask(e){
       e.preventDefault();
+      const rec = newRecur.value;
       const t = {
-        taskId:"t_"+Date.now(), dateKey:document.getElementById("datePicker").value || todayISO(),
-        title:document.getElementById("newTitle").value.trim(), category:document.getElementById("newCat").value,
-        priority:"High", minutes:Number(document.getElementById("newMins").value||25),
-        remindAt:document.getElementById("newRemind").value || "",
-        isNonNegotiable:tasks.length===0, completed:false, status:"todo", subtasks:[], doneNote:""
+        taskId:"t_"+Date.now(), dateKey:datePicker.value || todayISO(),
+        title:newTitle.value.trim(), category:newCat.value, priority:selPrio,
+        minutes:selMin, remindAt:newRemind.value || "",
+        isNonNegotiable:tasks.length===0, completed:false,
+        doneNote: rec !== "none" ? `recur:${rec}` : ""
       };
-      tasks.push(t); document.getElementById("newTitle").value = ""; document.getElementById("newRemind").value = "";
+      tasks.push(t); newTitle.value=""; newRemind.value=""; closeSheet();
       renderTasks(); showToast("Task added");
-      postApi({ action:"saveTask", email:user.email, task:t }).then(() => setSync("Synced", true));
+      postApi({ action:"saveTask", email:user.email, task:t }).then(()=>setSync("Synced",true));
     }
+
     function toggleDone(id, val){
       const t = tasks.find(x=>x.taskId===id); if (!t) return;
-      t.completed = val; t.status = val ? "done" : "todo";
-      if (val){ playChime(); if (t.isNonNegotiable) burstConfetti(); }
-      renderTasks(); postApi({ action:"saveTask", email:user.email, task:t });
-    }
-    function toggleNonNeg(id){ const t = tasks.find(x=>x.taskId===id); if (!t) return; t.isNonNegotiable=!t.isNonNegotiable; renderTasks(); postApi({ action:"saveTask", email:user.email, task:t }); }
-    function delTask(id){ tasks = tasks.filter(x=>x.taskId!==id); renderTasks(); postApi({ action:"deleteTask", email:user.email, taskId:id }); }
-    function saveReward(){ const v = document.getElementById("rewardInput").value.trim(); if (!v) return; user.dailyReward=v; document.getElementById("rewardInput").value=""; renderTasks(); postApi({ action:"updateReward", email:user.email, dailyReward:v }); }
+      t.completed = val; renderTasks();
+      postApi({ action:"saveTask", email:user.email, task:t });
 
-    async function useFreeze(){
-      if ((user.freezeShields ?? 1) <= 0) return showToast("No shields left this week");
-      if (!confirm("Use 1 Streak Freeze Shield to protect today's streak?")) return;
-      const out = await postApi({ action:"useFreeze", email:user.email });
-      if (out.status==="ok"){ user.freezeShields = out.freezeShields; renderTasks(); showToast("🛡️ Streak protected!"); }
-    }
-
-    function openShutdown(){ document.getElementById("shutdownModal").classList.remove("hidden"); }
-    function closeShutdown(){ document.getElementById("shutdownModal").classList.add("hidden"); }
-    async function submitShutdown(e){
-      e.preventDefault();
-      await postApi({
-        action:"saveShutdown", email:user.email, dateKey:todayISO(), tomorrowKey:tomorrowISO(), energy,
-        win:document.getElementById("sdWin").value.trim(),
-        blocker:document.getElementById("sdBlocker").value.trim(),
-        tomorrowNonNeg:document.getElementById("sdTomorrow").value.trim()
-      });
-      e.target.reset(); closeShutdown(); burstConfetti(); showToast("🌙 Shutdown complete! Tomorrow pre-loaded.");
-    }
-
-    function renderTemplates(){
-      const all = [...UNIVERSAL_TEMPLATES, ...customTemplates];
-      document.getElementById("templateGrid").innerHTML = all.map((tpl,i) => `
-        <div class="card">
-          <div class="meta">${i<UNIVERSAL_TEMPLATES.length?"Pre-Built":"Custom"}</div>
-          <h3>${tpl.name}</h3><p class="muted" style="margin:6px 0 10px;">${tpl.desc||tpl.description||""}</p>
-          <button class="btn sm" onclick="applyTemplate(${i})">Apply to Today</button>
-        </div>`).join("");
-    }
-    function applyTemplate(i){
-      const tpl = [...UNIVERSAL_TEMPLATES, ...customTemplates][i]; if (!tpl) return;
-      const dk = document.getElementById("datePicker").value || todayISO();
-      (tpl.tasks||[]).forEach((x,idx) => {
-        const t = { taskId:"t_"+Date.now()+"_"+idx, dateKey:dk, title:x.title, category:x.category||prefs.categories[0], priority:"High", minutes:Number(x.minutes||25), remindAt:"", isNonNegotiable:Boolean(x.isNonNegotiable), completed:false, status:"todo", subtasks:[], doneNote:"" };
-        tasks.push(t); postApi({ action:"saveTask", email:user.email, task:t });
-      });
-      renderTasks(); openView("today"); showToast("Template applied");
-    }
-    function saveCustomTemplate(e){
-      e.preventDefault();
-      const name = document.getElementById("ctName").value.trim();
-      const parsed = document.getElementById("ctTasks").value.split("\n").map(s=>s.trim()).filter(Boolean).map((l,i)=>{
-        const [title,mins] = l.split("|").map(s=>s.trim());
-        return { title, minutes:Number(mins||25), category:prefs.categories[0], isNonNegotiable:i===0 };
-      });
-      const tpl = { templateId:"tpl_"+Date.now(), name, description:"Custom blueprint", tasks:parsed };
-      customTemplates.push(tpl); e.target.reset(); renderTemplates(); showToast("Template saved");
-      postApi({ action:"saveTemplate", email:user.email, template:tpl });
-    }
-
-    function renderHeatmap(){
-      const rgb = (ACCENTS[prefs.accentIdx]||ACCENTS[0]).rgb;
-      let html = "";
-      for(let i=29;i>=0;i--){
-        const d = new Date(Date.now()-i*86400000).toISOString().slice(0,10);
-        const pct = stats[d]||0;
-        const bg = pct>0 ? `rgba(${rgb},${Math.max(.22,pct/100)})` : "var(--surface-2)";
-        html += `<div class="heat-cell" style="background:${bg};color:${pct>=60?"#090d16":"var(--muted)"};" title="${d}: ${pct}%">${d.slice(8)}</div>`;
+      // Recurring task auto-clone on completion
+      if (val && t.doneNote && t.doneNote.startsWith("recur:")){
+        const rule = t.doneNote.replace("recur:","");
+        const step = rule==="weekly" ? 7 : 1;
+        const nextDate = addDaysISO(t.dateKey, step);
+        const clone = { ...t, taskId:"t_rec_"+Date.now(), dateKey:nextDate, completed:false };
+        postApi({ action:"saveTask", email:user.email, task:clone });
+        showToast(`↻ Scheduled next for ${nextDate}`);
       }
-      document.getElementById("heatGrid").innerHTML = html;
+    }
+    function toggleNonNeg(id){ const t=tasks.find(x=>x.taskId===id); if(!t)return; t.isNonNegotiable=!t.isNonNegotiable; renderTasks(); postApi({action:"saveTask",email:user.email,task:t}); }
+    function delTask(id){ tasks=tasks.filter(x=>x.taskId!==id); renderTasks(); postApi({action:"deleteTask",email:user.email,taskId:id}); }
+    function saveReward(){ const v=rewardInput.value.trim(); if(!v)return; user.dailyReward=v; rewardInput.value=""; renderTasks(); postApi({action:"updateReward",email:user.email,dailyReward:v}); showToast("Reward saved"); }
+
+    function exportCSV(){
+      const rows = [["Date","Title","Category","Priority","Minutes","Completed"], ...tasks.map(t=>[t.dateKey, `"${t.title}"`, t.category, t.priority, t.minutes, t.completed])];
+      const a = document.createElement("a");
+      a.href = "data:text/csv;charset=utf-8," + encodeURIComponent(rows.map(r=>r.join(",")).join("\n"));
+      a.download = `action-mode-${datePicker.value||todayISO()}.csv`; a.click();
     }
 
-    // Timer & Fullscreen Focus
-    function loadTimer(mins, title){
-      clearInterval(tId); tId=null; tTotal=mins*60; tSec=tTotal;
-      document.getElementById("timerName").textContent = title;
-      document.getElementById("focusTaskTitle").textContent = title;
-      drawTimer(); showToast(`Timer: ${mins}m`);
-    }
-    function drawTimer(){
-      const txt = `${String(Math.floor(tSec/60)).padStart(2,"0")}:${String(tSec%60).padStart(2,"0")}`;
-      document.getElementById("timerDisp").textContent = txt;
-      document.getElementById("focusClock").textContent = txt;
-    }
-    function toggleTimer(){
-      if (!tSec) return;
-      if (tId){ clearInterval(tId); tId=null; return; }
-      tId = setInterval(() => {
-        if (tSec>0){ tSec--; drawTimer(); }
-        else {
-          clearInterval(tId); tId=null; playChime(); burstConfetti();
-          showToast("Sprint complete!");
-          sendLocalPush("⚡ Sprint Complete!", document.getElementById("timerName").textContent);
-        }
-      }, 1000);
-    }
+    // Brain Dump & Goals
+    function renderDump(){ dumpList.innerHTML = dumpItems.length ? dumpItems.map((d,i)=>`<div class="task-card" style="display:flex;justify-content:space-between;align-items:center;"><span>${d.text}</span><div style="display:flex;gap:6px;"><button class="btn sm" onclick="promoteDump(${i})">→ Today</button><button class="btn del sm" onclick="dumpItems.splice(${i},1);localStorage.setItem('am_dump',JSON.stringify(dumpItems));renderDump()">✕</button></div></div>`).join("") : `<div class="muted">Inbox clear.</div>`; }
+    function addDump(e){ e.preventDefault(); dumpItems.unshift({text:dumpInput.value.trim()}); localStorage.setItem("am_dump",JSON.stringify(dumpItems)); dumpInput.value=""; renderDump(); }
+    function promoteDump(i){ const it=dumpItems.splice(i,1)[0]; localStorage.setItem("am_dump",JSON.stringify(dumpItems)); const t={taskId:"t_"+Date.now(),dateKey:datePicker.value||todayISO(),title:it.text,category:"Focus",priority:"P2",minutes:25,isNonNegotiable:false,completed:false}; tasks.push(t); postApi({action:"saveTask",email:user.email,task:t}); renderDump(); renderTasks(); openView("today"); }
+
+    function renderGoals(){ goalList.innerHTML = weeklyGoals.length ? weeklyGoals.map((g,i)=>`<div class="task-card"><div style="display:flex;justify-content:space-between;align-items:center;"><strong>${g.title} (${g.current}/${g.target})</strong><div style="display:flex;gap:5px;"><button class="btn sm" onclick="weeklyGoals[${i}].current++;localStorage.setItem('am_goals',JSON.stringify(weeklyGoals));renderGoals()">+1</button><button class="btn del sm" onclick="weeklyGoals.splice(${i},1);localStorage.setItem('am_goals',JSON.stringify(weeklyGoals));renderGoals()">✕</button></div></div></div>`).join("") : `<div class="muted">No goals yet.</div>`; }
+    function addGoal(e){ e.preventDefault(); weeklyGoals.push({title:goalTitle.value.trim(),target:Number(goalTarget.value||5),current:0}); localStorage.setItem("am_goals",JSON.stringify(weeklyGoals)); e.target.reset(); renderGoals(); }
+
+    // Timer & Alerts
+    function loadTimer(m,title){ clearInterval(tId); tId=null; tTotal=m*60; tSec=tTotal; timerName.textContent=title; drawTimer(); showToast(`Timer: ${m}m`); }
+    function drawTimer(){ timerDisp.textContent=`${String(Math.floor(tSec/60)).padStart(2,"0")}:${String(tSec%60).padStart(2,"0")}`; }
+    function toggleTimer(){ if(!tSec)return; if(tId){clearInterval(tId);tId=null;return;} tId=setInterval(()=>{ if(tSec>0){tSec--;drawTimer();} else {clearInterval(tId);tId=null;showToast("⚡ Sprint complete!");} },1000); }
     function resetTimer(){ clearInterval(tId); tId=null; tSec=tTotal; drawTimer(); }
-    function openFocusMode(){ document.getElementById("focusOverlay").classList.remove("hidden"); }
-    function closeFocusMode(){ document.getElementById("focusOverlay").classList.add("hidden"); }
+    async function enableNotifications(){ if("Notification" in window){ const p=await Notification.requestPermission(); if(p==="granted") showToast("Alerts enabled!"); } }
 
-    // Push Notifications & Reminders
-    async function enableNotifications(){
-      if (!("Notification" in window)) return showToast("Not supported on this browser");
-      const perm = await Notification.requestPermission();
-      if (perm==="granted"){
-        document.getElementById("notifBtn").textContent = "🔔 On";
-        sendLocalPush("Action Mode Alerts Active", "Reminders and sprint pings are live.");
-      }
-    }
-    async function sendLocalPush(title, body){
-      if (!("Notification" in window) || Notification.permission!=="granted") return;
-      const opts = { body, icon:"/icon-192.png", badge:"/icon-192.png", vibrate:[180,80,180] };
-      try { (await navigator.serviceWorker.ready).showNotification(title, opts); }
-      catch(e){ new Notification(title, opts); }
-    }
-    setInterval(() => {
-      if (!user || !tasks.length) return;
-      const now = new Date(), hhmm = `${String(now.getHours()).padStart(2,"0")}:${String(now.getMinutes()).padStart(2,"0")}`, td = todayISO();
-      tasks.forEach(t => {
-        if (t.completed || !t.remindAt || t.dateKey!==td) return;
-        const k = `${t.taskId}_${hhmm}`;
-        if (t.remindAt===hhmm && !firedReminders.has(k)){
-          firedReminders.add(k); playChime();
-          sendLocalPush(t.isNonNegotiable?"★ Non-Negotiable Reminder":"⚡ Task Reminder", `${t.title} (${t.minutes}m)`);
-          showToast(`⏰ ${t.title}`);
-        }
-      });
-    }, 30000);
+    if("serviceWorker" in navigator) window.addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));
+    let deferredPrompt=null;
+    window.addEventListener("beforeinstallprompt",e=>{ e.preventDefault(); deferredPrompt=e; installBtn.classList.remove("hidden"); });
+    async function triggerInstall(){ if(!deferredPrompt)return; deferredPrompt.prompt(); await deferredPrompt.userChoice; deferredPrompt=null; installBtn.classList.add("hidden"); }
 
-    // Shortcut N + PWA SW
-    document.addEventListener("keydown", e => {
-      if (e.key.toLowerCase()==="n" && !["INPUT","TEXTAREA","SELECT"].includes(document.activeElement.tagName) && user){
-        e.preventDefault(); openView("today"); document.getElementById("newTitle").focus();
-      }
-    });
-    if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(()=>{}));
-    let deferredPrompt = null;
-    window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferredPrompt=e; document.getElementById("installBtn")?.classList.remove("hidden"); });
-    async function triggerInstall(){ if (!deferredPrompt) return; deferredPrompt.prompt(); await deferredPrompt.userChoice; deferredPrompt=null; document.getElementById("installBtn")?.classList.add("hidden"); }
-
-    applyPrefs();
-    if ("Notification" in window && Notification.permission==="granted") document.getElementById("notifBtn").textContent = "🔔 On";
     const saved = localStorage.getItem("am_user");
     if (saved){ user = JSON.parse(saved); enterApp(); }
   </script>
