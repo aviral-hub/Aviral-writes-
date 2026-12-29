@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Action Mode OS — Execution Planner &amp; Custom Templates</title>
+  <style>
+    :root {
+      --bg:#090d16; --surface:#101726; --surface-2:#162033;
+      --border:#23314d; --text:#f3f4f6; --muted:#94a3b8;
+      --accent:#c5ff00; --cyan:#38bdf8; --danger:#f87171; --warn:#fbbf24;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:Inter,system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);line-height:1.55;padding-bottom:72px}
+    .wrap{max-width:1160px;margin:0 auto;padding:0 18px}
+    header{position:sticky;top:0;z-index:30;background:rgba(9,13,22,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+    .nav{display:flex;justify-content:space-between;align-items:center;padding:13px 0;gap:12px;flex-wrap:wrap}
+    .brand{font-weight:800;letter-spacing:-.02em;font-size:1.08rem}.brand span{color:var(--accent)}
+    .pill{font-size:.76rem;padding:4px 10px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--muted)}
+    .pill.ok{color:var(--accent);border-color:rgba(197,255,0,.45)}
+    input,select,textarea{width:100%;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:10px 12px;font-size:.92rem}
+    input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent)}
+    .btn{background:var(--accent);color:#090d16;font-weight:700;border:none;border-radius:8px;padding:10px 16px;cursor:pointer;font-size:.88rem}
+    .btn.sec{background:var(--surface-2);color:var(--text);border:1px solid var(--border)}
+    .btn.sm{padding:6px 10px;font-size:.78rem}
+    .btn.del{background:transparent;color:var(--danger);border:1px solid rgba(248,113,113,.35)}
+    .card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:20px}
+    .meta{color:var(--cyan);font-size:.74rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px}
+    .muted{color:var(--muted);font-size:.88rem}
+    .hidden{display:none!important}
+    .tabs{display:flex;gap:8px;border-bottom:1px solid var(--border);padding-bottom:10px;margin:18px 0;overflow-x:auto}
+    .tab{background:transparent;color:var(--muted);border:1px solid transparent;padding:8px 14px;border-radius:8px;cursor:pointer;font-weight:600;white-space:nowrap}
+    .tab.active{background:var(--surface-2);color:var(--accent);border-color:var(--border)}
+    .kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:16px}
+    .kpi{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px}
+    .kpi b{font-size:1.5rem;color:var(--accent);display:block;margin-top:2px}
+    .layout{display:grid;grid-template-columns:1.7fr 1fr;gap:16px}
+    .task-card{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+    .task-card.nonneg{border-color:rgba(197,255,0,.6);background:linear-gradient(90deg,rgba(197,255,0,.07),var(--surface-2))}
+    .task-card.done{opacity:.62}
+    .task-card.done .t-name{text-decoration:line-through;color:var(--muted)}
+    .tag{font-size:.72rem;padding:2px 8px;border-radius:999px;background:var(--bg);border:1px solid var(--border);color:var(--cyan);margin-right:6px}
+    .reward-box{border-radius:12px;padding:16px;border:1px dashed var(--border);background:var(--surface-2);text-align:center}
+    .reward-box.unlocked{border-style:solid;border-color:var(--accent);background:rgba(197,255,0,.08)}
+    .heat-grid{display:grid;grid-template-columns:repeat(10,1fr);gap:8px;margin-top:12px}
+    .heat-cell{aspect-ratio:1;border-radius:6px;background:var(--surface-2);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:.72rem;color:var(--muted)}
+    .tpl-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px}
+    @media(max-width:860px){.layout{grid-template-columns:1fr}.heat-grid{grid-template-columns:repeat(6,1fr)}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <div class="brand">ACTION <span>MODE</span> OS</div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+        <span id="syncPill" class="pill">Ready</span>
+        <span id="userLabel" class="muted">Guest</span>
+        <button id="logoutBtn" class="btn sec sm hidden" onclick="logout()">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap" style="padding-top:24px;">
+    <!-- AUTH -->
+    <section id="authView" class="card" style="max-width:520px;margin:20px auto;">
+      <div class="meta">Execution Engine · Sheet Synced</div>
+      <h1 style="font-size:1.7rem;margin-bottom:12px;">Enter Action Mode</h1>
+      <div class="tabs" style="margin-top:0;">
+        <button class="tab active" id="tLogin" onclick="switchAuth('login')">Sign In</button>
+        <button class="tab" id="tReg" onclick="switchAuth('register')">Register</button>
+      </div>
+
+      <form id="loginForm" onsubmit="doLogin(event)" style="display:grid;gap:12px;">
+        <div><label class="muted">Email</label><input id="liEmail" type="email" required /></div>
+        <div><label class="muted">Password</label><input id="liPass" type="password" required /></div>
+        <button class="btn" type="submit">Sign In</button>
+        <div id="liMsg" class="muted"></div>
+      </form>
+
+      <form id="regForm" class="hidden" onsubmit="doRegister(event)" style="display:grid;gap:12px;">
+        <div><label class="muted">Full Name</label><input id="rgName" required placeholder="Your name" /></div>
+        <div><label class="muted">Email (for Daily/Weekly/Monthly Reports)</label><input id="rgEmail" type="email" required /></div>
+        <div><label class="muted">Password</label><input id="rgPass" type="password" minlength="4" required /></div>
+        <div><label class="muted">Your Default Earned Reward</label><input id="rgReward" required placeholder="e.g. Evening coffee, walk, or 45m gaming" /></div>
+        <button class="btn" type="submit">Create Account &amp; Send Welcome Mail</button>
+        <div id="rgMsg" class="muted"></div>
+      </form>
+    </section>
+
+    <!-- WORKSPACE -->
+    <section id="appView" class="hidden">
+      <div class="kpi-grid">
+        <div class="kpi"><span class="muted">Execution Score</span><b id="kpiPct">0%</b></div>
+        <div class="kpi"><span class="muted">Tasks Shipped</span><b id="kpiDone">0 / 0</b></div>
+        <div class="kpi"><span class="muted">Active Streak</span><b id="kpiStreak">1d 🔥</b></div>
+        <div class="kpi"><span class="muted">Identity Rank</span><b id="kpiRank" style="font-size:1.1rem;padding-top:4px;">Starter</b></div>
+      </div>
+
+      <div class="tabs">
+        <button class="tab active" onclick="openView('today', this)">Today's Action</button>
+        <button class="tab" onclick="openView('templates', this)">Template Studio</button>
+        <button class="tab" onclick="openView('heatmap', this)">30-Day Heatmap</button>
+        <button class="tab" onclick="openView('guide', this)">Action Mode Guide</button>
+      </div>
+
+      <!-- VIEW 1: TODAY'S ACTION -->
+      <div id="v_today" class="layout">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:14px;">
+            <div>
+              <div class="meta" id="todayLabel">Today</div>
+              <h3>Execution Queue</h3>
+            </div>
+            <input id="datePicker" type="date" style="width:auto;" onchange="loadWorkspace()" />
+          </div>
+
+          <!-- QUICK ADD -->
+          <form onsubmit="addTask(event)" style="display:grid;grid-template-columns:1.8fr 1fr 90px auto;gap:8px;margin-bottom:16px;">
+            <input id="newTitle" required placeholder="Add a concrete action (verb + deliverable)..." />
+            <select id="newCat">
+              <option>Deep Work</option><option>Study / MBA</option><option>Health</option><option>Content</option><option>Admin</option>
+            </select>
+            <input id="newMins" type="number" min="5" max="180" value="25" title="Minutes" />
+            <button class="btn" type="submit">+ Add</button>
+          </form>
+
+          <div id="taskList"></div>
+        </div>
+
+        <!-- SIDEBAR: EARNED REWARD + FOCUS TIMER -->
+        <div style="display:grid;gap:16px;align-content:start;">
+          <div id="rewardBox" class="reward-box">
+            <div class="meta" id="rewardState">🔒 Reward Locked</div>
+            <h3 id="rewardText" style="margin-bottom:6px;">Earned Reward</h3>
+            <p class="muted" style="margin-bottom:12px;">Complete your ★ Non-Negotiable or hit 75% to unlock guilt-free dopamine.</p>
+            <div style="display:flex;gap:6px;">
+              <input id="rewardInput" placeholder="Change today's reward..." />
+              <button class="btn sec sm" onclick="saveReward()">Set</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="meta">Attack Mode Timer</div>
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <div id="timerDisp" style="font-size:2.1rem;font-weight:800;font-family:ui-monospace,monospace;color:var(--accent);">25:00</div>
+              <div id="timerName" class="muted" style="text-align:right;max-width:150px;">Ready to lock in</div>
+            </div>
+            <div style="display:flex;gap:8px;margin-top:12px;">
+              <button class="btn sm" onclick="toggleTimer()">Start / Pause</button>
+              <button class="btn sec sm" onclick="resetTimer()">Reset</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- VIEW 2: TEMPLATE STUDIO -->
+      <div id="v_templates" class="hidden">
+        <div class="card" style="margin-bottom:16px;">
+          <div class="meta">Pre-Built &amp; Customizable</div>
+          <h3>1-Click Execution Templates</h3>
+          <p class="muted">Apply any template straight into today's queue, or save your own custom template to your Google Sheet.</p>
+        </div>
+        <div class="tpl-grid" id="templateGrid"></div>
+
+        <div class="card" style="margin-top:16px;">
+          <div class="meta">Create Custom Template</div>
+          <h3>Save Your Own Notion-Style Blueprint</h3>
+          <form onsubmit="saveCustomTemplate(event)" style="display:grid;gap:10px;margin-top:10px;">
+            <input id="ctName" required placeholder="Template Name (e.g. Exam Night Nuclear Mode)" />
+            <textarea id="ctTasks" rows="3" required placeholder="One task per line (e.g. Solve 2 past papers | 60)"></textarea>
+            <button class="btn" type="submit" style="width:max-content;">Save Custom Template to Sheet</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- VIEW 3: 30-DAY HEATMAP -->
+      <div id="v_heatmap" class="hidden">
+        <div class="card">
+          <div class="meta">Visual Consistency Proof</div>
+          <h3>Last 30 Days Execution Grid</h3>
+          <p class="muted">Brighter neon = higher daily completion %. Never miss twice.</p>
+          <div class="heat-grid" id="heatGrid"></div>
+        </div>
+      </div>
+
+      <!-- VIEW 4: GUIDE -->
+      <div id="v_guide" class="hidden">
+        <div class="card" style="display:grid;gap:14px;">
+          <div class="meta">Operating Manual</div>
+          <h3>How to Run Action Mode Every Day</h3>
+          <div><strong>1. Pin 1 Non-Negotiable (★):</strong> Tap the star on the single task that makes today a win even if everything else catches fire.</div>
+          <div><strong>2. Work in Timed Sprints:</strong> Hit ⏱ on any task to load its countdown. Phone face-down until the timer hits 00:00.</div>
+          <div><strong>3. Earn Your Dopamine:</strong> Never take the reward before the work. Watching the lock turn neon green rewires your brain to crave execution.</div>
+          <div><strong>4. Use Email Audits:</strong> Your daily morning briefing keeps you focused; Sunday and 1st-of-month emails expose where your week actually went.</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const API_URL = "https://script.google.com/macros/s/AKfycbxrkghC0QcJGJ3h6IbOUBtM_mWHsJ2IDzyPmwcFCqVGLykX4MDn8b8yUifNcrgZ3j8/exec";
+
+    const PREBUILT_TEMPLATES = [
+      {
+        name: "Attack Mode · 90-Min Deep Sprint",
+        desc: "Zero-distraction morning execution before checking messages.",
+        tasks: [
+          { title: "Phone in another room + define 1 core deliverable", category: "Deep Work", minutes: 10, isNonNegotiable: false },
+          { title: "90-minute uninterrupted deep work block", category: "Deep Work", minutes: 90, isNonNegotiable: true },
+          { title: "Ship/commit output + log 2-line review", category: "Deep Work", minutes: 15, isNonNegotiable: false }
+        ]
+      },
+      {
+        name: "Student / Exam Blitz",
+        desc: "Active recall and past-paper execution without passive highlighting.",
+        tasks: [
+          { title: "Solve 1 timed past-year question set", category: "Study / MBA", minutes: 45, isNonNegotiable: true },
+          { title: "Write 1-page active-recall summary from memory", category: "Study / MBA", minutes: 25, isNonNegotiable: false },
+          { title: "Review weak formulas/sections before bed", category: "Study / MBA", minutes: 15, isNonNegotiable: false }
+        ]
+      },
+      {
+        name: "Founder / Builder Day",
+        desc: "Balance product shipping, outreach, and physical energy.",
+        tasks: [
+          { title: "Ship 1 visible product or code improvement", category: "Deep Work", minutes: 60, isNonNegotiable: true },
+          { title: "Send 3 high-signal outreach or follow-up messages", category: "Admin", minutes: 20, isNonNegotiable: false },
+          { title: "Evening gym / 45-min movement", category: "Health", minutes: 45, isNonNegotiable: false }
+        ]
+      },
+      {
+        name: "Creator · Batch & Publish",
+        desc: "Turn raw ideas into published posts or short-form videos.",
+        tasks: [
+          { title: "Draft 3 hooks + 1 tight 60-second script", category: "Content", minutes: 25, isNonNegotiable: false },
+          { title: "Record & export 1 video/carousel without over-editing", category: "Content", minutes: 40, isNonNegotiable: true },
+          { title: "Reply to comments & log next day's topic", category: "Content", minutes: 15, isNonNegotiable: false }
+        ]
+      }
+    ];
+
+    let user = null, tasks = [], customTemplates = [], stats = {};
+    let tSec = 1500, tTotal = 1500, tId = null;
+
+    function todayISO() { return new Date().toISOString().slice(0, 10); }
+    function setSync(txt, ok=false) {
+      const el = document.getElementById("syncPill");
+      el.textContent = txt; el.className = "pill" + (ok ? " ok" : "");
+    }
+    function switchAuth(m) {
+      document.getElementById("loginForm").classList.toggle("hidden", m !== "login");
+      document.getElementById("regForm").classList.toggle("hidden", m !== "register");
+      document.getElementById("tLogin").classList.toggle("active", m === "login");
+      document.getElementById("tReg").classList.toggle("active", m === "register");
+    }
+    function openView(name, btn) {
+      ["today","templates","heatmap","guide"].forEach(v => document.getElementById("v_" + v).classList.toggle("hidden", v !== name));
+      document.querySelectorAll("#appView .tab").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+    }
+
+    async function postApi(payload) {
+      const res = await fetch(API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      });
+      return res.json();
+    }
+
+    async function doRegister(e) {
+      e.preventDefault();
+      const msg = document.getElementById("rgMsg");
+      if (!API_URL.startsWith("http")) { msg.textContent = "Paste your deployed Apps Script URL in API_URL first."; return; }
+      msg.textContent = "Creating account & sending welcome email...";
+      const out = await postApi({
+        action: "register",
+        name: document.getElementById("rgName").value.trim(),
+        email: document.getElementById("rgEmail").value.trim(),
+        password: document.getElementById("rgPass").value,
+        dailyReward: document.getElementById("rgReward").value.trim()
+      });
+      if (out.status === "ok") {
+        user = out.user; localStorage.setItem("am_user", JSON.stringify(user)); enterApp();
+      } else msg.textContent = out.message || "Registration failed.";
+    }
+
+    async function doLogin(e) {
+      e.preventDefault();
+      const msg = document.getElementById("liMsg");
+      if (!API_URL.startsWith("http")) { msg.textContent = "Paste your deployed Apps Script URL in API_URL first."; return; }
+      msg.textContent = "Signing in...";
+      const out = await postApi({
+        action: "login",
+        email: document.getElementById("liEmail").value.trim(),
+        password: document.getElementById("liPass").value
+      });
+      if (out.status === "ok") {
+        user = out.user; localStorage.setItem("am_user", JSON.stringify(user)); enterApp();
+      } else msg.textContent = out.message || "Login failed.";
+    }
+
+    function logout() {
+      localStorage.removeItem("am_user"); user = null;
+      document.getElementById("appView").classList.add("hidden");
+      document.getElementById("authView").classList.remove("hidden");
+      document.getElementById("logoutBtn").classList.add("hidden");
+      document.getElementById("userLabel").textContent = "Guest";
+    }
+
+    async function enterApp() {
+      document.getElementById("authView").classList.add("hidden");
+      document.getElementById("appView").classList.remove("hidden");
+      document.getElementById("logoutBtn").classList.remove("hidden");
+      document.getElementById("userLabel").textContent = user.name;
+      document.getElementById("datePicker").value = todayISO();
+      await loadWorkspace();
+    }
+
+    async function loadWorkspace() {
+      const dk = document.getElementById("datePicker").value || todayISO();
+      document.getElementById("todayLabel").textContent = `Execution Date · ${dk}`;
+      if (API_URL.startsWith("http")) {
+        setSync("Syncing...");
+        try {
+          const res = await fetch(`${API_URL}?action=loadWorkspace&email=${encodeURIComponent(user.email)}&dateKey=${dk}`).then(r => r.json());
+          if (res.status === "ok") {
+            user = res.user; tasks = res.tasks || []; customTemplates = res.customTemplates || []; stats = res.stats || {};
+            setSync("Sheet Synced", true);
+          }
+        } catch (e) { setSync("Local Mode"); }
+      }
+      renderAll();
+    }
+
+    function renderAll() {
+      renderTasks();
+      renderTemplates();
+      renderHeatmap();
+    }
+
+    function renderTasks() {
+      const sorted = [...tasks].sort((a, b) => Number(b.isNonNegotiable) - Number(a.isNonNegotiable) || Number(a.completed) - Number(b.completed));
+      const list = document.getElementById("taskList");
+      list.innerHTML = sorted.length ? sorted.map(t => `
+        <div class="task-card ${t.isNonNegotiable ? "nonneg" : ""} ${t.completed ? "done" : ""}">
+          <input type="checkbox" style="width:20px;height:20px;accent-color:var(--accent);" ${t.completed ? "checked" : ""} onchange="toggleDone('${t.taskId}', this.checked)" />
+          <div>
+            <div class="t-name" style="font-weight:600;">${t.isNonNegotiable ? "★ " : ""}${t.title}</div>
+            <div style="margin-top:4px;"><span class="tag">${t.category}</span><span class="muted">${t.minutes} min</span></div>
+          </div>
+          <div style="display:flex;gap:6px;">
+            <button class="btn sec sm" title="Pin Non-Negotiable" onclick="toggleNonNeg('${t.taskId}')">★</button>
+            <button class="btn sec sm" title="Start Timer" onclick="loadTimer(${t.minutes}, '${t.title.replace(/'/g,"")}')">⏱</button>
+            <button class="btn del sm" title="Delete" onclick="delTask('${t.taskId}')">✕</button>
+          </div>
+        </div>
+      `).join("") : `<div class="muted" style="padding:14px 0;">No tasks yet. Add one above or apply a 1-click blueprint from Template Studio.</div>`;
+
+      const total = tasks.length, done = tasks.filter(t => t.completed).length;
+      const pct = total ? Math.round((done / total) * 100) : 0;
+      const nonNegDone = tasks.some(t => t.isNonNegotiable && t.completed);
+      const unlocked = nonNegDone || (total > 0 && pct >= 75);
+
+      document.getElementById("kpiPct").textContent = `${pct}%`;
+      document.getElementById("kpiDone").textContent = `${done} / ${total}`;
+      document.getElementById("kpiStreak").textContent = `${user.streak || 1}d 🔥`;
+      document.getElementById("kpiRank").textContent = pct >= 85 ? "Nuclear Mode" : pct >= 50 ? "Attack Mode" : "Warming Up";
+
+      const rBox = document.getElementById("rewardBox");
+      rBox.className = "reward-box" + (unlocked ? " unlocked" : "");
+      document.getElementById("rewardState").textContent = unlocked ? "🔓 REWARD UNLOCKED" : "🔒 Reward Locked";
+      document.getElementById("rewardText").textContent = user.dailyReward || "Guilt-free break";
+    }
+
+    function addTask(e) {
+      e.preventDefault();
+      const t = {
+        taskId: "t_" + Date.now(),
+        dateKey: document.getElementById("datePicker").value || todayISO(),
+        title: document.getElementById("newTitle").value.trim(),
+        category: document.getElementById("newCat").value,
+        priority: "High",
+        minutes: Number(document.getElementById("newMins").value || 25),
+        isNonNegotiable: tasks.length === 0,
+        completed: false
+      };
+      tasks.push(t);
+      document.getElementById("newTitle").value = "";
+      renderTasks();
+      postApi({ action: "saveTask", email: user.email, task: t }).then(() => setSync("Saved", true));
+    }
+
+    function toggleDone(id, val) {
+      const t = tasks.find(x => x.taskId === id); if (!t) return;
+      t.completed = val; renderTasks();
+      postApi({ action: "saveTask", email: user.email, task: t }).then(() => setSync("Saved", true));
+    }
+
+    function toggleNonNeg(id) {
+      const t = tasks.find(x => x.taskId === id); if (!t) return;
+      t.isNonNegotiable = !t.isNonNegotiable; renderTasks();
+      postApi({ action: "saveTask", email: user.email, task: t });
+    }
+
+    function delTask(id) {
+      tasks = tasks.filter(x => x.taskId !== id); renderTasks();
+      postApi({ action: "deleteTask", email: user.email, taskId: id });
+    }
+
+    function saveReward() {
+      const val = document.getElementById("rewardInput").value.trim();
+      if (!val) return;
+      user.dailyReward = val;
+      document.getElementById("rewardInput").value = "";
+      renderTasks();
+      postApi({ action: "updateReward", email: user.email, dailyReward: val });
+    }
+
+    function renderTemplates() {
+      const all = [...PREBUILT_TEMPLATES, ...customTemplates];
+      document.getElementById("templateGrid").innerHTML = all.map((tpl, idx) => `
+        <div class="card">
+          <div class="meta">${idx < PREBUILT_TEMPLATES.length ? "Pre-Built" : "Custom"}</div>
+          <h3>${tpl.name}</h3>
+          <p class="muted" style="margin:6px 0 12px;">${tpl.desc || tpl.description || ""}</p>
+          <ul class="muted" style="padding-left:18px;margin-bottom:14px;font-size:.84rem;">
+            ${(tpl.tasks || []).map(x => `<li>${x.title} (${x.minutes || 25}m)</li>`).join("")}
+          </ul>
+          <button class="btn sm" onclick="applyTemplate(${idx})">Apply to Today</button>
+        </div>
+      `).join("");
+    }
+
+    function applyTemplate(idx) {
+      const all = [...PREBUILT_TEMPLATES, ...customTemplates];
+      const tpl = all[idx]; if (!tpl) return;
+      const dk = document.getElementById("datePicker").value || todayISO();
+      (tpl.tasks || []).forEach((x, i) => {
+        const t = {
+          taskId: "t_" + Date.now() + "_" + i, dateKey: dk,
+          title: x.title, category: x.category || "Deep Work", priority: "High",
+          minutes: Number(x.minutes || 25), isNonNegotiable: Boolean(x.isNonNegotiable), completed: false
+        };
+        tasks.push(t);
+        postApi({ action: "saveTask", email: user.email, task: t });
+      });
+      renderTasks();
+      openView("today", document.querySelector("#appView .tab"));
+      setSync("Template Applied", true);
+    }
+
+    function saveCustomTemplate(e) {
+      e.preventDefault();
+      const name = document.getElementById("ctName").value.trim();
+      const lines = document.getElementById("ctTasks").value.split("\n").map(s => s.trim()).filter(Boolean);
+      const parsed = lines.map((line, i) => {
+        const [title, mins] = line.split("|").map(s => s.trim());
+        return { title, minutes: Number(mins || 25), category: "Deep Work", isNonNegotiable: i === 0 };
+      });
+      const tpl = { templateId: "tpl_" + Date.now(), name, description: "Custom user template", tasks: parsed };
+      customTemplates.push(tpl);
+      e.target.reset();
+      renderTemplates();
+      postApi({ action: "saveTemplate", email: user.email, template: tpl }).then(() => setSync("Template Saved", true));
+    }
+
+    function renderHeatmap() {
+      const grid = document.getElementById("heatGrid");
+      const cells = [];
+      for (let i = 29; i >= 0; i--) {
+        const d = new Date(Date.now() - i * 86400000).toISOString().slice(0, 10);
+        const pct = stats[d] || 0;
+        const alpha = pct === 0 ? 0.04 : Math.max(0.2, pct / 100);
+        const bg = pct > 0 ? `rgba(197,255,0,${alpha})` : "var(--surface-2)";
+        const color = pct >= 60 ? "#090d16" : "var(--muted)";
+        cells.push(`<div class="heat-cell" style="background:${bg};color:${color};" title="${d}: ${pct}%">${d.slice(8)}</div>`);
+      }
+      grid.innerHTML = cells.join("");
+    }
+
+    function loadTimer(mins, title) {
+      clearInterval(tId); tId = null; tTotal = mins * 60; tSec = tTotal;
+      document.getElementById("timerName").textContent = title;
+      drawTimer();
+    }
+    function drawTimer() {
+      document.getElementById("timerDisp").textContent =
+        `${String(Math.floor(tSec / 60)).padStart(2, "0")}:${String(tSec % 60).padStart(2, "0")}`;
+    }
+    function toggleTimer() {
+      if (!tSec) return;
+      if (tId) { clearInterval(tId); tId = null; return; }
+      tId = setInterval(() => {
+        if (tSec > 0) { tSec--; drawTimer(); }
+        else { clearInterval(tId); tId = null; document.getElementById("timerName").textContent = "Sprint complete!"; }
+      }, 1000);
+    }
+    function resetTimer() { clearInterval(tId); tId = null; tSec = tTotal; drawTimer(); }
+
+    const saved = localStorage.getItem("am_user");
+    if (saved) { user = JSON.parse(saved); enterApp(); }
+  </script>
+</body>
+</html>
