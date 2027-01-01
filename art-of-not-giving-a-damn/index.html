@@ -109,13 +109,11 @@
         <span id="nav-progress-text">0% Done</span>
       </div>
 
-      <!-- Passwordless Account Button -->
       <button id="open-auth-btn" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-semibold text-cyanaccent transition">
         <i data-lucide="user-check" class="w-4 h-4"></i>
         <span id="auth-btn-label" class="hidden sm:inline">Sign In</span>
       </button>
 
-      <!-- Font Size Controls -->
       <div class="hidden sm:flex items-center bg-slate-900/90 border border-slate-800 rounded-xl overflow-hidden focus-hide">
         <button id="font-dec-btn" title="Decrease font size" class="px-2.5 py-1.5 text-xs font-semibold text-slate-300 hover:text-white hover:bg-slate-800 transition">A-</button>
         <button id="font-inc-btn" title="Increase font size" class="px-2.5 py-1.5 text-xs font-semibold text-slate-300 hover:text-white hover:bg-slate-800 border-l border-slate-800 transition">A+</button>
@@ -163,7 +161,7 @@
           <div class="cover-glow rounded-3xl border border-slate-800 p-7 sm:p-8 shadow-2xl relative overflow-hidden aspect-[4/5] flex flex-col justify-between">
             <div class="flex items-center justify-between text-[11px] font-bold uppercase tracking-widest text-slate-400">
               <span>Psychology · Philosophy</span>
-              <span class="px-2 py-0.5 rounded-full bg-limeaccent/15 text-limeaccent border border-limeaccent/30">Sheet Sync</span>
+              <span class="px-2 py-0.5 rounded-full bg-limeaccent/15 text-limeaccent border border-limeaccent/30">Live Sheet</span>
             </div>
             <div>
               <div class="w-12 h-1.5 bg-limeaccent rounded-full mb-5"></div>
@@ -190,13 +188,13 @@
         <div class="md:col-span-7 space-y-6">
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyanaccent/10 border border-cyanaccent/30 text-cyanaccent text-xs font-semibold">
             <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
-            Email + Phone Login · Sheet Progress & Daily Nudges
+            Email + Phone Register/Login · Sheet Content &amp; Daily Nudges
           </div>
           <h2 class="text-3xl sm:text-4xl font-black tracking-tight text-white leading-tight">
             Distinguish feedback worth considering from negativity worth releasing.
           </h2>
           <p class="text-slate-300 leading-relaxed text-base">
-            Sign in with just your email and phone number—no password—to save your progress to Google Sheets and receive a daily email nudging your next chapter.
+            Register or sign in with just your email and phone number—no password—to sync your progress with Google Sheets, pull live chapter updates, and receive daily next-chapter emails.
           </p>
 
           <div class="p-4 rounded-2xl bg-slatecard border border-slate-800">
@@ -227,12 +225,18 @@
       </div>
 
       <div class="space-y-8">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-slate-800 pb-4">
+        <div class="flex flex-wrap items-end justify-between gap-3 border-b border-slate-800 pb-4">
           <div>
             <h3 class="text-xl font-bold text-white">Complete Book Index</h3>
             <p class="text-sm text-slate-400">Select any chapter or appendix to read, highlight, and generate quote cards.</p>
           </div>
-          <span class="text-xs font-semibold text-limeaccent">Select text while reading to highlight</span>
+          <div class="flex items-center gap-3">
+            <button id="sync-content-btn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slatecard hover:bg-slateelevated border border-slate-700 text-xs font-semibold text-cyanaccent transition">
+              <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+              Sync Content
+            </button>
+            <span class="text-xs font-semibold text-limeaccent">Select text while reading to highlight</span>
+          </div>
         </div>
         <div id="home-chapter-grid" class="space-y-8"></div>
       </div>
@@ -305,37 +309,31 @@
     </button>
   </div>
 
-  <!-- Passwordless Login / Sheet Sync Modal -->
+  <!-- Passwordless Register / Login Modal -->
   <div id="auth-modal" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
     <div class="w-full max-w-md rounded-2xl bg-slatecard border border-slate-700 p-6 shadow-2xl space-y-4">
       <div class="flex items-center justify-between">
         <div>
           <div class="text-[11px] font-bold uppercase tracking-wider text-limeaccent">No Password Needed</div>
-          <h3 class="text-lg font-extrabold text-white">Reader Progress & Daily Emails</h3>
+          <h3 class="text-lg font-extrabold text-white">Reader Progress &amp; Daily Emails</h3>
         </div>
         <button id="close-auth-modal-btn" class="text-slate-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
-      <p class="text-xs text-slate-400 leading-relaxed">
-        Enter your email and phone number to load or create your reader profile in Google Sheets, sync your highlights/progress, and receive daily next-chapter nudges.
-      </p>
+      <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-obsidian border border-slate-800">
+        <button type="button" id="tab-login" class="py-1.5 rounded-lg text-xs font-bold bg-slateelevated text-white">Login</button>
+        <button type="button" id="tab-register" class="py-1.5 rounded-lg text-xs font-bold text-slate-400 hover:text-white">Register</button>
+      </div>
       <form id="auth-form" class="space-y-3">
-        <div>
-          <label class="block text-xs font-semibold text-slate-300 mb-1">Email Address</label>
-          <input id="auth-email" type="email" required placeholder="you@example.com" class="w-full rounded-xl bg-obsidian border border-slate-800 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-limeaccent" />
-        </div>
-        <div>
-          <label class="block text-xs font-semibold text-slate-300 mb-1">Phone Number</label>
-          <input id="auth-phone" type="tel" required placeholder="+91 98765 43210" class="w-full rounded-xl bg-obsidian border border-slate-800 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-limeaccent" />
-        </div>
-        <label class="flex items-center gap-2 text-xs text-slate-300 pt-1 cursor-pointer">
+        <input id="auth-name" type="text" placeholder="Your name (optional)" class="hidden w-full rounded-xl bg-obsidian border border-slate-800 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-limeaccent" />
+        <input id="auth-email" type="email" required placeholder="you@example.com" class="w-full rounded-xl bg-obsidian border border-slate-800 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-limeaccent" />
+        <input id="auth-phone" type="tel" required placeholder="+91 98765 43210" class="w-full rounded-xl bg-obsidian border border-slate-800 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-limeaccent" />
+        <label class="flex items-center gap-2 text-xs text-slate-300 cursor-pointer">
           <input id="auth-daily-email" type="checkbox" checked class="rounded accent-lime-400" />
           Send me daily emails pushing my next chapter
         </label>
         <div class="flex items-center justify-between gap-2 pt-2">
-          <button type="button" id="auth-signout-btn" class="hidden px-3 py-2.5 rounded-xl text-xs font-semibold text-rose-400 hover:bg-rose-500/10 transition">Sign Out</button>
-          <button type="submit" id="auth-submit-btn" class="ml-auto px-5 py-2.5 rounded-xl bg-limeaccent hover:brightness-110 text-obsidian font-bold text-xs transition">
-            Continue & Sync Sheet
-          </button>
+          <button type="button" id="auth-signout-btn" class="hidden px-3 py-2.5 rounded-xl text-xs font-semibold text-rose-400 hover:bg-rose-500/10">Sign Out</button>
+          <button type="submit" id="auth-submit-btn" class="ml-auto px-5 py-2.5 rounded-xl bg-limeaccent text-obsidian font-bold text-xs">Login &amp; Sync</button>
         </div>
       </form>
     </div>
@@ -347,7 +345,7 @@
     <div class="p-4 border-b border-slate-800 flex items-center justify-between">
       <div class="flex items-center gap-2">
         <i data-lucide="highlighter" class="w-5 h-5 text-limeaccent"></i>
-        <h2 class="text-base font-bold text-white">Highlights & Notes</h2>
+        <h2 class="text-base font-bold text-white">Highlights &amp; Notes</h2>
       </div>
       <button id="close-highlights-btn" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition"><i data-lucide="x" class="w-5 h-5"></i></button>
     </div>
@@ -375,7 +373,7 @@
   <div id="note-modal" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
     <div class="w-full max-w-md rounded-2xl bg-slatecard border border-slate-700 p-5 shadow-2xl space-y-4">
       <div class="flex items-center justify-between">
-        <h3 class="text-base font-bold text-white">Highlight & Note</h3>
+        <h3 class="text-base font-bold text-white">Highlight &amp; Note</h3>
         <button id="close-note-modal-btn" class="text-slate-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
       <blockquote id="note-modal-quote" class="text-xs italic text-slate-300 border-l-2 border-limeaccent pl-3 py-1 bg-obsidian/50 rounded-r-lg max-h-28 overflow-y-auto"></blockquote>
@@ -401,7 +399,7 @@
     </div>
   </div>
 
-  <!-- Share Quote Card Modal (includes Book Link) -->
+  <!-- Share Quote Card Modal -->
   <div id="share-modal" class="fixed inset-0 bg-black/80 backdrop-blur-md z-50 hidden items-center justify-center p-4 overflow-y-auto">
     <div class="w-full max-w-4xl rounded-3xl bg-slatecard border border-slate-700 p-5 sm:p-6 shadow-2xl grid grid-cols-1 md:grid-cols-12 gap-6 my-auto">
       <div class="md:col-span-6 flex flex-col items-center justify-center bg-obsidian rounded-2xl border border-slate-800 p-4">
@@ -410,7 +408,7 @@
       <div class="md:col-span-6 flex flex-col justify-between space-y-5">
         <div class="space-y-4">
           <div class="flex items-center justify-between">
-            <h3 class="text-lg font-black text-white">Share Quote & Link</h3>
+            <h3 class="text-lg font-black text-white">Share Quote &amp; Link</h3>
             <button id="close-share-modal-btn" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition"><i data-lucide="x" class="w-5 h-5"></i></button>
           </div>
           <div>
@@ -464,9 +462,10 @@
   <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] hidden px-4 py-2.5 rounded-xl bg-slate-900 border border-limeaccent/50 text-white text-xs font-semibold shadow-2xl toast-in"></div>
 
   <script>
-    // Replace with your deployed Google Apps Script Web App URL
-    const SHEET_API_URL = 'https://script.google.com/macros/s/AKfycbxysZLrPJqlKNo3SdlOjDChC4f7BzL0NsfPnpCT2ZL35nA7kMtHKvzYk_kAck1yJN4H/exec';
+    const SHEET_API_URL = 'https://script.google.com/macros/s/REPLACE_WITH_YOUR_WEB_APP_ID/exec';
     const CANONICAL_BOOK_URL = 'https://aviralwrites.vercel.app/art-of-not-giving-a-damn/index.html';
+    const STORAGE_KEY = 'art_not_giving_damn_reader_v1';
+    const CHAPTER_CACHE_KEY = 'art_not_giving_damn_chapters_sheet_v1';
 
     const BOOK_PARTS = [
       { id: 'part1', label: 'PART I — Understanding the Human Being' },
@@ -478,48 +477,46 @@
     ];
 
     const CHAPTERS = [
-      { id: 'ch1', part: 'part1', code: 'Ch. 1', title: 'The Story You Call Yourself', subtitle: 'Who are you, really—before anyone else hands you a script?', featuredQuote: 'Self-respect does not begin when you refuse every mirror. It begins the day you stop handing the pen to people who aren’t paying the cost of your life.', body: `<h3>1. Opening Scene</h3><h2>Two Rooms, Two Mirrors</h2><p>Imagine two twenty-three-year-olds sitting across from someone who holds power over their next year.</p><p>In Nagpur, Aarav is sitting in the living room of his family home after finishing his engineering degree. He has an offer from a small, fast-growing analytics startup in Pune—interesting work, real ownership, modest pay. Before he even finishes explaining the role, an uncle who has worked at a state bank for thirty years leans back and asks a single question: <em>"Beta, why leave a stable path for a company nobody in the family has heard of? What will people say when they ask where you work?"</em></p><blockquote>Self-respect does not begin when you refuse every mirror. It begins the day you stop handing the pen to people who aren’t paying the cost of your life.</blockquote>` },
-      { id: 'ch2', part: 'part1', code: 'Ch. 2', title: 'The Three Processes of Self-Understanding', subtitle: 'Identity formation, social positioning, and self-evaluation.', featuredQuote: 'A student may feel brilliant in one room and inadequate in another. Their intelligence never changed—only the yardstick did.', body: `<p>We construct our understanding of ourselves through identity formation, social positioning, and self-evaluation.</p>` },
-      { id: 'ch3', part: 'part1', code: 'Ch. 3', title: 'The Biology Behind Your Need for Acceptance', subtitle: 'Why we care about people even when we claim not to.', featuredQuote: 'You need relationships. You do not need everybody to like you.', body: `<p>Belonging and social capital are core to well-being, separate from unhealthy approval dependency.</p>` },
-      { id: 'ch4', part: 'part1', code: 'Ch. 4', title: 'The World Is Not Your Mirror', subtitle: 'Why we assume everything happening around us is about us.', featuredQuote: 'Before assuming someone is disrespecting you, write down three explanations that have nothing to do with you.', body: `<p>Separate observable events from personal interpretation.</p>` },
-      { id: 'ch5', part: 'part2', code: 'Ch. 5', title: 'Feedback Is Not Always an Attack', subtitle: 'Is discomfort necessarily a sign that someone is wrong?', featuredQuote: 'The fact that feedback hurts does not automatically mean the feedback is wrong.', body: `<p>Extract signal without swallowing tone.</p>` },
-      { id: 'ch6', part: 'part2', code: 'Ch. 6', title: 'The Feedback Evaluation Framework', subtitle: 'How to decide whose opinion actually deserves consideration.', featuredQuote: 'If you treat constructive criticism as an attack, you stop growing.', body: `<p>Classify feedback as Constructive, Mixed, Subjective, or Destructive.</p>` },
-      { id: 'ch7', part: 'part2', code: 'Ch. 7', title: 'When Your Behaviour Is Actually the Problem', subtitle: 'Recognizing arrogance, blind spots, and boundary violations.', featuredQuote: 'Adaptability requires the courage to unlearn.', body: `<p>Accountability without shame.</p>` },
-      { id: 'ch8', part: 'part2', code: 'Ch. 8', title: 'When Feedback Becomes Toxic', subtitle: 'Knowing when to stop trying to extract lessons from disrespect.', featuredQuote: 'Being part of a social group does not automatically mean you have a meaningful friendship.', body: `<p>Recognize harmful patterns early.</p>` },
-      { id: 'ch9', part: 'part3', code: 'Ch. 9', title: 'The Narrator Inside Your Head', subtitle: 'How external comments turn into lifelong internal stories.', featuredQuote: 'An experience is something that happened to you. Your identity is what you decide to carry forward.', body: `<p>Interrupt rumination.</p>` },
-      { id: 'ch10', part: 'part3', code: 'Ch. 10', title: 'The Approval Trap', subtitle: 'Why popularity is not proof of character.', featuredQuote: 'Complete one meaningful activity this week without announcing it or seeking recognition.', body: `<p>Trade performed identity for quiet standards.</p>` },
-      { id: 'ch11', part: 'part3', code: 'Ch. 11', title: 'Cognitive Biases That Make Criticism More Painful', subtitle: 'How the brain magnifies isolated events into universal truths.', featuredQuote: 'One awkward moment is a data point, not a biography.', body: `<p>Audit confirmation, negativity, and authority biases.</p>` },
-      { id: 'ch12', part: 'part3', code: 'Ch. 12', title: 'The Authority Illusion', subtitle: 'Why age, title, or wealth are not automatic proof of wisdom.', featuredQuote: 'Respect should not require you to abandon independent judgement.', body: `<p>Evaluate authority through competence and integrity.</p>` },
-      { id: 'ch13', part: 'part3', code: 'Ch. 13', title: 'Rejection Is Not a Complete Assessment of You', subtitle: 'Compatibility versus personal worth.', featuredQuote: 'A rejection is an event. It is not a comprehensive psychological assessment of your existence.', body: `<p>Separate missing data from self-worth.</p>` },
-      { id: 'ch14', part: 'part4', code: 'Ch. 14', title: 'Emotional Regulation', subtitle: 'Creating space between stimulus and response.', featuredQuote: 'The ability to choose your response is more important than the ability to produce an immediate reaction.', body: `<p>Pause and reappraise.</p>` },
-      { id: 'ch15', part: 'part4', code: 'Ch. 15', title: 'The Art of Indifference', subtitle: 'Stopping unnecessary attention to people who do not deserve it.', featuredQuote: 'Not every provocation deserves a response. Some interactions are better left unfinished.', body: `<p>Indifference is calm disengagement, not hatred.</p>` },
-      { id: 'ch16', part: 'part4', code: 'Ch. 16', title: 'Boundaries Without Bitterness', subtitle: 'Reducing access rather than creating enemies.', featuredQuote: 'Say no clearly, without turning your life story into an apology.', body: `<p>Set clean boundaries on time and access.</p>` },
-      { id: 'ch17', part: 'part4', code: 'Ch. 17', title: 'The Psychology of Detachment', subtitle: 'Compassion without accepting mistreatment.', featuredQuote: 'Love does not automatically make disrespect acceptable.', body: `<p>Care while protecting dignity.</p>` },
-      { id: 'ch18', part: 'part5', code: 'Ch. 18', title: 'Constructing Your Own Value System', subtitle: 'Writing a personal constitution tested by real life.', featuredQuote: 'Independent thinking listens deeply; stubbornness simply stops learning.', body: `<p>Codify chosen principles.</p>` },
-      { id: 'ch19', part: 'part5', code: 'Ch. 19', title: 'Invest in What Actually Matters', subtitle: 'Directing attention toward things that compound over time.', featuredQuote: 'Meaningful work dramatically shrinks the importance of trivial social conflicts.', body: `<p>Allocate focus to compounding assets.</p>` },
-      { id: 'ch20', part: 'part5', code: 'Ch. 20', title: 'Live, Learn, Adapt and Move Forward', subtitle: 'Humility, courage, and emotional freedom.', featuredQuote: 'Listen carefully. Evaluate honestly. Change when necessary. Disengage when appropriate. Keep moving.', body: `<p>Keep adapting without losing your center.</p>` },
-      { id: 'appa', part: 'app', code: 'App. A', title: 'The CLEAR Framework', subtitle: 'Interactive 5-step decision model for evaluating any criticism.', featuredQuote: 'Capture the fact. Locate the context. Evaluate the type. Act wisely. Release the rest.', body: `<p>Run any comment through Capture, Locate, Evaluate, Act, and Release.</p>` },
-      { id: 'appb', part: 'app', code: 'App. B', title: '30-Day Emotional Independence Programme', subtitle: 'Four weekly sprints to move from theory to habit.', featuredQuote: 'Insight changes how you think. Weekly practice changes how you react.', body: `<p>Four weekly sprints from awareness to constitution.</p>` },
-      { id: 'appc', part: 'app', code: 'App. C', title: 'Self-Assessment Worksheets', subtitle: 'Eight diagnostic reflection prompts.', featuredQuote: 'Ask honest questions before demanding honest answers from others.', body: `<p>Eight diagnostic prompts for weekly review.</p>` },
+      { id: 'ch1', part: 'part1', code: 'Ch. 1', title: 'The Story You Call Yourself', subtitle: 'Who are you, really—before anyone else hands you a script?', featuredQuote: 'Perhaps the real problem isn’t what they said. Perhaps it’s what you started believing about yourself.', body: `<h3>Over Chai</h3><h2>Two Rooms, Two Mirrors</h2><p>Have you ever noticed how quickly a room can shrink you? I used to think my confidence was a fixed weather system—either sunny or stormy. But then I started questioning something: why did I feel sharp and grounded at midnight with a notebook, and suddenly defensive ten minutes into a family conversation about career plans?</p><p>In Nagpur, Aarav turns down a predictable desk for a small analytics role in Pune while an uncle asks, <em>"Beta, log kya kahenge?"</em> Seven thousand kilometers away, Maya hears she lacks "executive presence" simply because she listens before speaking.</p><blockquote>Perhaps the real problem isn’t what they said. Perhaps it’s what you started believing about yourself.</blockquote>` },
+      { id: 'ch2', part: 'part1', code: 'Ch. 2', title: 'The Three Processes of Self-Understanding', subtitle: 'Identity formation, social positioning, and self-evaluation.', featuredQuote: 'A student can feel brilliant in one room and inadequate in another; the yardstick moved, not the mind.', body: `<h3>Over Chai</h3><h2>Why Your Yardstick Keeps Changing</h2><p>We measure ourselves across identity formation, social positioning, and self-evaluation. When the room changes, the ruler changes.</p>` },
+      { id: 'ch3', part: 'part1', code: 'Ch. 3', title: 'The Biology Behind Your Need for Acceptance', subtitle: 'Why we care about people even when we claim not to.', featuredQuote: 'You need belonging. You do not need applause from people who wouldn’t sit with you in a crisis.', body: `<h3>Over Chai</h3><h2>We Are Wired for the Tribe, Not the Crowd</h2><p>Belonging is human; dependency on universal applause is optional.</p>` },
+      { id: 'ch4', part: 'part1', code: 'Ch. 4', title: 'The World Is Not Your Mirror', subtitle: 'Why we assume everything happening around us is about us.', featuredQuote: 'Most "disrespect" is just someone else’s fatigue wearing your name tag.', body: `<h3>Over Chai</h3><h2>The Ego’s Favorite Shortcut</h2><p>Separate observable events from personal interpretation.</p>` },
+      { id: 'ch5', part: 'part2', code: 'Ch. 5', title: 'Feedback Is Not Always an Attack', subtitle: 'Is discomfort necessarily a sign that someone is wrong?', featuredQuote: 'A bitter wrapper can still hold a useful truth; throw away the wrapper, keep the nutrition.', body: `<h3>Over Chai</h3><h2>Separating Tone From Signal</h2><p>Extract signal without swallowing tone.</p>` },
+      { id: 'ch6', part: 'part2', code: 'Ch. 6', title: 'The Feedback Evaluation Framework', subtitle: 'How to decide whose opinion actually deserves consideration.', featuredQuote: 'Not every voice deserves a seat at the table; some only deserve a hallway pass.', body: `<h3>Over Chai</h3><h2>Sorting Noise Before You Adjust</h2><p>Classify feedback as Constructive, Mixed, Subjective, or Destructive.</p>` },
+      { id: 'ch7', part: 'part2', code: 'Ch. 7', title: 'When Your Behaviour Is Actually the Problem', subtitle: 'Recognizing arrogance, blind spots, and boundary violations.', featuredQuote: 'Calling everyone "hater" is often the cheapest way to avoid a mirror.', body: `<h3>Over Chai</h3><h2>The Uncomfortable Audit</h2><p>Accountability without shame.</p>` },
+      { id: 'ch8', part: 'part2', code: 'Ch. 8', title: 'When Feedback Becomes Toxic', subtitle: 'Knowing when to stop trying to extract lessons from disrespect.', featuredQuote: 'You don’t need a PhD in psychology to recognize cruelty disguised as "honesty."', body: `<h3>Over Chai</h3><h2>Ending the Extraction Game</h2><p>Stop extracting lessons from repeated disrespect.</p>` },
+      { id: 'ch9', part: 'part3', code: 'Ch. 9', title: 'The Narrator Inside Your Head', subtitle: 'How external comments turn into lifelong internal stories.', featuredQuote: 'The comment lasts five seconds; the rerun you direct lasts five years.', body: `<h3>Over Chai</h3><h2>Editing the Late-Night Replay</h2><p>Challenge automatic catastrophic thoughts.</p>` },
+      { id: 'ch10', part: 'part3', code: 'Ch. 10', title: 'The Approval Trap', subtitle: 'Why popularity is not proof of character.', featuredQuote: 'Audience-chasing turns your life into a trailer for someone else’s theater.', body: `<h3>Over Chai</h3><h2>Metrics vs. Meaning</h2><p>Ship one meaningful block of work without announcing it.</p>` },
+      { id: 'ch11', part: 'part3', code: 'Ch. 11', title: 'Cognitive Biases That Make Criticism More Painful', subtitle: 'How the brain magnifies isolated events into universal truths.', featuredQuote: 'One bad data point is a footnote, not your biography.', body: `<h3>Over Chai</h3><h2>Spotting the Distortion</h2><p>Name negativity, halo, and authority biases.</p>` },
+      { id: 'ch12', part: 'part3', code: 'Ch. 12', title: 'The Authority Illusion', subtitle: 'Why age, title, or wealth are not automatic proof of wisdom.', featuredQuote: 'Respect the office if you must; verify the reasoning always.', body: `<h3>Over Chai</h3><h2>Titles Don’t Immunize Against Bias</h2><p>Test advice against evidence and character.</p>` },
+      { id: 'ch13', part: 'part3', code: 'Ch. 13', title: 'Rejection Is Not a Complete Assessment of You', subtitle: 'Compatibility versus personal worth.', featuredQuote: 'A "no" is a routing decision, not a verdict on your soul.', body: `<h3>Over Chai</h3><h2>Surviving the Silence</h2><p>Separate missing information from self-worth.</p>` },
+      { id: 'ch14', part: 'part4', code: 'Ch. 14', title: 'Emotional Regulation', subtitle: 'Creating space between stimulus and response.', featuredQuote: 'Calm isn’t numbness; it’s choosing your next move while your pulse is still up.', body: `<h3>Over Chai</h3><h2>The Three-Breath Gap</h2><p>Pause and reappraise before responding.</p>` },
+      { id: 'ch15', part: 'part4', code: 'Ch. 15', title: 'The Art of Indifference', subtitle: 'Stopping unnecessary attention to people who do not deserve it.', featuredQuote: 'Refusing to argue is not losing; it is refusing to pay interest on a dead loan.', body: `<h3>Over Chai</h3><h2>Starving Side Quests</h2><p>Disengage without theatricality.</p>` },
+      { id: 'ch16', part: 'part4', code: 'Ch. 16', title: 'Boundaries Without Bitterness', subtitle: 'Reducing access rather than creating enemies.', featuredQuote: 'A clean "no" saves relationships that a resentful "yes" would quietly poison.', body: `<h3>Over Chai</h3><h2>Short Sentences, Clear Doors</h2><p>Protect time and access calmly.</p>` },
+      { id: 'ch17', part: 'part4', code: 'Ch. 17', title: 'The Psychology of Detachment', subtitle: 'Compassion without accepting mistreatment.', featuredQuote: 'You can understand someone’s wound and still refuse to bleed on their behalf.', body: `<h3>Over Chai</h3><h2>Empathy With a Firewall</h2><p>Care without enabling harm.</p>` },
+      { id: 'ch18', part: 'part5', code: 'Ch. 18', title: 'Constructing Your Own Value System', subtitle: 'Writing a personal constitution tested by real life.', featuredQuote: 'Values only count when they cost you something.', body: `<h3>Over Chai</h3><h2>Your Non-Negotiables</h2><p>Codify chosen principles.</p>` },
+      { id: 'ch19', part: 'part5', code: 'Ch. 19', title: 'Invest in What Actually Matters', subtitle: 'Directing attention toward things that compound over time.', featuredQuote: 'Deep craft is the best antidote to shallow gossip.', body: `<h3>Over Chai</h3><h2>Compounding Over Clout</h2><p>Prioritize health, craft, and reliable allies.</p>` },
+      { id: 'ch20', part: 'part5', code: 'Ch. 20', title: 'Live, Learn, Adapt and Move Forward', subtitle: 'Humility, courage, and emotional freedom.', featuredQuote: 'Listen carefully. Evaluate honestly. Change when necessary. Disengage when appropriate. Keep moving.', body: `<h3>Over Chai</h3><h2>The Quiet Finish</h2><p>Keep moving with clarity.</p>` },
+      { id: 'appa', part: 'app', code: 'App. A', title: 'The CLEAR Framework', subtitle: 'Interactive 5-step decision model for evaluating any criticism.', featuredQuote: 'Capture the fact. Locate the context. Evaluate the type. Act wisely. Release the rest.', body: `<p>Use the CLEAR worksheet below to evaluate criticism step by step.</p>` },
+      { id: 'appb', part: 'app', code: 'App. B', title: '30-Day Emotional Independence Programme', subtitle: 'Four weekly sprints to move from theory to habit.', featuredQuote: 'Insight changes how you think. Weekly practice changes how you react.', body: `<p>Four weekly sprints from awareness to personal constitution.</p>` },
+      { id: 'appc', part: 'app', code: 'App. C', title: 'Self-Assessment Worksheets', subtitle: 'Eight diagnostic reflection prompts.', featuredQuote: 'Ask honest questions before demanding honest answers from others.', body: `<p>Eight weekly diagnostic prompts.</p>` },
       { id: 'appd', part: 'app', code: 'App. D', title: 'Further Reading & Research Foundations', subtitle: 'Key thinkers across psychology and philosophy.', featuredQuote: 'Distinguish established research, philosophical interpretation, and personal synthesis.', body: `<p>Erikson, Heidegger, Maslow, Baumeister, Festinger, Bandura, Beck, Gross, Deci &amp; Ryan, Dweck.</p>` }
     ];
 
-    const STORAGE_KEY = 'art_not_giving_damn_reader_v1';
     const defaultState = {
-      user: { email: '', phone: '', dailyEmail: true },
+      user: { name: '', email: '', phone: '', dailyEmail: true },
       lastChapterId: 'ch1',
       completedIds: [],
       bookmarkedIds: [],
       highlights: [],
       fontSize: 18,
       lineHeight: 1.85,
-      beliefAudit: [
-        { belief: "I'm terrible at taking risks.", source: 'Inherited', who: 'Family conversations', decision: 'Renegotiate' }
-      ],
+      beliefAudit: [{ belief: "I'm terrible at taking risks.", source: 'Inherited', who: 'Family conversations', decision: 'Renegotiate' }],
       clearWorksheet: { capture: '', locate: '', evaluate: 'Mixed', act: '', release: '' }
     };
 
     let state = loadState();
+    let authMode = 'login';
     let currentView = 'home';
     let currentChapterId = state.lastChapterId || 'ch1';
     let tocFilter = 'all';
@@ -538,9 +535,7 @@
         if (!raw) return structuredClone(defaultState);
         const parsed = JSON.parse(raw);
         return { ...structuredClone(defaultState), ...parsed, user: { ...defaultState.user, ...(parsed.user || {}) } };
-      } catch {
-        return structuredClone(defaultState);
-      }
+      } catch { return structuredClone(defaultState); }
     }
 
     function saveState(queueSheetSync = true) {
@@ -548,43 +543,40 @@
       if (queueSheetSync) scheduleSheetSync();
     }
 
-    function normalizePhone(phone) {
-      return String(phone || '').replace(/[^\d+]/g, '').trim();
-    }
-
+    function normalizePhone(phone) { return String(phone || '').replace(/[^\d+]/g, '').trim(); }
     function getShareUrl(chapterId) {
       const url = new URL(CANONICAL_BOOK_URL);
       if (chapterId) url.searchParams.set('ch', chapterId);
       if (state.user?.email) url.searchParams.set('ref', btoa(state.user.email).slice(0, 10));
       return url.toString();
     }
-
     function setSyncStatus(mode, label) {
       const dot = document.getElementById('sync-dot');
-      dot.className = 'w-2 h-2 rounded-full ' + (
-        mode === 'ok' ? 'bg-limeaccent' : mode === 'syncing' ? 'bg-cyanaccent animate-pulse' : 'bg-slate-500'
-      );
+      dot.className = 'w-2 h-2 rounded-full ' + (mode === 'ok' ? 'bg-limeaccent' : mode === 'syncing' ? 'bg-cyanaccent animate-pulse' : 'bg-slate-500');
       if (label) showToast(label);
     }
-
     function scheduleSheetSync() {
-      if (!state.user?.email || !state.user?.phone || !SHEET_API_URL.startsWith('https://script.google.com/')) return;
+      if (!state.user?.email || !state.user?.phone || SHEET_API_URL.includes('REPLACE_WITH_YOUR_WEB_APP_ID')) return;
       clearTimeout(syncTimer);
       setSyncStatus('syncing');
       syncTimer = setTimeout(() => syncToSheet('sync_progress'), 800);
     }
+    function getNextUnreadChapter() { return CHAPTERS.find(c => !state.completedIds.includes(c.id)) || CHAPTERS[CHAPTERS.length - 1]; }
 
     async function syncToSheet(action, extra = {}) {
-      if (!state.user?.email || !state.user?.phone || SHEET_API_URL.includes('REPLACE_WITH_YOUR_WEB_APP_ID')) {
+      const email = (extra.email || state.user?.email || '').trim().toLowerCase();
+      const phone = normalizePhone(extra.phone || state.user?.phone || '');
+      if (!email || !phone || SHEET_API_URL.includes('REPLACE_WITH_YOUR_WEB_APP_ID')) {
         setSyncStatus('idle');
         return null;
       }
       const nextCh = getNextUnreadChapter();
       const payload = {
         action,
-        email: state.user.email.trim().toLowerCase(),
-        phone: normalizePhone(state.user.phone),
-        dailyEmail: Boolean(state.user.dailyEmail),
+        name: extra.name ?? state.user?.name ?? '',
+        email,
+        phone,
+        dailyEmail: extra.dailyEmail ?? (state.user?.dailyEmail !== false),
         lastChapterId: state.lastChapterId,
         completedIds: state.completedIds,
         completionPct: Math.round((state.completedIds.length / CHAPTERS.length) * 100),
@@ -604,43 +596,79 @@
           body: JSON.stringify(payload)
         });
         const data = await res.json();
-        setSyncStatus('ok');
+        setSyncStatus(data?.ok === false ? 'idle' : 'ok');
         return data;
-      } catch (err) {
-        console.warn('Sheet sync error:', err);
+      } catch {
         setSyncStatus('idle');
         return null;
       }
     }
 
-    function getNextUnreadChapter() {
-      return CHAPTERS.find(c => !state.completedIds.includes(c.id)) || CHAPTERS[CHAPTERS.length - 1];
+    function mergeSheetChapters(remoteChapters) {
+      if (!Array.isArray(remoteChapters) || !remoteChapters.length) return;
+      const byId = new Map(CHAPTERS.map(c => [c.id, c]));
+      remoteChapters.forEach(rc => {
+        if (!rc || !rc.id || !rc.title) return;
+        const prev = byId.get(rc.id) || {};
+        byId.set(rc.id, {
+          id: rc.id,
+          part: rc.part || prev.part || 'part1',
+          code: rc.code || prev.code || '',
+          title: rc.title,
+          subtitle: rc.subtitle || prev.subtitle || '',
+          featuredQuote: rc.featuredQuote || prev.featuredQuote || '',
+          body: rc.body || prev.body || ''
+        });
+      });
+      CHAPTERS.length = 0;
+      CHAPTERS.push(...Array.from(byId.values()));
+    }
+
+    async function loadChaptersFromSheet(forceRefresh = false) {
+      if (SHEET_API_URL.includes('REPLACE_WITH_YOUR_WEB_APP_ID')) {
+        if (forceRefresh) showToast('Set SHEET_API_URL first to sync from Sheet');
+        return;
+      }
+      try {
+        const cachedRaw = localStorage.getItem(CHAPTER_CACHE_KEY);
+        if (cachedRaw && !forceRefresh) {
+          const cached = JSON.parse(cachedRaw);
+          if (Array.isArray(cached.chapters) && cached.chapters.length) {
+            mergeSheetChapters(cached.chapters);
+            renderHomeGrid(); renderTOC();
+          }
+        }
+      } catch {}
+      try {
+        const sep = SHEET_API_URL.includes('?') ? '&' : '?';
+        const bust = forceRefresh ? `&_t=${Date.now()}` : '';
+        const res = await fetch(`${SHEET_API_URL}${sep}action=chapters${bust}`, { cache: 'no-store' });
+        const data = await res.json();
+        if (data && data.ok && Array.isArray(data.chapters) && data.chapters.length) {
+          mergeSheetChapters(data.chapters);
+          try { localStorage.setItem(CHAPTER_CACHE_KEY, JSON.stringify({ savedAt: Date.now(), chapters: data.chapters })); } catch {}
+          renderHomeGrid(); renderTOC();
+          if (currentView === 'reader') openChapter(currentChapterId);
+          if (forceRefresh) showToast('Chapters refreshed from Google Sheet');
+        }
+      } catch {
+        if (forceRefresh) showToast('Could not refresh chapters from Sheet');
+      }
     }
 
     function showToast(msg) {
       const el = document.getElementById('toast');
-      el.textContent = msg;
-      el.classList.remove('hidden');
+      el.textContent = msg; el.classList.remove('hidden');
       clearTimeout(window.__toastT);
       window.__toastT = setTimeout(() => el.classList.add('hidden'), 2600);
     }
-
-    function escapeHtml(str) {
-      return String(str).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
-    }
-
+    function escapeHtml(str) { return String(str).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m])); }
     function copyToClipboard(text, msg = 'Copied to clipboard') {
       navigator.clipboard?.writeText(text).then(() => showToast(msg)).catch(() => {
-        const ta = document.createElement('textarea');
-        ta.value = text;
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand('copy');
-        document.body.removeChild(ta);
-        showToast(msg);
+        const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select();
+        document.execCommand('copy'); document.body.removeChild(ta); showToast(msg);
       });
     }
-
     function getChapter(id) { return CHAPTERS.find(c => c.id === id) || CHAPTERS[0]; }
     function getPartLabel(partId) { return (BOOK_PARTS.find(p => p.id === partId) || {}).label || ''; }
 
@@ -648,7 +676,7 @@
       const btn = document.getElementById('auth-btn-label');
       const signOut = document.getElementById('auth-signout-btn');
       if (state.user?.email && state.user?.phone) {
-        btn.textContent = state.user.email.split('@')[0];
+        btn.textContent = state.user.name || state.user.email.split('@')[0];
         signOut.classList.remove('hidden');
       } else {
         btn.textContent = 'Sign In';
@@ -657,9 +685,7 @@
     }
 
     function updateProgressUI() {
-      const total = CHAPTERS.length;
-      const done = state.completedIds.length;
-      const pct = Math.round((done / total) * 100);
+      const total = CHAPTERS.length, done = state.completedIds.length, pct = Math.round((done / total) * 100);
       document.getElementById('nav-progress-text').textContent = `${pct}% Done`;
       document.getElementById('sidebar-progress-label').textContent = `${done}/${total}`;
       document.getElementById('sidebar-progress-bar').style.width = `${pct}%`;
@@ -668,74 +694,71 @@
       document.getElementById('bookmark-count').textContent = state.bookmarkedIds.length;
       document.getElementById('highlights-count-badge').textContent = state.highlights.length;
       const lastCh = getChapter(state.lastChapterId);
-      document.getElementById('continue-reading-label').textContent =
-        done > 0 || state.lastChapterId !== 'ch1' ? `Continue: ${lastCh.code}` : 'Start Chapter 1';
+      document.getElementById('continue-reading-label').textContent = done > 0 || state.lastChapterId !== 'ch1' ? `Continue: ${lastCh.code}` : 'Start Chapter 1';
       updateAuthUI();
     }
 
     function renderTOC() {
-      const container = document.getElementById('toc-list');
-      container.innerHTML = '';
+      const container = document.getElementById('toc-list'); container.innerHTML = '';
       BOOK_PARTS.forEach(part => {
         const items = CHAPTERS.filter(ch => ch.part === part.id && (tocFilter !== 'bookmarks' || state.bookmarkedIds.includes(ch.id)));
         if (!items.length) return;
         const section = document.createElement('div');
         section.innerHTML = `<div class="px-2 mb-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-500">${escapeHtml(part.label)}</div>`;
-        const list = document.createElement('div');
-        list.className = 'space-y-1';
+        const list = document.createElement('div'); list.className = 'space-y-1';
         items.forEach(ch => {
           const isActive = currentView === 'reader' && currentChapterId === ch.id;
           const isDone = state.completedIds.includes(ch.id);
           const isBm = state.bookmarkedIds.includes(ch.id);
           const btn = document.createElement('button');
-          btn.className = `w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-left text-xs transition ${
-            isActive ? 'bg-limeaccent/15 text-limeaccent border border-limeaccent/30 font-bold' : 'text-slate-300 hover:bg-slate-800/80 hover:text-white border border-transparent'
-          }`;
-          btn.innerHTML = `
-            <span class="w-4 h-4 rounded-full flex items-center justify-center shrink-0 text-[10px] ${isDone ? 'bg-limeaccent text-obsidian font-bold' : 'border border-slate-600 text-slate-500'}">${isDone ? '✓' : ''}</span>
-            <span class="flex-1 truncate"><span class="opacity-60 mr-1">${ch.code}</span>${escapeHtml(ch.title)}</span>
-            ${isBm ? '<i data-lucide="bookmark" class="w-3.5 h-3.5 text-cyanaccent fill-cyanaccent shrink-0"></i>' : ''}
-          `;
+          btn.className = `w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-left text-xs transition ${isActive ? 'bg-limeaccent/15 text-limeaccent border border-limeaccent/30 font-bold' : 'text-slate-300 hover:bg-slate-800/80 hover:text-white border border-transparent'}`;
+          btn.innerHTML = `<span class="w-4 h-4 rounded-full flex items-center justify-center shrink-0 text-[10px] ${isDone ? 'bg-limeaccent text-obsidian font-bold' : 'border border-slate-600 text-slate-500'}">${isDone ? '✓' : ''}</span><span class="flex-1 truncate"><span class="opacity-60 mr-1">${ch.code}</span>${escapeHtml(ch.title)}</span>${isBm ? '<i data-lucide="bookmark" class="w-3.5 h-3.5 text-cyanaccent fill-cyanaccent shrink-0"></i>' : ''}`;
           btn.onclick = () => { openChapter(ch.id); closeMobileSidebar(); };
           list.appendChild(btn);
         });
-        section.appendChild(list);
-        container.appendChild(section);
+        section.appendChild(list); container.appendChild(section);
       });
       lucide.createIcons();
     }
 
     function renderHomeGrid() {
-      const grid = document.getElementById('home-chapter-grid');
-      grid.innerHTML = '';
+      const grid = document.getElementById('home-chapter-grid'); grid.innerHTML = '';
       BOOK_PARTS.forEach(part => {
         const items = CHAPTERS.filter(c => c.part === part.id);
         const block = document.createElement('div');
         block.innerHTML = `<h4 class="text-xs font-extrabold uppercase tracking-widest text-cyanaccent mb-3">${escapeHtml(part.label)}</h4>`;
-        const cards = document.createElement('div');
-        cards.className = 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5';
+        const cards = document.createElement('div'); cards.className = 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5';
         items.forEach(ch => {
-          const isDone = state.completedIds.includes(ch.id);
-          const isBm = state.bookmarkedIds.includes(ch.id);
+          const isDone = state.completedIds.includes(ch.id), isBm = state.bookmarkedIds.includes(ch.id);
           const card = document.createElement('button');
           card.className = 'p-4 rounded-2xl bg-slatecard hover:bg-slateelevated border border-slate-800 hover:border-limeaccent/40 text-left transition flex flex-col justify-between gap-3 group';
-          card.innerHTML = `
-            <div>
-              <div class="flex items-center justify-between gap-2 mb-2">
-                <span class="text-[11px] font-bold uppercase tracking-wider ${isDone ? 'text-limeaccent' : 'text-slate-400'}">${ch.code}${isDone ? ' · Done' : ''}</span>
-                ${isBm ? '<i data-lucide="bookmark" class="w-3.5 h-3.5 text-cyanaccent fill-cyanaccent"></i>' : ''}
-              </div>
-              <div class="text-sm font-bold text-white group-hover:text-limeaccent transition mb-1">${escapeHtml(ch.title)}</div>
-              <div class="text-xs text-slate-400 line-clamp-2">${escapeHtml(ch.subtitle)}</div>
-            </div>
-          `;
-          card.onclick = () => openChapter(ch.id);
-          cards.appendChild(card);
+          card.innerHTML = `<div><div class="flex items-center justify-between gap-2 mb-2"><span class="text-[11px] font-bold uppercase tracking-wider ${isDone ? 'text-limeaccent' : 'text-slate-400'}">${ch.code}${isDone ? ' · Done' : ''}</span>${isBm ? '<i data-lucide="bookmark" class="w-3.5 h-3.5 text-cyanaccent fill-cyanaccent"></i>' : ''}</div><div class="text-sm font-bold text-white group-hover:text-limeaccent transition mb-1">${escapeHtml(ch.title)}</div><div class="text-xs text-slate-400 line-clamp-2">${escapeHtml(ch.subtitle)}</div></div>`;
+          card.onclick = () => openChapter(ch.id); cards.appendChild(card);
         });
-        block.appendChild(cards);
-        grid.appendChild(block);
+        block.appendChild(cards); grid.appendChild(block);
       });
       lucide.createIcons();
+    }
+
+    function renderInteractiveSlot(chapterId) {
+      const slot = document.getElementById('reader-interactive-slot'); slot.innerHTML = '';
+      if (chapterId === 'ch1') {
+        slot.innerHTML = `<div class="p-5 sm:p-6 rounded-2xl bg-slatecard border border-slate-800 space-y-4"><div class="flex flex-wrap items-center justify-between gap-2"><div><div class="text-xs font-bold uppercase tracking-wider text-limeaccent">Interactive Exercise · Synced</div><h3 class="text-lg font-extrabold text-white">The Ten-Belief Audit</h3></div><button id="add-belief-row-btn" class="px-3 py-1.5 rounded-xl bg-limeaccent text-obsidian font-bold text-xs">+ Add Belief</button></div><div class="overflow-x-auto"><table class="w-full text-left text-xs border-collapse min-w-[600px]"><tbody id="belief-audit-tbody" class="divide-y divide-slate-800/70"></tbody></table></div></div>`;
+        renderBeliefRows();
+        document.getElementById('add-belief-row-btn').onclick = () => { state.beliefAudit.push({ belief: '', source: 'Inherited', who: '', decision: 'Renegotiate' }); saveState(); renderBeliefRows(); };
+      } else if (chapterId === 'appa') {
+        const w = state.clearWorksheet;
+        slot.innerHTML = `<div class="p-5 sm:p-6 rounded-2xl bg-slatecard border border-slate-800 space-y-4"><div class="text-xs font-bold uppercase tracking-wider text-cyanaccent">Interactive Worksheet · Synced</div><h3 class="text-lg font-extrabold text-white">Run an Interaction Through CLEAR</h3><div class="space-y-3 text-xs"><input id="clear-c" value="${escapeHtml(w.capture)}" placeholder="C — Capture observable fact" class="w-full rounded-xl bg-obsidian border border-slate-800 p-2.5 text-white" /><input id="clear-l" value="${escapeHtml(w.locate)}" placeholder="L — Locate context" class="w-full rounded-xl bg-obsidian border border-slate-800 p-2.5 text-white" /><input id="clear-a" value="${escapeHtml(w.act)}" placeholder="A — Act next step" class="w-full rounded-xl bg-obsidian border border-slate-800 p-2.5 text-white" /><input id="clear-r" value="${escapeHtml(w.release)}" placeholder="R — Release verdict" class="w-full rounded-xl bg-obsidian border border-slate-800 p-2.5 text-white" /></div></div>`;
+        const map = { c: 'capture', l: 'locate', a: 'act', r: 'release' };
+        Object.keys(map).forEach(k => document.getElementById(`clear-${k}`).addEventListener('input', e => { state.clearWorksheet[map[k]] = e.target.value; saveState(); }));
+      }
+    }
+
+    function renderBeliefRows() {
+      const tbody = document.getElementById('belief-audit-tbody'); if (!tbody) return;
+      tbody.innerHTML = state.beliefAudit.map((row, idx) => `<tr><td class="py-2 pr-2"><input data-idx="${idx}" data-field="belief" value="${escapeHtml(row.belief)}" class="w-full bg-obsidian border border-slate-800 rounded-lg px-2 py-1.5 text-white" /></td><td class="py-2 pr-2"><input data-idx="${idx}" data-field="who" value="${escapeHtml(row.who)}" class="w-full bg-obsidian border border-slate-800 rounded-lg px-2 py-1.5 text-white" /></td><td class="py-2"><button data-del="${idx}" class="text-slate-500 hover:text-rose-400">✕</button></td></tr>`).join('');
+      tbody.querySelectorAll('input').forEach(el => el.addEventListener('input', e => { state.beliefAudit[Number(e.target.dataset.idx)][e.target.dataset.field] = e.target.value; saveState(); }));
+      tbody.querySelectorAll('[data-del]').forEach(btn => btn.addEventListener('click', e => { state.beliefAudit.splice(Number(e.target.dataset.del), 1); saveState(); renderBeliefRows(); }));
     }
 
     function openHome() {
@@ -744,50 +767,29 @@
       document.getElementById('home-view').classList.remove('hidden');
       document.getElementById('nav-chapter-indicator').textContent = 'Interactive Edition · Aviral Pathak';
       document.getElementById('scroll-progress-bar').style.width = '0%';
-      renderHomeGrid();
-      renderTOC();
-      updateProgressUI();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      renderHomeGrid(); renderTOC(); updateProgressUI(); window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function openChapter(id) {
-      currentView = 'reader';
-      currentChapterId = id;
-      state.lastChapterId = id;
-      saveState();
-
-      const ch = getChapter(id);
-      const idx = CHAPTERS.findIndex(c => c.id === id);
+      currentView = 'reader'; currentChapterId = id; state.lastChapterId = id; saveState();
+      const ch = getChapter(id), idx = CHAPTERS.findIndex(c => c.id === id);
       document.getElementById('home-view').classList.add('hidden');
       document.getElementById('reader-view').classList.remove('hidden');
       document.getElementById('nav-chapter-indicator').textContent = `${ch.code} — ${ch.title}`;
       document.getElementById('reader-part-badge').textContent = `${getPartLabel(ch.part).split('—')[0].trim()} · ${ch.code}`;
       document.getElementById('reader-title').textContent = ch.title;
       document.getElementById('reader-subtitle').textContent = ch.subtitle;
-
-      const bodyEl = document.getElementById('reader-body');
-      bodyEl.innerHTML = ch.body;
+      const bodyEl = document.getElementById('reader-body'); bodyEl.innerHTML = ch.body;
       applyHighlightsToDOM(bodyEl, ch.id);
-
-      updateBookmarkButton();
-      updateCompleteButton();
-
-      const prevBtn = document.getElementById('prev-chapter-btn');
-      const nextBtn = document.getElementById('next-chapter-btn');
-      prevBtn.disabled = idx <= 0;
-      prevBtn.classList.toggle('opacity-40', idx <= 0);
+      updateBookmarkButton(); updateCompleteButton();
+      const prevBtn = document.getElementById('prev-chapter-btn'), nextBtn = document.getElementById('next-chapter-btn');
+      prevBtn.disabled = idx <= 0; prevBtn.classList.toggle('opacity-40', idx <= 0);
       document.getElementById('prev-chapter-title').textContent = idx > 0 ? `${CHAPTERS[idx - 1].code}: ${CHAPTERS[idx - 1].title}` : 'Start of Book';
       prevBtn.onclick = idx > 0 ? () => openChapter(CHAPTERS[idx - 1].id) : null;
-
-      nextBtn.disabled = idx >= CHAPTERS.length - 1;
-      nextBtn.classList.toggle('opacity-40', idx >= CHAPTERS.length - 1);
+      nextBtn.disabled = idx >= CHAPTERS.length - 1; nextBtn.classList.toggle('opacity-40', idx >= CHAPTERS.length - 1);
       document.getElementById('next-chapter-title').textContent = idx < CHAPTERS.length - 1 ? `${CHAPTERS[idx + 1].code}: ${CHAPTERS[idx + 1].title}` : 'End of Book';
       nextBtn.onclick = idx < CHAPTERS.length - 1 ? () => openChapter(CHAPTERS[idx + 1].id) : null;
-
-      renderTOC();
-      updateProgressUI();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      lucide.createIcons();
+      renderInteractiveSlot(ch.id); renderTOC(); updateProgressUI(); window.scrollTo({ top: 0, behavior: 'smooth' }); lucide.createIcons();
     }
 
     function updateBookmarkButton() {
@@ -796,16 +798,10 @@
       document.getElementById('reader-bookmark-btn').classList.toggle('border-cyanaccent', isBm);
       document.getElementById('reader-bookmark-btn').classList.toggle('text-cyanaccent', isBm);
     }
-
     function updateCompleteButton() {
-      const isDone = state.completedIds.includes(currentChapterId);
-      const btn = document.getElementById('mark-complete-btn');
-      btn.className = isDone
-        ? 'inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-limeaccent text-obsidian font-bold text-sm transition'
-        : 'inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-slatecard hover:bg-slateelevated border border-limeaccent/50 text-limeaccent font-bold text-sm transition';
-      btn.innerHTML = isDone
-        ? '<i data-lucide="check-circle-2" class="w-4 h-4"></i> Chapter Completed'
-        : '<i data-lucide="circle" class="w-4 h-4"></i> Mark Chapter Complete';
+      const isDone = state.completedIds.includes(currentChapterId), btn = document.getElementById('mark-complete-btn');
+      btn.className = isDone ? 'inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-limeaccent text-obsidian font-bold text-sm transition' : 'inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-slatecard hover:bg-slateelevated border border-limeaccent/50 text-limeaccent font-bold text-sm transition';
+      btn.innerHTML = isDone ? '<i data-lucide="check-circle-2" class="w-4 h-4"></i> Chapter Completed' : '<i data-lucide="circle" class="w-4 h-4"></i> Mark Chapter Complete';
       lucide.createIcons();
     }
 
@@ -815,144 +811,95 @@
       let html = container.innerHTML;
       chHighlights.forEach(hl => {
         const safeText = escapeHtml(hl.text);
-        if (!safeText || !html.includes(safeText)) return;
-        html = html.replace(safeText, `<mark class="hl-mark hl-${hl.color}" data-hl-id="${hl.id}">${safeText}</mark>`);
+        if (safeText && html.includes(safeText)) html = html.replace(safeText, `<mark class="hl-mark hl-${hl.color}" data-hl-id="${hl.id}">${safeText}</mark>`);
       });
       container.innerHTML = html;
-      container.querySelectorAll('mark.hl-mark').forEach(m => {
-        m.addEventListener('click', e => { e.stopPropagation(); openNoteModalForExisting(m.dataset.hlId); });
-      });
+      container.querySelectorAll('mark.hl-mark').forEach(m => m.addEventListener('click', e => { e.stopPropagation(); openNoteModalForExisting(m.dataset.hlId); }));
     }
 
     function createHighlight(text, color = 'lime', note = '') {
-      const trimmed = text.trim();
-      if (!trimmed) return;
+      const trimmed = text.trim(); if (!trimmed) return;
       state.highlights.unshift({ id: 'hl_' + Date.now(), chapterId: currentChapterId, text: trimmed, color, note, createdAt: new Date().toISOString() });
-      saveState();
-      updateProgressUI();
-      if (currentView === 'reader') openChapter(currentChapterId);
-      renderHighlightsDrawer();
-      showToast('Highlight saved & synced');
+      saveState(); updateProgressUI(); if (currentView === 'reader') openChapter(currentChapterId); renderHighlightsDrawer(); showToast('Highlight saved & synced');
     }
 
-    // Auth Modal (Email + Phone, no password)
+    // Auth Modal (Explicit Login / Register)
+    function setAuthMode(mode) {
+      authMode = mode;
+      const isReg = mode === 'register';
+      document.getElementById('auth-name').classList.toggle('hidden', !isReg);
+      document.getElementById('auth-submit-btn').textContent = isReg ? 'Create Account & Sync' : 'Login & Sync';
+      document.getElementById('tab-login').className = `py-1.5 rounded-lg text-xs font-bold ${!isReg ? 'bg-slateelevated text-white' : 'text-slate-400'}`;
+      document.getElementById('tab-register').className = `py-1.5 rounded-lg text-xs font-bold ${isReg ? 'bg-slateelevated text-white' : 'text-slate-400'}`;
+    }
+    document.getElementById('tab-login').onclick = () => setAuthMode('login');
+    document.getElementById('tab-register').onclick = () => setAuthMode('register');
     document.getElementById('open-auth-btn').onclick = () => {
+      document.getElementById('auth-name').value = state.user?.name || '';
       document.getElementById('auth-email').value = state.user?.email || '';
       document.getElementById('auth-phone').value = state.user?.phone || '';
       document.getElementById('auth-daily-email').checked = state.user?.dailyEmail !== false;
-      const modal = document.getElementById('auth-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
+      setAuthMode('login');
+      const m = document.getElementById('auth-modal'); m.classList.remove('hidden'); m.classList.add('flex');
     };
-    document.getElementById('close-auth-modal-btn').onclick = () => {
-      document.getElementById('auth-modal').classList.add('hidden');
-      document.getElementById('auth-modal').classList.remove('flex');
-    };
-    document.getElementById('auth-signout-btn').onclick = () => {
-      state.user = { email: '', phone: '', dailyEmail: true };
-      saveState(false);
-      updateAuthUI();
-      setSyncStatus('idle', 'Signed out of sheet sync');
-      document.getElementById('close-auth-modal-btn').click();
-    };
+    document.getElementById('close-auth-modal-btn').onclick = () => { document.getElementById('auth-modal').classList.add('hidden'); document.getElementById('auth-modal').classList.remove('flex'); };
+    document.getElementById('auth-signout-btn').onclick = () => { state.user = { name: '', email: '', phone: '', dailyEmail: true }; saveState(false); updateAuthUI(); setSyncStatus('idle', 'Signed out'); document.getElementById('close-auth-modal-btn').click(); };
     document.getElementById('auth-form').onsubmit = async (e) => {
       e.preventDefault();
+      const name = document.getElementById('auth-name').value.trim();
       const email = document.getElementById('auth-email').value.trim().toLowerCase();
       const phone = normalizePhone(document.getElementById('auth-phone').value);
       const dailyEmail = document.getElementById('auth-daily-email').checked;
-      state.user = { email, phone, dailyEmail };
-      saveState(false);
-      setSyncStatus('syncing');
-      const res = await syncToSheet('login_or_load');
+      const res = await syncToSheet(authMode, { name, email, phone, dailyEmail });
+      if (res && res.ok === false) return showToast(res.error || 'Authentication failed');
+      state.user = { name: res?.name || name || state.user?.name || '', email, phone, dailyEmail };
       if (res?.profile) {
         state.lastChapterId = res.profile.lastChapterId || state.lastChapterId;
         if (Array.isArray(res.profile.completedIds)) state.completedIds = res.profile.completedIds;
         if (Array.isArray(res.profile.bookmarkedIds)) state.bookmarkedIds = res.profile.bookmarkedIds;
         if (Array.isArray(res.profile.highlights)) state.highlights = res.profile.highlights;
-        saveState(false);
-        updateProgressUI();
-        renderTOC();
-        renderHomeGrid();
-        showToast('Loaded & synced progress from Google Sheet');
-      } else {
-        showToast('Saved profile locally (check Sheet API URL for cloud sync)');
+        if (Array.isArray(res.profile.beliefAudit)) state.beliefAudit = res.profile.beliefAudit;
+        if (res.profile.clearWorksheet) state.clearWorksheet = res.profile.clearWorksheet;
       }
+      saveState(false); updateProgressUI(); renderTOC(); renderHomeGrid();
+      showToast(authMode === 'register' ? 'Registered & synced to Google Sheet' : 'Logged in & loaded sheet progress');
       document.getElementById('close-auth-modal-btn').click();
     };
 
-    // Selection + Highlights Drawer + Note Modal
-    function hideSelectionToolbar() {
-      document.getElementById('selection-toolbar').classList.add('hidden');
-      document.getElementById('selection-toolbar').classList.remove('flex');
-    }
+    // Selection, Highlights, Notes & Share Modal
+    function hideSelectionToolbar() { document.getElementById('selection-toolbar').classList.add('hidden'); document.getElementById('selection-toolbar').classList.remove('flex'); }
     document.addEventListener('mouseup', () => {
       if (currentView !== 'reader') return;
       setTimeout(() => {
-        const sel = window.getSelection();
-        const text = sel ? sel.toString().trim() : '';
+        const sel = window.getSelection(), text = sel ? sel.toString().trim() : '';
         if (!text || text.length < 4 || !document.getElementById('reader-body').contains(sel.anchorNode)) return hideSelectionToolbar();
-        pendingSelectionText = text;
-        const rect = sel.getRangeAt(0).getBoundingClientRect();
-        const tb = document.getElementById('selection-toolbar');
-        tb.classList.remove('hidden');
-        tb.classList.add('flex');
+        pendingSelectionText = text; const rect = sel.getRangeAt(0).getBoundingClientRect(), tb = document.getElementById('selection-toolbar');
+        tb.classList.remove('hidden'); tb.classList.add('flex');
         tb.style.left = `${Math.min(Math.max(12, rect.left + rect.width / 2 - tb.offsetWidth / 2), window.innerWidth - tb.offsetWidth - 12)}px`;
         tb.style.top = `${Math.max(72, rect.top - 52)}px`;
       }, 10);
     });
-    document.querySelectorAll('[data-hl-color]').forEach(btn => btn.addEventListener('click', () => {
-      createHighlight(pendingSelectionText, btn.dataset.hlColor, '');
-      window.getSelection().removeAllRanges();
-      hideSelectionToolbar();
-    }));
+    document.querySelectorAll('[data-hl-color]').forEach(btn => btn.addEventListener('click', () => { createHighlight(pendingSelectionText, btn.dataset.hlColor, ''); window.getSelection().removeAllRanges(); hideSelectionToolbar(); }));
     document.getElementById('sel-add-note-btn').onclick = () => { hideSelectionToolbar(); openNoteModalForNew(pendingSelectionText); };
     document.getElementById('sel-share-card-btn').onclick = () => { hideSelectionToolbar(); openShareModal(pendingSelectionText, getChapter(currentChapterId).title); };
 
-    function openNoteModalForNew(text) {
-      editingHighlightId = null; modalColorChoice = 'lime';
-      document.getElementById('note-modal-quote').textContent = text;
-      document.getElementById('note-modal-textarea').value = '';
-      document.getElementById('note-modal-delete-btn').classList.add('hidden');
-      const m = document.getElementById('note-modal'); m.classList.remove('hidden'); m.classList.add('flex');
-    }
-    function openNoteModalForExisting(id) {
-      const hl = state.highlights.find(h => h.id === id); if (!hl) return;
-      editingHighlightId = id; modalColorChoice = hl.color;
-      document.getElementById('note-modal-quote').textContent = hl.text;
-      document.getElementById('note-modal-textarea').value = hl.note || '';
-      document.getElementById('note-modal-delete-btn').classList.remove('hidden');
-      const m = document.getElementById('note-modal'); m.classList.remove('hidden'); m.classList.add('flex');
-    }
+    function openNoteModalForNew(text) { editingHighlightId = null; modalColorChoice = 'lime'; document.getElementById('note-modal-quote').textContent = text; document.getElementById('note-modal-textarea').value = ''; document.getElementById('note-modal-delete-btn').classList.add('hidden'); const m = document.getElementById('note-modal'); m.classList.remove('hidden'); m.classList.add('flex'); }
+    function openNoteModalForExisting(id) { const hl = state.highlights.find(h => h.id === id); if (!hl) return; editingHighlightId = id; modalColorChoice = hl.color; document.getElementById('note-modal-quote').textContent = hl.text; document.getElementById('note-modal-textarea').value = hl.note || ''; document.getElementById('note-modal-delete-btn').classList.remove('hidden'); const m = document.getElementById('note-modal'); m.classList.remove('hidden'); m.classList.add('flex'); }
     document.querySelectorAll('.modal-color-btn').forEach(b => b.addEventListener('click', () => { modalColorChoice = b.dataset.modalColor; }));
     document.getElementById('close-note-modal-btn').onclick = () => { document.getElementById('note-modal').classList.add('hidden'); document.getElementById('note-modal').classList.remove('flex'); };
     document.getElementById('note-modal-save-btn').onclick = () => {
       const note = document.getElementById('note-modal-textarea').value.trim();
-      if (editingHighlightId) {
-        const hl = state.highlights.find(h => h.id === editingHighlightId);
-        if (hl) { hl.note = note; hl.color = modalColorChoice; saveState(); if (currentView === 'reader') openChapter(currentChapterId); renderHighlightsDrawer(); }
-      } else { createHighlight(pendingSelectionText, modalColorChoice, note); }
+      if (editingHighlightId) { const hl = state.highlights.find(h => h.id === editingHighlightId); if (hl) { hl.note = note; hl.color = modalColorChoice; saveState(); if (currentView === 'reader') openChapter(currentChapterId); renderHighlightsDrawer(); } }
+      else createHighlight(pendingSelectionText, modalColorChoice, note);
       document.getElementById('close-note-modal-btn').click();
     };
-    document.getElementById('note-modal-delete-btn').onclick = () => {
-      state.highlights = state.highlights.filter(h => h.id !== editingHighlightId);
-      saveState(); updateProgressUI(); renderHighlightsDrawer();
-      if (currentView === 'reader') openChapter(currentChapterId);
-      document.getElementById('close-note-modal-btn').click();
-    };
-    document.getElementById('note-modal-share-btn').onclick = () => {
-      const q = document.getElementById('note-modal-quote').textContent;
-      document.getElementById('close-note-modal-btn').click();
-      openShareModal(q, getChapter(currentChapterId).title);
-    };
+    document.getElementById('note-modal-delete-btn').onclick = () => { state.highlights = state.highlights.filter(h => h.id !== editingHighlightId); saveState(); updateProgressUI(); renderHighlightsDrawer(); if (currentView === 'reader') openChapter(currentChapterId); document.getElementById('close-note-modal-btn').click(); };
+    document.getElementById('note-modal-share-btn').onclick = () => { const q = document.getElementById('note-modal-quote').textContent; document.getElementById('close-note-modal-btn').click(); openShareModal(q, getChapter(currentChapterId).title); };
 
     function renderHighlightsDrawer() {
-      const list = document.getElementById('highlights-list');
-      const q = document.getElementById('hl-search-input').value.trim().toLowerCase();
+      const list = document.getElementById('highlights-list'), q = document.getElementById('hl-search-input').value.trim().toLowerCase();
       const items = state.highlights.filter(h => (hlColorFilter === 'all' || h.color === hlColorFilter) && (!q || h.text.toLowerCase().includes(q) || (h.note || '').toLowerCase().includes(q)));
-      list.innerHTML = items.length ? items.map(h => {
-        const ch = getChapter(h.chapterId);
-        return `<div class="p-3 rounded-xl bg-obsidian border border-slate-800 space-y-2"><div class="text-[10px] font-bold uppercase text-slate-400">${ch.code} · ${escapeHtml(ch.title)}</div><p class="text-xs font-serif text-slate-200">“${escapeHtml(h.text)}”</p>${h.note ? `<div class="text-[11px] text-cyanaccent">Note: ${escapeHtml(h.note)}</div>` : ''}</div>`;
-      }).join('') : `<div class="text-center py-12 text-xs text-slate-500">No highlights yet.</div>`;
+      list.innerHTML = items.length ? items.map(h => `<div class="p-3 rounded-xl bg-obsidian border border-slate-800 space-y-2"><div class="text-[10px] font-bold uppercase text-slate-400">${getChapter(h.chapterId).code}</div><p class="text-xs font-serif text-slate-200">“${escapeHtml(h.text)}”</p>${h.note ? `<div class="text-[11px] text-cyanaccent">Note: ${escapeHtml(h.note)}</div>` : ''}</div>`).join('') : `<div class="text-center py-12 text-xs text-slate-500">No highlights yet.</div>`;
     }
     document.getElementById('open-highlights-btn').onclick = () => { renderHighlightsDrawer(); document.getElementById('highlights-drawer-backdrop').classList.remove('hidden'); document.getElementById('highlights-drawer').classList.remove('translate-x-full'); };
     document.getElementById('close-highlights-btn').onclick = () => { document.getElementById('highlights-drawer-backdrop').classList.add('hidden'); document.getElementById('highlights-drawer').classList.add('translate-x-full'); };
@@ -961,126 +908,59 @@
     document.querySelectorAll('.hl-filter-btn').forEach(b => b.onclick = () => { hlColorFilter = b.dataset.filterColor; renderHighlightsDrawer(); });
     document.getElementById('copy-md-btn').onclick = () => copyToClipboard(state.highlights.map(h => `> ${h.text}`).join('\n\n'), 'Highlights copied as Markdown');
 
-    // Share Card + Link Logging
-    function openShareModal(quote, chapterTitle) {
-      activeShareChapterTitle = chapterTitle || 'The Art of Not Giving a Damn';
-      document.getElementById('share-quote-input').value = quote;
-      document.getElementById('share-url-display').value = getShareUrl(currentView === 'reader' ? currentChapterId : '');
-      const m = document.getElementById('share-modal'); m.classList.remove('hidden'); m.classList.add('flex');
-      renderShareCanvas();
-    }
-    function wrapText(ctx, text, maxWidth) {
-      const words = text.split(/\s+/); const lines = []; let line = '';
-      for (const w of words) {
-        const test = line ? `${line} ${w}` : w;
-        if (ctx.measureText(test).width > maxWidth && line) { lines.push(line); line = w; } else line = test;
-      }
-      if (line) lines.push(line);
-      return lines;
-    }
+    function openShareModal(quote, chapterTitle) { activeShareChapterTitle = chapterTitle || 'The Art of Not Giving a Damn'; document.getElementById('share-quote-input').value = quote; document.getElementById('share-url-display').value = getShareUrl(currentView === 'reader' ? currentChapterId : ''); const m = document.getElementById('share-modal'); m.classList.remove('hidden'); m.classList.add('flex'); renderShareCanvas(); }
+    function wrapText(ctx, text, maxWidth) { const words = text.split(/\s+/); const lines = []; let line = ''; for (const w of words) { const test = line ? `${line} ${w}` : w; if (ctx.measureText(test).width > maxWidth && line) { lines.push(line); line = w; } else line = test; } if (line) lines.push(line); return lines; }
     function renderShareCanvas() {
-      const canvas = document.getElementById('share-card-canvas'); const ctx = canvas.getContext('2d');
-      const isStory = shareFormat === 'story'; const W = 1080; const H = isStory ? 1920 : 1080;
+      const canvas = document.getElementById('share-card-canvas'), ctx = canvas.getContext('2d'), isStory = shareFormat === 'story', W = 1080, H = isStory ? 1920 : 1080;
       canvas.width = W; canvas.height = H;
       const accent = shareTheme === 'lime' ? '#C5FF00' : shareTheme === 'cyan' ? '#38bdf8' : '#f8fafc';
       const quote = document.getElementById('share-quote-input').value.trim() || 'Listen carefully. Evaluate honestly. Keep moving.';
       const shareUrl = getShareUrl(currentView === 'reader' ? currentChapterId : '');
-
-      ctx.fillStyle = '#090d16'; ctx.fillRect(0, 0, W, H);
-      ctx.strokeStyle = 'rgba(148,163,184,0.22)'; ctx.lineWidth = 3;
+      ctx.fillStyle = '#090d16'; ctx.fillRect(0, 0, W, H); ctx.strokeStyle = 'rgba(148,163,184,0.22)'; ctx.lineWidth = 3;
       ctx.beginPath(); ctx.roundRect(76, 76, W - 152, H - 152, 36); ctx.stroke();
-      ctx.fillStyle = accent; ctx.fillRect(140, 148, 110, 12);
-      ctx.fillStyle = '#94a3b8'; ctx.font = '700 28px Inter, system-ui, sans-serif';
-      ctx.fillText(activeShareChapterTitle.toUpperCase(), 140, 211);
-
-      ctx.fillStyle = '#f8fafc';
-      const fontSize = quote.length > 180 ? 44 : quote.length > 110 ? 52 : 60;
-      ctx.font = `italic 500 ${fontSize}px Lora, Georgia, serif`;
-      const lines = wrapText(ctx, `“${quote}”`, W - 280);
-      let y = (H - lines.length * fontSize * 1.42) / 2 + fontSize * 0.3;
+      ctx.fillStyle = accent; ctx.fillRect(140, 148, 110, 12); ctx.fillStyle = '#94a3b8'; ctx.font = '700 28px Inter, system-ui, sans-serif'; ctx.fillText(activeShareChapterTitle.toUpperCase(), 140, 211);
+      ctx.fillStyle = '#f8fafc'; const fontSize = quote.length > 180 ? 44 : quote.length > 110 ? 52 : 60; ctx.font = `italic 500 ${fontSize}px Lora, Georgia, serif`;
+      const lines = wrapText(ctx, `“${quote}”`, W - 280); let y = (H - lines.length * fontSize * 1.42) / 2 + fontSize * 0.3;
       lines.forEach(l => { ctx.fillText(l, 140, y); y += fontSize * 1.42; });
-
-      const footY = H - 171;
-      ctx.fillStyle = accent; ctx.font = '800 30px Inter, system-ui, sans-serif';
-      ctx.fillText('THE ART OF NOT GIVING A DAMN', 140, footY);
-      ctx.fillStyle = '#cbd5e1'; ctx.font = '500 24px Inter, system-ui, sans-serif';
-      ctx.fillText('— Aviral Pathak · aviralwrites.vercel.app', 140, footY + 40);
-
+      const footY = H - 171; ctx.fillStyle = accent; ctx.font = '800 30px Inter, system-ui, sans-serif'; ctx.fillText('THE ART OF NOT GIVING A DAMN', 140, footY);
+      ctx.fillStyle = '#cbd5e1'; ctx.font = '500 24px Inter, system-ui, sans-serif'; ctx.fillText('— Aviral Pathak · aviralwrites.vercel.app', 140, footY + 40);
       const textWithLink = encodeURIComponent(`"${quote}"\n\nRead here: ${shareUrl}`);
       document.getElementById('share-x-link').href = `https://twitter.com/intent/tweet?text=${textWithLink}`;
       document.getElementById('share-linkedin-link').href = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(shareUrl)}`;
       document.getElementById('share-whatsapp-link').href = `https://wa.me/?text=${textWithLink}`;
     }
-
-    ['share-x-link', 'share-linkedin-link', 'share-whatsapp-link'].forEach(id => {
-      document.getElementById(id).addEventListener('click', () => {
-        syncToSheet('log_share', { channel: id, chapterId: currentChapterId });
-      });
-    });
-    document.getElementById('copy-link-btn').onclick = () => {
-      const link = getShareUrl(currentView === 'reader' ? currentChapterId : '');
-      copyToClipboard(link, 'Book link copied');
-      syncToSheet('log_share', { channel: 'copy_link', chapterId: currentChapterId });
-    };
-    document.getElementById('copy-quote-btn').onclick = () => {
-      const q = document.getElementById('share-quote-input').value.trim();
-      const link = getShareUrl(currentView === 'reader' ? currentChapterId : '');
-      copyToClipboard(`"${q}" — Aviral Pathak\n${link}`, 'Quote + link copied');
-      syncToSheet('log_share', { channel: 'copy_quote_link', chapterId: currentChapterId });
-    };
-    document.getElementById('download-card-btn').onclick = () => {
-      const a = document.createElement('a');
-      a.download = `quote-card-${shareFormat}.png`;
-      a.href = document.getElementById('share-card-canvas').toDataURL('image/png');
-      a.click();
-      showToast('Quote card downloaded');
-      syncToSheet('log_share', { channel: 'download_png', chapterId: currentChapterId });
-    };
+    ['share-x-link', 'share-linkedin-link', 'share-whatsapp-link'].forEach(id => document.getElementById(id).addEventListener('click', () => syncToSheet('log_share', { channel: id, chapterId: currentChapterId })));
+    document.getElementById('copy-link-btn').onclick = () => { const link = getShareUrl(currentView === 'reader' ? currentChapterId : ''); copyToClipboard(link, 'Book link copied'); syncToSheet('log_share', { channel: 'copy_link', chapterId: currentChapterId }); };
+    document.getElementById('copy-quote-btn').onclick = () => { const q = document.getElementById('share-quote-input').value.trim(); const link = getShareUrl(currentView === 'reader' ? currentChapterId : ''); copyToClipboard(`"${q}" — Aviral Pathak\n${link}`, 'Quote + link copied'); syncToSheet('log_share', { channel: 'copy_quote_link', chapterId: currentChapterId }); };
+    document.getElementById('download-card-btn').onclick = () => { const a = document.createElement('a'); a.download = `quote-card-${shareFormat}.png`; a.href = document.getElementById('share-card-canvas').toDataURL('image/png'); a.click(); showToast('Quote card downloaded'); syncToSheet('log_share', { channel: 'download_png', chapterId: currentChapterId }); };
     document.getElementById('share-quote-input').oninput = renderShareCanvas;
     document.querySelectorAll('.share-format-btn').forEach(b => b.onclick = () => { shareFormat = b.dataset.format; renderShareCanvas(); });
     document.querySelectorAll('.share-theme-btn').forEach(b => b.onclick = () => { shareTheme = b.dataset.theme; renderShareCanvas(); });
     document.getElementById('close-share-modal-btn').onclick = () => { document.getElementById('share-modal').classList.add('hidden'); document.getElementById('share-modal').classList.remove('flex'); };
 
-    // Navigation & Controls
     function closeMobileSidebar() { document.getElementById('toc-sidebar').classList.add('-translate-x-full'); document.getElementById('sidebar-backdrop').classList.add('hidden'); }
-    document.getElementById('toggle-toc-btn').onclick = () => {
-      if (window.innerWidth >= 1024) return document.body.classList.toggle('focus-mode');
-      const sb = document.getElementById('toc-sidebar'); const bd = document.getElementById('sidebar-backdrop');
-      const closed = sb.classList.contains('-translate-x-full');
-      sb.classList.toggle('-translate-x-full', !closed); bd.classList.toggle('hidden', !closed);
-    };
+    document.getElementById('toggle-toc-btn').onclick = () => { if (window.innerWidth >= 1024) return document.body.classList.toggle('focus-mode'); const sb = document.getElementById('toc-sidebar'), bd = document.getElementById('sidebar-backdrop'), closed = sb.classList.contains('-translate-x-full'); sb.classList.toggle('-translate-x-full', !closed); bd.classList.toggle('hidden', !closed); };
     document.getElementById('sidebar-backdrop').onclick = closeMobileSidebar;
     document.getElementById('go-home-btn').onclick = openHome;
     document.getElementById('continue-reading-btn').onclick = () => openChapter(state.lastChapterId || 'ch1');
     document.getElementById('home-open-clear-btn').onclick = () => openChapter('appa');
     document.getElementById('home-share-book-btn').onclick = () => openShareModal(CHAPTERS[0].featuredQuote, 'The Art of Not Giving a Damn');
+    document.getElementById('sync-content-btn').onclick = () => loadChaptersFromSheet(true);
     document.getElementById('reader-share-quote-btn').onclick = () => { const ch = getChapter(currentChapterId); openShareModal(ch.featuredQuote || ch.subtitle, `${ch.code}: ${ch.title}`); };
-    document.getElementById('reader-bookmark-btn').onclick = () => {
-      const i = state.bookmarkedIds.indexOf(currentChapterId);
-      if (i > -1) state.bookmarkedIds.splice(i, 1); else state.bookmarkedIds.push(currentChapterId);
-      saveState(); updateBookmarkButton(); updateProgressUI(); renderTOC();
-    };
-    document.getElementById('mark-complete-btn').onclick = () => {
-      const i = state.completedIds.indexOf(currentChapterId);
-      if (i > -1) state.completedIds.splice(i, 1); else { state.completedIds.push(currentChapterId); showToast('Chapter marked complete & synced!'); }
-      saveState(); updateCompleteButton(); updateProgressUI(); renderTOC();
-    };
+    document.getElementById('reader-bookmark-btn').onclick = () => { const i = state.bookmarkedIds.indexOf(currentChapterId); if (i > -1) state.bookmarkedIds.splice(i, 1); else state.bookmarkedIds.push(currentChapterId); saveState(); updateBookmarkButton(); updateProgressUI(); renderTOC(); };
+    document.getElementById('mark-complete-btn').onclick = () => { const i = state.completedIds.indexOf(currentChapterId); if (i > -1) state.completedIds.splice(i, 1); else { state.completedIds.push(currentChapterId); showToast('Chapter marked complete & synced!'); } saveState(); updateCompleteButton(); updateProgressUI(); renderTOC(); };
     document.getElementById('font-inc-btn').onclick = () => { state.fontSize = Math.min(26, state.fontSize + 2); document.documentElement.style.setProperty('--reader-font-size', `${state.fontSize}px`); saveState(false); };
     document.getElementById('font-dec-btn').onclick = () => { state.fontSize = Math.max(14, state.fontSize - 2); document.documentElement.style.setProperty('--reader-font-size', `${state.fontSize}px`); saveState(false); };
     document.getElementById('line-space-btn').onclick = () => { state.lineHeight = state.lineHeight >= 2.0 ? 1.65 : 1.85; document.documentElement.style.setProperty('--reader-line-height', `${state.lineHeight}`); saveState(false); };
     document.getElementById('focus-mode-btn').onclick = () => document.body.classList.toggle('focus-mode');
-    window.addEventListener('scroll', () => {
-      if (currentView !== 'reader') return;
-      const docH = document.documentElement.scrollHeight - window.innerHeight;
-      document.getElementById('scroll-progress-bar').style.width = `${docH > 0 ? Math.min(100, Math.max(0, (window.scrollY / docH) * 100)) : 0}%`;
-    });
+    window.addEventListener('scroll', () => { if (currentView !== 'reader') return; const docH = document.documentElement.scrollHeight - window.innerHeight; document.getElementById('scroll-progress-bar').style.width = `${docH > 0 ? Math.min(100, Math.max(0, (window.scrollY / docH) * 100)) : 0}%`; });
 
-    // Boot + deep-link support (?ch=ch2)
     openHome();
     const params = new URLSearchParams(window.location.search);
     const deepCh = params.get('ch');
     if (deepCh && CHAPTERS.some(c => c.id === deepCh)) openChapter(deepCh);
-    if (state.user?.email && state.user?.phone) syncToSheet('login_or_load');
+    loadChaptersFromSheet();
+    if (state.user?.email && state.user?.phone) syncToSheet('login');
     lucide.createIcons();
   </script>
 </body>
