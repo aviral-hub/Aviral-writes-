@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>The Art of Not Giving a Damn — Reader Index</title>
+  <style>
+    :root {
+      --bg: #090d16;
+      --panel: #101726;
+      --panel-2: #162033;
+      --text: #eef2ff;
+      --muted: #94a3b8;
+      --lime: #C5FF00;
+      --cyan: #38bdf8;
+      --amber: #f59e0b;
+      --border: rgba(148, 163, 184, 0.18);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      line-height: 1.65;
+    }
+    .app {
+      display: grid;
+      grid-template-columns: 300px 1fr 320px;
+      min-height: 100vh;
+    }
+    aside, main, .drawer {
+      padding: 20px;
+      border-right: 1px solid var(--border);
+    }
+    .drawer { border-right: 0; border-left: 1px solid var(--border); }
+    h1 { font-size: 1.05rem; margin: 0 0 4px; color: var(--lime); }
+    .sub { font-size: 0.82rem; color: var(--muted); margin-bottom: 14px; }
+    .part-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--cyan);
+      margin: 14px 0 6px;
+    }
+    .toc-btn {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      color: var(--text);
+      border: 1px solid transparent;
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 0.86rem;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .toc-btn:hover { background: var(--panel); border-color: var(--border); }
+    .toc-btn.active { background: var(--panel-2); border-color: var(--lime); color: var(--lime); }
+    .badge { font-size: 0.7rem; color: var(--muted); white-space: nowrap; }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    button, select {
+      background: var(--panel);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 11px;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+    button.primary { background: var(--lime); color: #090d16; font-weight: 700; border-color: var(--lime); }
+    .reader {
+      max-width: 72ch;
+      font-size: var(--reader-size, 1.04rem);
+    }
+    .reader mark.hl-lime { background: rgba(197, 255, 0, 0.28); color: var(--text); border-radius: 3px; padding: 0 2px; }
+    .reader mark.hl-cyan { background: rgba(56, 189, 248, 0.28); color: var(--text); border-radius: 3px; padding: 0 2px; }
+    .reader mark.hl-amber { background: rgba(245, 158, 11, 0.30); color: var(--text); border-radius: 3px; padding: 0 2px; }
+    .hl-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      font-size: 0.84rem;
+    }
+    .hl-meta { color: var(--cyan); font-size: 0.74rem; margin-bottom: 4px; }
+    canvas { width: 100%; border-radius: 10px; border: 1px solid var(--border); margin-top: 8px; }
+    @media (max-width: 1080px) {
+      .app { grid-template-columns: 1fr; }
+      aside, .drawer { border: 0; border-bottom: 1px solid var(--border); }
+    }
+  </style>
+</head>
+<body>
+<div class="app">
+  <aside>
+    <h1>THE ART OF NOT GIVING A DAMN</h1>
+    <div class="sub">Aviral Pathak · Manual Chapter Files</div>
+    <div id="toc"></div>
+  </aside>
+
+  <main>
+    <div class="toolbar">
+      <button id="prevBtn">← Prev</button>
+      <button id="nextBtn">Next →</button>
+      <select id="hlColor" title="Highlight color">
+        <option value="hl-lime">Lime Highlight</option>
+        <option value="hl-cyan">Cyan Highlight</option>
+        <option value="hl-amber">Amber Highlight</option>
+      </select>
+      <button class="primary" id="saveHlBtn">Save Selection Highlight</button>
+      <button id="exportMdBtn">Export Highlights (.md)</button>
+      <button id="fontDown">A-</button>
+      <button id="fontUp">A+</button>
+    </div>
+    <article id="chapterView" class="reader">Loading chapter…</article>
+  </main>
+
+  <section class="drawer">
+    <h2 style="font-size:0.95rem;margin:0 0 8px;color:var(--cyan);">Saved Highlights & Share</h2>
+    <div id="highlightsList"></div>
+    <div style="display:flex;gap:8px;margin-top:8px;">
+      <button id="shareXBtn">Share on X</button>
+      <button id="shareWaBtn">WhatsApp</button>
+      <button id="downloadCardBtn">PNG Card</button>
+    </div>
+    <canvas id="quoteCanvas" width="1080" height="1080"></canvas>
+  </section>
+</div>
+
+<script>
+const INDEX = [
+  { id: "ch1", part: "Part I · Understanding the Human Being", title: "1. The Story You Call Yourself", file: "chapters/ch1.html", status: "Drafted" },
+  { id: "ch2", part: "Part I · Understanding the Human Being", title: "2. The Three Processes of Self-Understanding", file: "chapters/ch2.html", status: "Stub" },
+  { id: "ch3", part: "Part I · Understanding the Human Being", title: "3. The Biology Behind Your Need for Acceptance", file: "chapters/ch3.html", status: "Stub" },
+  { id: "ch4", part: "Part I · Understanding the Human Being", title: "4. The World Is Not Your Mirror", file: "chapters/ch4.html", status: "Stub" },
+  { id: "ch5", part: "Part II · The Science of Feedback", title: "5. Feedback Is Not Always an Attack", file: "chapters/ch5.html", status: "Stub" },
+  { id: "ch6", part: "Part II · The Science of Feedback", title: "6. The Feedback Evaluation Framework", file: "chapters/ch6.html", status: "Stub" },
+  { id: "ch7", part: "Part II · The Science of Feedback", title: "7. When Your Behaviour Is Actually the Problem", file: "chapters/ch7.html", status: "Stub" },
+  { id: "ch8", part: "Part II · The Science of Feedback", title: "8. When Feedback Becomes Toxic", file: "chapters/ch8.html", status: "Stub" },
+  { id: "ch9", part: "Part III · Psychology of Opinions", title: "9. The Narrator Inside Your Head", file: "chapters/ch9.html", status: "Stub" },
+  { id: "ch10", part: "Part III · Psychology of Opinions", title: "10. The Approval Trap", file: "chapters/ch10.html", status: "Stub" },
+  { id: "ch11", part: "Part III · Psychology of Opinions", title: "11. Cognitive Biases That Make Criticism Painful", file: "chapters/ch11.html", status: "Stub" },
+  { id: "ch12", part: "Part III · Psychology of Opinions", title: "12. The Authority Illusion", file: "chapters/ch12.html", status: "Stub" },
+  { id: "ch13", part: "Part III · Psychology of Opinions", title: "13. Rejection Is Not a Complete Assessment", file: "chapters/ch13.html", status: "Stub" },
+  { id: "ch14", part: "Part IV · Emotional Independence", title: "14. Emotional Regulation", file: "chapters/ch14.html", status: "Stub" },
+  { id: "ch15", part: "Part IV · Emotional Independence", title: "15. The Art of Indifference", file: "chapters/ch15.html", status: "Stub" },
+  { id: "ch16", part: "Part IV · Emotional Independence", title: "16. Boundaries Without Bitterness", file: "chapters/ch16.html", status: "Stub" },
+  { id: "ch17", part: "Part IV · Emotional Independence", title: "17. The Psychology of Detachment", file: "chapters/ch17.html", status: "Stub" },
+  { id: "ch18", part: "Part V · Building a Life Beyond Approval", title: "18. Constructing Your Own Value System", file: "chapters/ch18.html", status: "Stub" },
+  { id: "ch19", part: "Part V · Building a Life Beyond Approval", title: "19. Invest in What Actually Matters", file: "chapters/ch19.html", status: "Stub" },
+  { id: "ch20", part: "Part V · Building a Life Beyond Approval", title: "20. Live, Learn, Adapt and Move Forward", file: "chapters/ch20.html", status: "Stub" },
+  { id: "app-a", part: "Appendices", title: "Appendix A — The CLEAR Framework", file: "appendices/app-a.html", status: "Stub" },
+  { id: "app-b", part: "Appendices", title: "Appendix B — 30-Day Programme", file: "appendices/app-b.html", status: "Stub" },
+  { id: "app-c", part: "Appendices", title: "Appendix C — Self-Assessment Worksheets", file: "appendices/app-c.html", status: "Stub" },
+  { id: "app-d", part: "Appendices", title: "Appendix D — Further Reading", file: "appendices/app-d.html", status: "Stub" }
+];
+
+const STORAGE_KEY = "aongad_reader_v1";
+let state = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{"currentId":"ch1","fontSize":1.04,"highlights":[]}');
+let activeQuote = "Self-respect begins the day you stop handing the pen to people who aren't paying the cost of your life.";
+
+function saveState() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+}
+
+function renderToc() {
+  const toc = document.getElementById("toc");
+  toc.innerHTML = "";
+  let lastPart = "";
+  INDEX.forEach((item) => {
+    if (item.part !== lastPart) {
+      const p = document.createElement("div");
+      p.className = "part-label";
+      p.textContent = item.part;
+      toc.appendChild(p);
+      lastPart = item.part;
+    }
+    const btn = document.createElement("button");
+    btn.className = "toc-btn" + (item.id === state.currentId ? " active" : "");
+    btn.innerHTML = `<span>${item.title}</span><span class="badge">${item.status}</span>`;
+    btn.onclick = () => loadChapter(item.id);
+    toc.appendChild(btn);
+  });
+}
+
+async function loadChapter(id) {
+  const item = INDEX.find((x) => x.id === id) || INDEX[0];
+  state.currentId = item.id;
+  saveState();
+  renderToc();
+
+  const view = document.getElementById("chapterView");
+  view.style.setProperty("--reader-size", `${state.fontSize}rem`);
+  try {
+    const res = await fetch(item.file, { cache: "no-store" });
+    if (!res.ok) throw new Error("Missing file");
+    const html = await res.text();
+    const doc = new DOMParser().parseFromString(html, "text/html");
+    const article = doc.querySelector("article") || doc.body;
+    view.innerHTML = article.innerHTML;
+    applySavedHighlights(item.id);
+  } catch {
+    view.innerHTML = `<h2>${item.title}</h2><p style="color:var(--muted);">Create and edit <code>${item.file}</code> in your GitHub repo to populate this chapter.</p>`;
+  }
+}
+
+function applySavedHighlights(chapterId) {
+  const view = document.getElementById("chapterView");
+  const chapterHls = state.highlights.filter((h) => h.chapterId === chapterId);
+  if (!chapterHls.length) return;
+  const walker = document.createTreeWalker(view, NodeFilter.SHOW_TEXT);
+  const textNodes = [];
+  while (walker.nextNode()) textNodes.push(walker.currentNode);
+
+  chapterHls.forEach((h) => {
+    for (const node of textNodes) {
+      const idx = node.nodeValue.indexOf(h.text);
+      if (idx !== -1 && node.parentNode.tagName !== "MARK") {
+        const range = document.createRange();
+        range.setStart(node, idx);
+        range.setEnd(node, idx + h.text.length);
+        const mark = document.createElement("mark");
+        mark.className = h.color;
+        mark.title = h.note || "Saved highlight";
+        range.surroundContents(mark);
+        break;
+      }
+    }
+  });
+}
+
+document.getElementById("saveHlBtn").onclick = () => {
+  const sel = window.getSelection();
+  const text = sel ? sel.toString().trim() : "";
+  if (text.length < 6) return alert("Select at least 6 characters inside the chapter first.");
+  const color = document.getElementById("hlColor").value;
+  const note = prompt("Optional note for this highlight:") || "";
+  const item = INDEX.find((x) => x.id === state.currentId);
+  state.highlights.unshift({
+    id: Date.now(),
+    chapterId: item.id,
+    chapterTitle: item.title,
+    text,
+    color,
+    note
+  });
+  saveState();
+  activeQuote = text;
+  drawCard(activeQuote, item.title);
+  renderHighlights();
+  loadChapter(item.id);
+};
+
+function renderHighlights() {
+  const list = document.getElementById("highlightsList");
+  if (!state.highlights.length) {
+    list.innerHTML = `<p style="color:var(--muted);font-size:0.84rem;">Select any sentence in a chapter and click <strong>Save Selection Highlight</strong>.</p>`;
+    return;
+  }
+  list.innerHTML = state.highlights.map((h) => `
+    <div class="hl-card" onclick="selectHighlight(${h.id})" style="cursor:pointer;">
+      <div class="hl-meta">${h.chapterTitle}</div>
+      <div>“${h.text}”</div>
+      ${h.note ? `<div style="color:var(--amber);margin-top:4px;">Note: ${h.note}</div>` : ""}
+    </div>
+  `).join("");
+}
+
+window.selectHighlight = (id) => {
+  const h = state.highlights.find((x) => x.id === id);
+  if (!h) return;
+  activeQuote = h.text;
+  drawCard(activeQuote, h.chapterTitle);
+};
+
+function drawCard(quote, source) {
+  const canvas = document.getElementById("quoteCanvas");
+  const ctx = canvas.getContext("2d");
+  ctx.fillStyle = "#090d16";
+  ctx.fillRect(0, 0, 1080, 1080);
+  ctx.strokeStyle = "#C5FF00";
+  ctx.lineWidth = 6;
+  ctx.strokeRect(48, 48, 984, 984);
+  ctx.fillStyle = "#38bdf8";
+  ctx.font = "600 28px system-ui, sans-serif";
+  ctx.fillText("THE ART OF NOT GIVING A DAMN", 96, 140);
+  ctx.fillStyle = "#eef2ff";
+  ctx.font = "500 44px system-ui, sans-serif";
+  const words = quote.split(" ");
+  let line = "", y = 320;
+  for (const w of words) {
+    const test = line + w + " ";
+    if (ctx.measureText(test).width > 880) {
+      ctx.fillText(line.trim(), 96, y);
+      line = w + " ";
+      y += 64;
+    } else line = test;
+  }
+  ctx.fillText(line.trim(), 96, y);
+  ctx.fillStyle = "#C5FF00";
+  ctx.font = "600 26px system-ui, sans-serif";
+  ctx.fillText(`Aviral Pathak · ${source}`, 96, 940);
+}
+
+document.getElementById("downloadCardBtn").onclick = () => {
+  const a = document.createElement("a");
+  a.download = `${state.currentId}-highlight.png`;
+  a.href = document.getElementById("quoteCanvas").toDataURL("image/png");
+  a.click();
+};
+document.getElementById("shareXBtn").onclick = () => {
+  const url = encodeURIComponent(location.href);
+  const txt = encodeURIComponent(`"${activeQuote}" — Aviral Pathak`);
+  window.open(`https://x.com/intent/tweet?text=${txt}&url=${url}`, "_blank", "noopener");
+};
+document.getElementById("shareWaBtn").onclick = () => {
+  const txt = encodeURIComponent(`"${activeQuote}" — Aviral Pathak (${location.href})`);
+  window.open(`https://wa.me/?text=${txt}`, "_blank", "noopener");
+};
+document.getElementById("exportMdBtn").onclick = () => {
+  const md = state.highlights.map((h) => `### ${h.chapterTitle}\n> ${h.text}\n${h.note ? `- Note: ${h.note}\n` : ""}`).join("\n");
+  const blob = new Blob([md || "# Highlights\n"], { type: "text/markdown" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "book-highlights.md";
+  a.click();
+};
+document.getElementById("prevBtn").onclick = () => {
+  const i = INDEX.findIndex((x) => x.id === state.currentId);
+  if (i > 0) loadChapter(INDEX[i - 1].id);
+};
+document.getElementById("nextBtn").onclick = () => {
+  const i = INDEX.findIndex((x) => x.id === state.currentId);
+  if (i < INDEX.length - 1) loadChapter(INDEX[i + 1].id);
+};
+document.getElementById("fontUp").onclick = () => { state.fontSize = Math.min(1.4, +(state.fontSize + 0.08).toFixed(2)); saveState(); loadChapter(state.currentId); };
+document.getElementById("fontDown").onclick = () => { state.fontSize = Math.max(0.88, +(state.fontSize - 0.08).toFixed(2)); saveState(); loadChapter(state.currentId); };
+
+renderHighlights();
+drawCard(activeQuote, "Chapter 1");
+loadChapter(state.currentId);
+</script>
+</body>
+</html>
