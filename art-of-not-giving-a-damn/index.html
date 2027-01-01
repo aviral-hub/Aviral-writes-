@@ -1487,9 +1487,10 @@
             <li><strong>The <em>Bhagavad Gita</em> (Vairagya &amp; Nishkama Karma):</strong> Explored acting with full care, duty, and excellence while releasing anxious attachment to applause or external outcomes (Ch. 17).</li>
             <li><strong>Viktor Frankl (<em>Man’s Search for Meaning</em>):</strong> Articulated the space between stimulus and response where human freedom actually lives (Ch. 14).</li>
           </ul>
-          <blockquote>Distinguish established research, philosophical interpretation, and personal synthesis.</blockquote>
+         <blockquote>Distinguish established research, philosophical interpretation, and personal synthesis.</blockquote>
         `
       }
+    ];
 
     const defaultState = {
       user: { name: '', email: '', phone: '', dailyEmail: true },
@@ -1874,6 +1875,18 @@
     function openNoteModalForNew(text) { editingHighlightId = null; modalColorChoice = 'lime'; document.getElementById('note-modal-quote').textContent = text; document.getElementById('note-modal-textarea').value = ''; document.getElementById('note-modal-delete-btn').classList.add('hidden'); const m = document.getElementById('note-modal'); m.classList.remove('hidden'); m.classList.add('flex'); }
     function openNoteModalForExisting(id) { const hl = state.highlights.find(h => h.id === id); if (!hl) return; editingHighlightId = id; modalColorChoice = hl.color; document.getElementById('note-modal-quote').textContent = hl.text; document.getElementById('note-modal-textarea').value = hl.note || ''; document.getElementById('note-modal-delete-btn').classList.remove('hidden'); const m = document.getElementById('note-modal'); m.classList.remove('hidden'); m.classList.add('flex'); }
     document.querySelectorAll('.modal-color-btn').forEach(b => b.addEventListener('click', () => { modalColorChoice = b.dataset.modalColor; }));
+function syncModalColorButtons() {
+      document.querySelectorAll('.modal-color-btn').forEach(b => {
+        const c = b.dataset.modalColor;
+        const active = c === modalColorChoice;
+        b.className = 'modal-color-btn px-3 py-1 rounded-lg text-xs font-bold transition ' + (
+          active
+            ? (c === 'lime' ? 'bg-limeaccent text-obsidian' : c === 'cyan' ? 'bg-cyanaccent text-obsidian' : 'bg-amberaccent text-obsidian')
+            : (c === 'lime' ? 'bg-slate-800 text-limeaccent' : c === 'cyan' ? 'bg-slate-800 text-cyanaccent' : 'bg-slate-800 text-amberaccent')
+        );
+      });
+    }
+    document.querySelectorAll('.modal-color-btn').forEach(b => b.addEventListener('click', () => { modalColorChoice = b.dataset.modalColor; syncModalColorButtons(); }));
     document.getElementById('close-note-modal-btn').onclick = () => { document.getElementById('note-modal').classList.add('hidden'); document.getElementById('note-modal').classList.remove('flex'); };
     document.getElementById('note-modal-save-btn').onclick = () => {
       const note = document.getElementById('note-modal-textarea').value.trim();
@@ -1893,7 +1906,12 @@
     document.getElementById('close-highlights-btn').onclick = () => { document.getElementById('highlights-drawer-backdrop').classList.add('hidden'); document.getElementById('highlights-drawer').classList.add('translate-x-full'); };
     document.getElementById('highlights-drawer-backdrop').onclick = () => document.getElementById('close-highlights-btn').click();
     document.getElementById('hl-search-input').oninput = renderHighlightsDrawer;
-    document.querySelectorAll('.hl-filter-btn').forEach(b => b.onclick = () => { hlColorFilter = b.dataset.filterColor; renderHighlightsDrawer(); });
+    document.querySelectorAll('.hl-filter-btn').forEach(b => b.onclick = () => {
+      hlColorFilter = b.dataset.filterColor;
+      document.querySelectorAll('.hl-filter-btn').forEach(x => x.classList.remove('bg-slateelevated', 'text-white'));
+      b.classList.add('bg-slateelevated', 'text-white');
+      renderHighlightsDrawer();
+    });
     document.getElementById('copy-md-btn').onclick = () => copyToClipboard(state.highlights.map(h => `> ${h.text}`).join('\n\n'), 'Highlights copied as Markdown');
 
     function openShareModal(quote, chapterTitle) { activeShareChapterTitle = chapterTitle || 'The Art of Not Giving a Damn'; document.getElementById('share-quote-input').value = quote; document.getElementById('share-url-display').value = getShareUrl(currentView === 'reader' ? currentChapterId : ''); const m = document.getElementById('share-modal'); m.classList.remove('hidden'); m.classList.add('flex'); renderShareCanvas(); }
@@ -1922,8 +1940,17 @@
     document.getElementById('copy-quote-btn').onclick = () => { const q = document.getElementById('share-quote-input').value.trim(); const link = getShareUrl(currentView === 'reader' ? currentChapterId : ''); copyToClipboard(`"${q}" — Aviral Pathak\n${link}`, 'Quote + link copied'); syncToSheet('log_share', { channel: 'copy_quote_link', chapterId: currentChapterId }); };
     document.getElementById('download-card-btn').onclick = () => { const a = document.createElement('a'); a.download = `quote-card-${shareFormat}.png`; a.href = document.getElementById('share-card-canvas').toDataURL('image/png'); a.click(); showToast('Quote card downloaded'); syncToSheet('log_share', { channel: 'download_png', chapterId: currentChapterId }); };
     document.getElementById('share-quote-input').oninput = renderShareCanvas;
-    document.querySelectorAll('.share-format-btn').forEach(b => b.onclick = () => { shareFormat = b.dataset.format; renderShareCanvas(); });
-    document.querySelectorAll('.share-theme-btn').forEach(b => b.onclick = () => { shareTheme = b.dataset.theme; renderShareCanvas(); });
+    document.querySelectorAll('.share-format-btn').forEach(b => b.onclick = () => {
+      shareFormat = b.dataset.format;
+      document.querySelectorAll('.share-format-btn').forEach(x => x.className = 'share-format-btn py-1.5 rounded-lg text-[11px] font-bold ' + (x === b ? 'bg-slateelevated text-white' : 'text-slate-400'));
+      renderShareCanvas();
+    });
+    document.querySelectorAll('.share-theme-btn').forEach(b => b.onclick = () => {
+      shareTheme = b.dataset.theme;
+      document.querySelectorAll('.share-theme-btn').forEach(x => { x.classList.remove('ring-2', 'ring-white', 'opacity-100'); x.classList.add('opacity-70'); });
+      b.classList.add('ring-2', 'ring-white', 'opacity-100'); b.classList.remove('opacity-70');
+      renderShareCanvas();
+    });
     document.getElementById('close-share-modal-btn').onclick = () => { document.getElementById('share-modal').classList.add('hidden'); document.getElementById('share-modal').classList.remove('flex'); };
 
     function closeMobileSidebar() { document.getElementById('toc-sidebar').classList.add('-translate-x-full'); document.getElementById('sidebar-backdrop').classList.add('hidden'); }
@@ -1939,16 +1966,44 @@
     document.getElementById('mark-complete-btn').onclick = () => { const i = state.completedIds.indexOf(currentChapterId); if (i > -1) state.completedIds.splice(i, 1); else { state.completedIds.push(currentChapterId); showToast('Chapter marked complete & synced!'); } saveState(); updateCompleteButton(); updateProgressUI(); renderTOC(); };
     document.getElementById('font-inc-btn').onclick = () => { state.fontSize = Math.min(26, state.fontSize + 2); document.documentElement.style.setProperty('--reader-font-size', `${state.fontSize}px`); saveState(false); };
     document.getElementById('font-dec-btn').onclick = () => { state.fontSize = Math.max(14, state.fontSize - 2); document.documentElement.style.setProperty('--reader-font-size', `${state.fontSize}px`); saveState(false); };
-    document.getElementById('line-space-btn').onclick = () => { state.lineHeight = state.lineHeight >= 2.0 ? 1.65 : 1.85; document.documentElement.style.setProperty('--reader-line-height', `${state.lineHeight}`); saveState(false); };
+    document.getElementById('line-space-btn').onclick = () => { state.lineHeight = state.lineHeight >= 2.0 ? 1.65 : state.lineHeight >= 1.8 ? 2.05 : 1.85; document.documentElement.style.setProperty('--reader-line-height', `${state.lineHeight}`); saveState(false); };
     document.getElementById('focus-mode-btn').onclick = () => document.body.classList.toggle('focus-mode');
+
+    document.getElementById('toc-tab-all').onclick = () => {
+      tocFilter = 'all';
+      document.getElementById('toc-tab-all').className = 'py-1.5 rounded-lg text-xs font-semibold bg-slateelevated text-white transition';
+      document.getElementById('toc-tab-bookmarks').className = 'py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition';
+      renderTOC();
+    };
+    document.getElementById('toc-tab-bookmarks').onclick = () => {
+      tocFilter = 'bookmarks';
+      document.getElementById('toc-tab-bookmarks').className = 'py-1.5 rounded-lg text-xs font-semibold bg-slateelevated text-white transition';
+      document.getElementById('toc-tab-all').className = 'py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition';
+      renderTOC();
+    };
+
     window.addEventListener('scroll', () => { if (currentView !== 'reader') return; const docH = document.documentElement.scrollHeight - window.innerHeight; document.getElementById('scroll-progress-bar').style.width = `${docH > 0 ? Math.min(100, Math.max(0, (window.scrollY / docH) * 100)) : 0}%`; });
 
+    // Restore typography & boot
+    document.documentElement.style.setProperty('--reader-font-size', `${state.fontSize}px`);
+    document.documentElement.style.setProperty('--reader-line-height', `${state.lineHeight}`);
     openHome();
     const params = new URLSearchParams(window.location.search);
     const deepCh = params.get('ch');
     if (deepCh && CHAPTERS.some(c => c.id === deepCh)) openChapter(deepCh);
     loadChaptersFromSheet();
-    if (state.user?.email && state.user?.phone) syncToSheet('login');
+    if (state.user?.email && state.user?.phone) {
+      syncToSheet('login').then(res => {
+        if (!res?.profile) return;
+        state.lastChapterId = res.profile.lastChapterId || state.lastChapterId;
+        if (Array.isArray(res.profile.completedIds)) state.completedIds = res.profile.completedIds;
+        if (Array.isArray(res.profile.bookmarkedIds)) state.bookmarkedIds = res.profile.bookmarkedIds;
+        if (Array.isArray(res.profile.highlights)) state.highlights = res.profile.highlights;
+        if (Array.isArray(res.profile.beliefAudit)) state.beliefAudit = res.profile.beliefAudit;
+        if (res.profile.clearWorksheet) state.clearWorksheet = res.profile.clearWorksheet;
+        saveState(false); updateProgressUI(); renderTOC(); renderHomeGrid();
+      });
+    }
     lucide.createIcons();
   </script>
 </body>
