@@ -1857,17 +1857,47 @@
 
     // Selection, Highlights, Notes & Share Modal
     function hideSelectionToolbar() { document.getElementById('selection-toolbar').classList.add('hidden'); document.getElementById('selection-toolbar').classList.remove('flex'); }
-    document.addEventListener('mouseup', () => {
-      if (currentView !== 'reader') return;
-      setTimeout(() => {
-        const sel = window.getSelection(), text = sel ? sel.toString().trim() : '';
-        if (!text || text.length < 4 || !document.getElementById('reader-body').contains(sel.anchorNode)) return hideSelectionToolbar();
-        pendingSelectionText = text; const rect = sel.getRangeAt(0).getBoundingClientRect(), tb = document.getElementById('selection-toolbar');
-        tb.classList.remove('hidden'); tb.classList.add('flex');
+   let selDebounce = null;
+
+    function updateSelectionToolbar() {
+      if (currentView !== 'reader') return hideSelectionToolbar();
+      const sel = window.getSelection();
+      const text = sel ? sel.toString().trim() : '';
+      const readerBody = document.getElementById('reader-body');
+
+      if (!text || text.length < 4 || !sel.rangeCount || !readerBody.contains(sel.anchorNode)) {
+        return hideSelectionToolbar();
+      }
+
+      pendingSelectionText = text;
+      const tb = document.getElementById('selection-toolbar');
+      tb.classList.remove('hidden');
+      tb.classList.add('flex');
+
+      // On mobile (<640px), dock at bottom so it never collides with the native Copy/Share menu
+      if (window.innerWidth < 640) {
+        tb.style.left = '50%';
+        tb.style.top = 'auto';
+        tb.style.bottom = '20px';
+        tb.style.transform = 'translateX(-50%)';
+      } else {
+        const rect = sel.getRangeAt(0).getBoundingClientRect();
+        tb.style.bottom = 'auto';
+        tb.style.transform = 'none';
         tb.style.left = `${Math.min(Math.max(12, rect.left + rect.width / 2 - tb.offsetWidth / 2), window.innerWidth - tb.offsetWidth - 12)}px`;
         tb.style.top = `${Math.max(72, rect.top - 52)}px`;
-      }, 10);
+      }
+    }
+
+    document.addEventListener('mouseup', () => setTimeout(updateSelectionToolbar, 15));
+    document.addEventListener('touchend', () => setTimeout(updateSelectionToolbar, 120));
+    document.addEventListener('selectionchange', () => {
+      clearTimeout(selDebounce);
+      selDebounce = setTimeout(updateSelectionToolbar, 180);
     });
+
+    // Prevent tapping toolbar buttons from collapsing the mobile text selection before click fires
+    document.getElementById('selection-toolbar').addEventListener('pointerdown', e => e.preventDefault());
     document.querySelectorAll('[data-hl-color]').forEach(btn => btn.addEventListener('click', () => { createHighlight(pendingSelectionText, btn.dataset.hlColor, ''); window.getSelection().removeAllRanges(); hideSelectionToolbar(); }));
     document.getElementById('sel-add-note-btn').onclick = () => { hideSelectionToolbar(); openNoteModalForNew(pendingSelectionText); };
     document.getElementById('sel-share-card-btn').onclick = () => { hideSelectionToolbar(); openShareModal(pendingSelectionText, getChapter(currentChapterId).title); };
